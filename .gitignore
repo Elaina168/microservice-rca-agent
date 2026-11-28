@@ -1,0 +1,11 @@
+/.phase0/
+/.venv/
+/.env
+/data/
+/agent_tasks/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+

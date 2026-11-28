@@ -1,0 +1,4266 @@
+{
+  "run": {
+    "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+    "case_id": "re2-tt-0009",
+    "mode": "live",
+    "status": "completed",
+    "stop_reason": "completed",
+    "stop_detail": "调用边对比显示延迟增量集中在 ts-travel-service→ts-seat-service 边（P90 52→462ms，P95 +640ms），而 ts-travel2-service/ts-preserve-other-service→ts-seat-service 边几乎无变化，说明 ts-seat-service 自身并非全局劣化；ts-travel-service 自身 latency 指标在注入后由 0.18 升至 0.67（P50 0.12→0.71），并出现 506 条注入前为 0 的 ERROR 日志（含 UnknownHostException: ts-ticketinfo-service），其 CPU 仅在窗口末段短暂升高，无内存/磁盘异常。因此定位 ts-travel-service 为根因服务，受害上游为 ts-preserve-service、ts-admin-travel-service 等。由于 statusCode 全空、无 ts-ui-dashboard Span，且日志错误与延迟升高在时间上不完全重合，具体故障机制（delay 注入 vs 依赖解析失败引发的重试/超时）无法唯一确定，fault_type 记为 unknown。",
+    "model": "deepseek/deepseek-chat",
+    "budgets": {
+      "max_steps": 10,
+      "max_tokens": 100000,
+      "max_cost_usd": 0.5,
+      "max_duration_s": 180.0
+    },
+    "usage": {
+      "steps_used": 6,
+      "tool_calls_count": 20,
+      "input_tokens": 71984,
+      "output_tokens": 3334,
+      "total_tokens": 75318,
+      "cost_usd": 0.00484,
+      "unpriced_model": false,
+      "duration_s": 45.742,
+      "duplicate_call_count": 0,
+      "invalid_param_count": 1,
+      "citation_intercept_count": 0
+    },
+    "created_at": "2026-11-28T14:04:03.529196+00:00",
+    "completed_at": "2026-11-28T14:04:49.702001+00:00",
+    "error_message": null
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:13.110239+00:00",
+      "event_type": "run_started",
+      "step": 0,
+      "payload": {
+        "model": "deepseek/deepseek-chat",
+        "budgets": {
+          "max_steps": 10,
+          "max_tokens": 100000,
+          "max_cost_usd": 0.5,
+          "max_duration_s": 180.0
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:17.715493+00:00",
+      "event_type": "baseline_initialized",
+      "step": 0,
+      "payload": {
+        "inject_time": 1708454598,
+        "standard_window": {
+          "start": 1708453998,
+          "end": 1708455198,
+          "inject_time": 1708454598
+        },
+        "baseline_top_services": [
+          "ts-order-other-service",
+          "ts-order-service",
+          "ts-admin-user-service",
+          "ts-preserve-service",
+          "ts-admin-route-service",
+          "ts-execute-service",
+          "ts-food-service",
+          "ts-travel-plan-service",
+          "ts-rebook-service",
+          "ts-admin-order-service"
+        ],
+        "registered_evidence_ids": [
+          "ev_0001",
+          "ev_0002",
+          "ev_0003",
+          "ev_0004",
+          "ev_0005",
+          "ev_0006",
+          "ev_0007",
+          "ev_0008",
+          "ev_0009",
+          "ev_0010",
+          "ev_0011"
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:27.461446+00:00",
+      "event_type": "step_planned",
+      "step": 1,
+      "payload": {
+        "thought": "我先并行核查调用边、trace 延迟与日志异常排名，以区分受害入口与下游根因。",
+        "planned_tools": [
+          "compare_call_edges",
+          "rank_anomalies",
+          "rank_anomalies"
+        ],
+        "input_tokens": 4052,
+        "output_tokens": 163,
+        "cost_usd": 0.000197568
+      }
+    },
+    {
+      "seq": 4,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:31.636364+00:00",
+      "event_type": "tool_called",
+      "step": 1,
+      "payload": {
+        "tool": "compare_call_edges",
+        "args": {
+          "caller": null,
+          "callee": null,
+          "start": null,
+          "end": null,
+          "top_k": 30
+        },
+        "ok": true,
+        "duration_ms": 4172.5,
+        "new_evidence_ids": [
+          "ev_0012",
+          "ev_0013",
+          "ev_0014",
+          "ev_0015"
+        ],
+        "truncated": true
+      }
+    },
+    {
+      "seq": 5,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:31.638023+00:00",
+      "event_type": "evidence_registered",
+      "step": 1,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0012",
+            "service": "ts-travel-service",
+            "tool_name": "compare_call_edges",
+            "summary": "调用边 ts-preserve-service -> ts-travel-service 子 Span P95(ms): 380.39 -> 1670.46 (delta=1290.07ms)"
+          },
+          {
+            "evidence_id": "ev_0013",
+            "service": "ts-travel-service",
+            "tool_name": "compare_call_edges",
+            "summary": "调用边 ts-admin-travel-service -> ts-travel-service 子 Span P95(ms): 80.07 -> 1069.65 (delta=989.58ms)"
+          },
+          {
+            "evidence_id": "ev_0014",
+            "service": "ts-seat-service",
+            "tool_name": "compare_call_edges",
+            "summary": "调用边 ts-travel-service -> ts-seat-service 子 Span P95(ms): 58.31 -> 697.9 (delta=639.59ms)"
+          },
+          {
+            "evidence_id": "ev_0015",
+            "service": null,
+            "tool_name": "compare_call_edges",
+            "summary": "调用链覆盖与路线 B 限制: 按路线 B 仅对比实际观测到的跨服务调用边与时间窗统计，不做单请求剩余时长归因；窗口内无 ts-ui-dashboard Span，入口指标与后端调用边无法按单请求 ID 直接串联；traces.csv 的 statusCode 全空，无法从调用边确认 HTTP/gRPC 状态报错"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:31.779503+00:00",
+      "event_type": "tool_called",
+      "step": 1,
+      "payload": {
+        "tool": "rank_anomalies",
+        "args": {
+          "modality": "trace_latency",
+          "top_k": 20
+        },
+        "ok": true,
+        "duration_ms": 139.9,
+        "new_evidence_ids": [
+          "ev_0016",
+          "ev_0017",
+          "ev_0018",
+          "ev_0019",
+          "ev_0020",
+          "ev_0021",
+          "ev_0022",
+          "ev_0023",
+          "ev_0024",
+          "ev_0025"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 7,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:31.780822+00:00",
+      "event_type": "evidence_registered",
+      "step": 1,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0016",
+            "service": "ts-order-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #1: ts-order-other-service_POST (score=18.0)"
+          },
+          {
+            "evidence_id": "ev_0017",
+            "service": "ts-route-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #2: ts-route-service_GET (score=14.0)"
+          },
+          {
+            "evidence_id": "ev_0018",
+            "service": "ts-travel-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #3: ts-travel-service_TripRepository.findByTripId (score=14.0)"
+          },
+          {
+            "evidence_id": "ev_0019",
+            "service": "ts-travel-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #4: ts-travel-service_find-ts.trip (score=14.0)"
+          },
+          {
+            "evidence_id": "ev_0020",
+            "service": "ts-train-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #5: ts-train-service_GET (score=13.0)"
+          },
+          {
+            "evidence_id": "ev_0021",
+            "service": "ts-ticketinfo-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #6: ts-ticketinfo-service_GET (score=13.0)"
+          },
+          {
+            "evidence_id": "ev_0022",
+            "service": "ts-order-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #7: ts-order-other-service_POST-orderOtherService-orderOther-tickets (score=13.0)"
+          },
+          {
+            "evidence_id": "ev_0023",
+            "service": "ts-seat-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #8: ts-seat-service_POST-seatservice-seats-left-tickets (score=10.0)"
+          },
+          {
+            "evidence_id": "ev_0024",
+            "service": "ts-order-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #9: ts-order-other-service_GET (score=10.0)"
+          },
+          {
+            "evidence_id": "ev_0025",
+            "service": "ts-order-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "trace_latency 异常排名 #10: ts-order-other-service_OrderOtherRepository.findByTravelDateAndTrainNumber (score=10.0)"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 8,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:31.946244+00:00",
+      "event_type": "tool_called",
+      "step": 1,
+      "payload": {
+        "tool": "rank_anomalies",
+        "args": {
+          "modality": "logs",
+          "top_k": 20
+        },
+        "ok": true,
+        "duration_ms": 164.0,
+        "new_evidence_ids": [
+          "ev_0026",
+          "ev_0027",
+          "ev_0028",
+          "ev_0029",
+          "ev_0030",
+          "ev_0031",
+          "ev_0032",
+          "ev_0033",
+          "ev_0034",
+          "ev_0035"
+        ],
+        "truncated": true
+      }
+    },
+    {
+      "seq": 9,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:31.947445+00:00",
+      "event_type": "evidence_registered",
+      "step": 1,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0026",
+            "service": "ts-travel-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #1: ts-travel-service_168 (score=506.0)"
+          },
+          {
+            "evidence_id": "ev_0027",
+            "service": "ts-preserve-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #2: ts-preserve-service_165 (score=5.0)"
+          },
+          {
+            "evidence_id": "ev_0028",
+            "service": "ts-order-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #3: ts-order-service_29 (score=4.154)"
+          },
+          {
+            "evidence_id": "ev_0029",
+            "service": "ts-preserve-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #4: ts-preserve-other-service_74 (score=4.0)"
+          },
+          {
+            "evidence_id": "ev_0030",
+            "service": "ts-preserve-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #5: ts-preserve-other-service_75 (score=4.0)"
+          },
+          {
+            "evidence_id": "ev_0031",
+            "service": "ts-preserve-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #6: ts-preserve-other-service_76 (score=4.0)"
+          },
+          {
+            "evidence_id": "ev_0032",
+            "service": "ts-preserve-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #7: ts-preserve-other-service_77 (score=4.0)"
+          },
+          {
+            "evidence_id": "ev_0033",
+            "service": "ts-preserve-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #8: ts-preserve-other-service_87 (score=4.0)"
+          },
+          {
+            "evidence_id": "ev_0034",
+            "service": "ts-preserve-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #9: ts-preserve-other-service_88 (score=4.0)"
+          },
+          {
+            "evidence_id": "ev_0035",
+            "service": "ts-preserve-other-service",
+            "tool_name": "rank_anomalies",
+            "summary": "logs 异常排名 #10: ts-preserve-other-service_89 (score=4.0)"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:31.949394+00:00",
+      "event_type": "ranking_updated",
+      "step": 1,
+      "payload": {
+        "previous_top5": [
+          "ts-order-other-service",
+          "ts-order-service",
+          "ts-admin-user-service",
+          "ts-preserve-service",
+          "ts-admin-route-service"
+        ],
+        "current_top5": [
+          "ts-order-other-service",
+          "ts-preserve-other-service",
+          "ts-travel-service",
+          "ts-order-service",
+          "ts-preserve-service"
+        ]
+      }
+    },
+    {
+      "seq": 11,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:33.109967+00:00",
+      "event_type": "step_planned",
+      "step": 2,
+      "payload": {
+        "thought": "关键线索：ts-travel-service 出现 506 条 ERROR 日志（注入前为 0），且其下游 ts-seat-service 调用边 P90 从 52ms 升至 462ms。需核查 ts-travel-service 自身指标与 ts-seat-service 是否为根因。",
+        "planned_tools": [
+          "search_logs",
+          "trace_summary",
+          "trace_summary",
+          "list_metrics"
+        ],
+        "input_tokens": 8044,
+        "output_tokens": 277,
+        "cost_usd": 0.0008459520000000001
+      }
+    },
+    {
+      "seq": 12,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:34.918278+00:00",
+      "event_type": "tool_called",
+      "step": 2,
+      "payload": {
+        "tool": "search_logs",
+        "args": {
+          "service": "ts-travel-service",
+          "pattern": "error|exception|timeout|fail|refused",
+          "start": null,
+          "end": null,
+          "limit": 15
+        },
+        "ok": true,
+        "duration_ms": 1804.8,
+        "new_evidence_ids": [
+          "ev_0036",
+          "ev_0037",
+          "ev_0038",
+          "ev_0039"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 13,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:34.919408+00:00",
+      "event_type": "evidence_registered",
+      "step": 2,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0036",
+            "service": "ts-travel-service",
+            "tool_name": "search_logs",
+            "summary": "服务 ts-travel-service 日志模板命中 before=0 -> after=4"
+          },
+          {
+            "evidence_id": "ev_0037",
+            "service": "ts-travel-service",
+            "tool_name": "search_logs",
+            "summary": "服务 ts-travel-service 日志模板命中 before=0 -> after=4"
+          },
+          {
+            "evidence_id": "ev_0038",
+            "service": "ts-travel-service",
+            "tool_name": "search_logs",
+            "summary": "服务 ts-travel-service 日志模板命中 before=0 -> after=4"
+          },
+          {
+            "evidence_id": "ev_0039",
+            "service": "ts-travel-service",
+            "tool_name": "search_logs",
+            "summary": "服务 ts-travel-service 日志模板命中 before=0 -> after=4"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:35.130137+00:00",
+      "event_type": "tool_called",
+      "step": 2,
+      "payload": {
+        "tool": "trace_summary",
+        "args": {
+          "service": "ts-travel-service",
+          "start": null,
+          "end": null,
+          "top_k": 15
+        },
+        "ok": true,
+        "duration_ms": 209.3,
+        "new_evidence_ids": [
+          "ev_0040",
+          "ev_0041",
+          "ev_0042",
+          "ev_0043",
+          "ev_0044",
+          "ev_0045"
+        ],
+        "truncated": true
+      }
+    },
+    {
+      "seq": 15,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:35.131413+00:00",
+      "event_type": "evidence_registered",
+      "step": 2,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0040",
+            "service": "ts-travel-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-travel-service::find ts.trip P95(ms): 1.6 -> 207.54 (P90倍率=142.73)"
+          },
+          {
+            "evidence_id": "ev_0041",
+            "service": "ts-travel-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-travel-service::TripRepository.findByTripId P95(ms): 2.01 -> 208.11 (P90倍率=112.33)"
+          },
+          {
+            "evidence_id": "ev_0042",
+            "service": "ts-travel-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-travel-service::GET /api/v1/travelservice/train_types/{tripId} P95(ms): 13.47 -> 225.8 (P90倍率=18.1)"
+          },
+          {
+            "evidence_id": "ev_0043",
+            "service": "ts-travel-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-travel-service::GET /api/v1/travelservice/routes/{tripId} P95(ms): 16.28 -> 254.94 (P90倍率=17.7)"
+          },
+          {
+            "evidence_id": "ev_0044",
+            "service": "ts-travel-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-travel-service::GET /api/v1/travelservice/admin_trip P95(ms): 80.07 -> 1069.65 (P90倍率=9.33)"
+          },
+          {
+            "evidence_id": "ev_0045",
+            "service": "ts-travel-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 覆盖度核查: 窗口内 traces.csv 不含 ts-ui-dashboard Span，无法将入口延迟按单请求连接到下游；窗口内 traces.csv 的 statusCode 全空，无法从 Span 状态直接确认请求报错"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 16,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:35.297330+00:00",
+      "event_type": "tool_called",
+      "step": 2,
+      "payload": {
+        "tool": "trace_summary",
+        "args": {
+          "service": "ts-seat-service",
+          "start": null,
+          "end": null,
+          "top_k": 15
+        },
+        "ok": true,
+        "duration_ms": 164.7,
+        "new_evidence_ids": [
+          "ev_0046",
+          "ev_0047",
+          "ev_0048",
+          "ev_0049",
+          "ev_0050"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 17,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:35.298763+00:00",
+      "event_type": "evidence_registered",
+      "step": 2,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0046",
+            "service": "ts-seat-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-seat-service::POST /api/v1/seatservice/seats P95(ms): 51.29 -> 464.34 (P90倍率=6.5)"
+          },
+          {
+            "evidence_id": "ev_0047",
+            "service": "ts-seat-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-seat-service::POST /api/v1/seatservice/seats/left_tickets P95(ms): 54.42 -> 447.82 (P90倍率=5.07)"
+          },
+          {
+            "evidence_id": "ev_0048",
+            "service": "ts-seat-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-seat-service::GET P95(ms): 15.26 -> 216.84 (P90倍率=1.37)"
+          },
+          {
+            "evidence_id": "ev_0049",
+            "service": "ts-seat-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 操作 ts-seat-service::POST P95(ms): 14.06 -> 15.33 (P90倍率=1.09)"
+          },
+          {
+            "evidence_id": "ev_0050",
+            "service": "ts-seat-service",
+            "tool_name": "trace_summary",
+            "summary": "Trace 覆盖度核查: 窗口内 traces.csv 不含 ts-ui-dashboard Span，无法将入口延迟按单请求连接到下游；窗口内 traces.csv 的 statusCode 全空，无法从 Span 状态直接确认请求报错"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 18,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:35.300989+00:00",
+      "event_type": "tool_called",
+      "step": 2,
+      "payload": {
+        "tool": "list_metrics",
+        "args": {
+          "service": "ts-travel-service"
+        },
+        "ok": true,
+        "duration_ms": 0.6,
+        "new_evidence_ids": [],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 19,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:35.304373+00:00",
+      "event_type": "ranking_updated",
+      "step": 2,
+      "payload": {
+        "previous_top5": [
+          "ts-order-other-service",
+          "ts-preserve-other-service",
+          "ts-travel-service",
+          "ts-order-service",
+          "ts-preserve-service"
+        ],
+        "current_top5": [
+          "ts-travel-service",
+          "ts-order-other-service",
+          "ts-preserve-other-service",
+          "ts-seat-service",
+          "ts-order-service"
+        ]
+      }
+    },
+    {
+      "seq": 20,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.319965+00:00",
+      "event_type": "step_planned",
+      "step": 3,
+      "payload": {
+        "thought": "",
+        "planned_tools": [
+          "get_metric",
+          "get_metric",
+          "get_metric",
+          "get_metric"
+        ],
+        "input_tokens": 11340,
+        "output_tokens": 146,
+        "cost_usd": 0.000697272
+      }
+    },
+    {
+      "seq": 21,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.328566+00:00",
+      "event_type": "tool_called",
+      "step": 3,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-travel-service_latency",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": true,
+        "duration_ms": 6.5,
+        "new_evidence_ids": [
+          "ev_0051"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 22,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.329713+00:00",
+      "event_type": "evidence_registered",
+      "step": 3,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0051",
+            "service": "ts-travel-service",
+            "tool_name": "get_metric",
+            "summary": "指标 ts-travel-service_latency 注入前后 P95: 0.2994 -> 0.8714"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 23,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.336344+00:00",
+      "event_type": "tool_called",
+      "step": 3,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-travel-service_error",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": true,
+        "duration_ms": 5.4,
+        "new_evidence_ids": [
+          "ev_0052"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 24,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.337342+00:00",
+      "event_type": "evidence_registered",
+      "step": 3,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0052",
+            "service": "ts-travel-service",
+            "tool_name": "get_metric",
+            "summary": "指标 ts-travel-service_error 注入前后 P95: 0.0 -> 0.0"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 25,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.344148+00:00",
+      "event_type": "tool_called",
+      "step": 3,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-travel-service_cpu",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": true,
+        "duration_ms": 5.7,
+        "new_evidence_ids": [
+          "ev_0053"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 26,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.345401+00:00",
+      "event_type": "evidence_registered",
+      "step": 3,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0053",
+            "service": "ts-travel-service",
+            "tool_name": "get_metric",
+            "summary": "指标 ts-travel-service_cpu 注入前后 P95: 4.7147 -> 13.0025"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 27,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.352251+00:00",
+      "event_type": "tool_called",
+      "step": 3,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-seat-service_latency",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": true,
+        "duration_ms": 5.8,
+        "new_evidence_ids": [
+          "ev_0054"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 28,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.353277+00:00",
+      "event_type": "evidence_registered",
+      "step": 3,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0054",
+            "service": "ts-seat-service",
+            "tool_name": "get_metric",
+            "summary": "指标 ts-seat-service_latency 注入前后 P95: 0.0745 -> 0.4023"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 29,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:36.354531+00:00",
+      "event_type": "ranking_updated",
+      "step": 3,
+      "payload": {
+        "previous_top5": [
+          "ts-travel-service",
+          "ts-order-other-service",
+          "ts-preserve-other-service",
+          "ts-seat-service",
+          "ts-order-service"
+        ],
+        "current_top5": [
+          "ts-travel-service",
+          "ts-order-other-service",
+          "ts-seat-service",
+          "ts-preserve-other-service",
+          "ts-order-service"
+        ]
+      }
+    },
+    {
+      "seq": 30,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.096054+00:00",
+      "event_type": "step_planned",
+      "step": 4,
+      "payload": {
+        "thought": "",
+        "planned_tools": [
+          "get_metric",
+          "get_metric",
+          "get_metric",
+          "get_metric"
+        ],
+        "input_tokens": 14031,
+        "output_tokens": 144,
+        "cost_usd": 0.000610506
+      }
+    },
+    {
+      "seq": 31,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.103743+00:00",
+      "event_type": "tool_called",
+      "step": 4,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-seat-service_cpu",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": true,
+        "duration_ms": 5.7,
+        "new_evidence_ids": [
+          "ev_0055"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 32,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.104701+00:00",
+      "event_type": "evidence_registered",
+      "step": 4,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0055",
+            "service": "ts-seat-service",
+            "tool_name": "get_metric",
+            "summary": "指标 ts-seat-service_cpu 注入前后 P95: 3.8455 -> 3.5428"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 33,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.106805+00:00",
+      "event_type": "tool_called",
+      "step": 4,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-seat-service_error",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": false,
+        "error": "未知的指标名称",
+        "duration_ms": 1.1
+      }
+    },
+    {
+      "seq": 34,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.113574+00:00",
+      "event_type": "tool_called",
+      "step": 4,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-seat-service_socket",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": true,
+        "duration_ms": 5.7,
+        "new_evidence_ids": [
+          "ev_0056"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 35,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.114683+00:00",
+      "event_type": "evidence_registered",
+      "step": 4,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0056",
+            "service": "ts-seat-service",
+            "tool_name": "get_metric",
+            "summary": "指标 ts-seat-service_socket 注入前后 P95: 13.0 -> 16.0"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 36,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.121004+00:00",
+      "event_type": "tool_called",
+      "step": 4,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-travel-service_socket",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": true,
+        "duration_ms": 5.2,
+        "new_evidence_ids": [
+          "ev_0057"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 37,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.121992+00:00",
+      "event_type": "evidence_registered",
+      "step": 4,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0057",
+            "service": "ts-travel-service",
+            "tool_name": "get_metric",
+            "summary": "指标 ts-travel-service_socket 注入前后 P95: 20.0 -> 24.0"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 38,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.123326+00:00",
+      "event_type": "ranking_updated",
+      "step": 4,
+      "payload": {
+        "previous_top5": [
+          "ts-travel-service",
+          "ts-order-other-service",
+          "ts-seat-service",
+          "ts-preserve-other-service",
+          "ts-order-service"
+        ],
+        "current_top5": [
+          "ts-travel-service",
+          "ts-seat-service",
+          "ts-order-other-service",
+          "ts-preserve-other-service",
+          "ts-order-service"
+        ]
+      }
+    },
+    {
+      "seq": 39,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:37.873193+00:00",
+      "event_type": "step_planned",
+      "step": 5,
+      "payload": {
+        "thought": "",
+        "planned_tools": [
+          "compare_call_edges",
+          "search_logs",
+          "get_metric"
+        ],
+        "input_tokens": 16089,
+        "output_tokens": 170,
+        "cost_usd": 0.00053967
+      }
+    },
+    {
+      "seq": 40,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:38.985870+00:00",
+      "event_type": "tool_called",
+      "step": 5,
+      "payload": {
+        "tool": "compare_call_edges",
+        "args": {
+          "caller": null,
+          "callee": "ts-seat-service",
+          "start": null,
+          "end": null,
+          "top_k": 10
+        },
+        "ok": true,
+        "duration_ms": 1109.7,
+        "new_evidence_ids": [
+          "ev_0058",
+          "ev_0059",
+          "ev_0060",
+          "ev_0061",
+          "ev_0062"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 41,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:38.987592+00:00",
+      "event_type": "evidence_registered",
+      "step": 5,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0058",
+            "service": "ts-seat-service",
+            "tool_name": "compare_call_edges",
+            "summary": "调用边 ts-travel-service -> ts-seat-service 子 Span P95(ms): 58.31 -> 697.9 (delta=639.59ms)"
+          },
+          {
+            "evidence_id": "ev_0059",
+            "service": "ts-seat-service",
+            "tool_name": "compare_call_edges",
+            "summary": "调用边 ts-preserve-service -> ts-seat-service 子 Span P95(ms): 66.41 -> 500.9 (delta=434.49ms)"
+          },
+          {
+            "evidence_id": "ev_0060",
+            "service": "ts-seat-service",
+            "tool_name": "compare_call_edges",
+            "summary": "调用边 ts-travel2-service -> ts-seat-service 子 Span P95(ms): 52.78 -> 52.8 (delta=0.02ms)"
+          },
+          {
+            "evidence_id": "ev_0061",
+            "service": "ts-seat-service",
+            "tool_name": "compare_call_edges",
+            "summary": "调用边 ts-preserve-other-service -> ts-seat-service 子 Span P95(ms): 46.8 -> 46.39 (delta=-0.41ms)"
+          },
+          {
+            "evidence_id": "ev_0062",
+            "service": null,
+            "tool_name": "compare_call_edges",
+            "summary": "调用链覆盖与路线 B 限制: 按路线 B 仅对比实际观测到的跨服务调用边与时间窗统计，不做单请求剩余时长归因；窗口内无 ts-ui-dashboard Span，入口指标与后端调用边无法按单请求 ID 直接串联；traces.csv 的 statusCode 全空，无法从调用边确认 HTTP/gRPC 状态报错"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 42,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:40.236483+00:00",
+      "event_type": "tool_called",
+      "step": 5,
+      "payload": {
+        "tool": "search_logs",
+        "args": {
+          "service": "ts-seat-service",
+          "pattern": "error|exception|timeout|fail|refused|slow",
+          "start": null,
+          "end": null,
+          "limit": 10
+        },
+        "ok": true,
+        "duration_ms": 1247.6,
+        "new_evidence_ids": [
+          "ev_0063"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 43,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:40.237678+00:00",
+      "event_type": "evidence_registered",
+      "step": 5,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0063",
+            "service": "ts-seat-service",
+            "tool_name": "search_logs",
+            "summary": "日志检索匹配 0 行（service=ts-seat-service, pattern=error|exception|timeout|fail|refused|slow）"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 44,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:40.244300+00:00",
+      "event_type": "tool_called",
+      "step": 5,
+      "payload": {
+        "tool": "get_metric",
+        "args": {
+          "name": "ts-seat-service_mem",
+          "start": null,
+          "end": null,
+          "points": 40
+        },
+        "ok": true,
+        "duration_ms": 5.5,
+        "new_evidence_ids": [
+          "ev_0064"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "seq": 45,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:40.245589+00:00",
+      "event_type": "evidence_registered",
+      "step": 5,
+      "payload": {
+        "items": [
+          {
+            "evidence_id": "ev_0064",
+            "service": "ts-seat-service",
+            "tool_name": "get_metric",
+            "summary": "指标 ts-seat-service_mem 注入前后 P95: 241106944.0 -> 241467801.6"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 46,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:49.269992+00:00",
+      "event_type": "step_planned",
+      "step": 6,
+      "payload": {
+        "thought": "",
+        "planned_tools": [
+          "finish_investigation"
+        ],
+        "input_tokens": 18428,
+        "output_tokens": 2434,
+        "cost_usd": 0.0019478639999999999
+      }
+    },
+    {
+      "seq": 47,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:49.272403+00:00",
+      "event_type": "ranking_updated",
+      "step": 6,
+      "payload": {
+        "previous_top5": [
+          "ts-travel-service",
+          "ts-seat-service",
+          "ts-order-other-service",
+          "ts-preserve-other-service",
+          "ts-order-service"
+        ],
+        "current_top5": [
+          "ts-travel-service",
+          "ts-seat-service",
+          "ts-preserve-service",
+          "ts-order-other-service",
+          "ts-preserve-other-service"
+        ]
+      }
+    },
+    {
+      "seq": 48,
+      "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+      "case_id": "re2-tt-0009",
+      "timestamp": "2026-11-28T14:04:49.277133+00:00",
+      "event_type": "run_completed",
+      "step": 6,
+      "payload": {
+        "stop_reason": "completed",
+        "stop_detail": "调用边对比显示延迟增量集中在 ts-travel-service→ts-seat-service 边（P90 52→462ms，P95 +640ms），而 ts-travel2-service/ts-preserve-other-service→ts-seat-service 边几乎无变化，说明 ts-seat-service 自身并非全局劣化；ts-travel-service 自身 latency 指标在注入后由 0.18 升至 0.67（P50 0.12→0.71），并出现 506 条注入前为 0 的 ERROR 日志（含 UnknownHostException: ts-ticketinfo-service），其 CPU 仅在窗口末段短暂升高，无内存/磁盘异常。因此定位 ts-travel-service 为根因服务，受害上游为 ts-preserve-service、ts-admin-travel-service 等。由于 statusCode 全空、无 ts-ui-dashboard Span，且日志错误与延迟升高在时间上不完全重合，具体故障机制（delay 注入 vs 依赖解析失败引发的重试/超时）无法唯一确定，fault_type 记为 unknown。",
+        "top_services": [
+          "ts-travel-service",
+          "ts-seat-service",
+          "ts-preserve-service",
+          "ts-order-other-service",
+          "ts-order-service"
+        ],
+        "usage": {
+          "steps_used": 6,
+          "tool_calls_count": 20,
+          "input_tokens": 71984,
+          "output_tokens": 3334,
+          "total_tokens": 75318,
+          "cost_usd": 0.00484,
+          "unpriced_model": false,
+          "duration_s": 45.742,
+          "duplicate_call_count": 0,
+          "invalid_param_count": 1,
+          "citation_intercept_count": 0
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "ev_0001": {
+      "evidence_id": "ev_0001",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "describe_case",
+      "service": null,
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "task.json",
+        "modality": "case_meta",
+        "column": null,
+        "csv_lines": [],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "案例 re2-tt-0009 标准观测窗口 [1708453998, 1708455198)，候选服务 68 个",
+      "metrics_snapshot": {
+        "inject_time": 1708454598,
+        "n_candidate_metrics": 331
+      }
+    },
+    "ev_0002": {
+      "evidence_id": "ev_0002",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-order-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-order-other-service_latency-90",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #1: ts-order-other-service_latency (score=239.091)",
+      "metrics_snapshot": {
+        "name": "ts-order-other-service_latency",
+        "service": "ts-order-other-service",
+        "score": 239.091,
+        "before_p95": 0.0099,
+        "after_p95": 0.0342
+      }
+    },
+    "ev_0003": {
+      "evidence_id": "ev_0003",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-order-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-order-service_latency-90",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #2: ts-order-service_latency (score=74.917)",
+      "metrics_snapshot": {
+        "name": "ts-order-service_latency",
+        "service": "ts-order-service",
+        "score": 74.917,
+        "before_p95": 0.05,
+        "after_p95": 0.0297
+      }
+    },
+    "ev_0004": {
+      "evidence_id": "ev_0004",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-admin-user-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-admin-user-service_cpu",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #3: ts-admin-user-service_cpu (score=70.361)",
+      "metrics_snapshot": {
+        "name": "ts-admin-user-service_cpu",
+        "service": "ts-admin-user-service",
+        "score": 70.361,
+        "before_p95": 0.1173,
+        "after_p95": 0.3289
+      }
+    },
+    "ev_0005": {
+      "evidence_id": "ev_0005",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-service_latency-90",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #4: ts-preserve-service_latency (score=64.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-service_latency",
+        "service": "ts-preserve-service",
+        "score": 64.0,
+        "before_p95": 0.95,
+        "after_p95": 3.8875
+      }
+    },
+    "ev_0006": {
+      "evidence_id": "ev_0006",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-admin-route-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-admin-route-service_cpu",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #5: ts-admin-route-service_cpu (score=56.676)",
+      "metrics_snapshot": {
+        "name": "ts-admin-route-service_cpu",
+        "service": "ts-admin-route-service",
+        "score": 56.676,
+        "before_p95": 0.1448,
+        "after_p95": 0.38
+      }
+    },
+    "ev_0007": {
+      "evidence_id": "ev_0007",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-execute-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-execute-service_cpu",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #6: ts-execute-service_cpu (score=51.458)",
+      "metrics_snapshot": {
+        "name": "ts-execute-service_cpu",
+        "service": "ts-execute-service",
+        "score": 51.458,
+        "before_p95": 0.1093,
+        "after_p95": 0.3173
+      }
+    },
+    "ev_0008": {
+      "evidence_id": "ev_0008",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-food-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-food-service_latency-90",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #7: ts-food-service_latency (score=50.957)",
+      "metrics_snapshot": {
+        "name": "ts-food-service_latency",
+        "service": "ts-food-service",
+        "score": 50.957,
+        "before_p95": 0.093,
+        "after_p95": 0.4629
+      }
+    },
+    "ev_0009": {
+      "evidence_id": "ev_0009",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-travel-plan-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-travel-plan-service_cpu",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #8: ts-travel-plan-service_cpu (score=47.17)",
+      "metrics_snapshot": {
+        "name": "ts-travel-plan-service_cpu",
+        "service": "ts-travel-plan-service",
+        "score": 47.17,
+        "before_p95": 0.1273,
+        "after_p95": 0.3106
+      }
+    },
+    "ev_0010": {
+      "evidence_id": "ev_0010",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-rebook-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-rebook-service_cpu",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #9: ts-rebook-service_cpu (score=44.92)",
+      "metrics_snapshot": {
+        "name": "ts-rebook-service_cpu",
+        "service": "ts-rebook-service",
+        "score": 44.92,
+        "before_p95": 0.1115,
+        "after_p95": 0.3028
+      }
+    },
+    "ev_0011": {
+      "evidence_id": "ev_0011",
+      "case_id": "re2-tt-0009",
+      "step": 0,
+      "tool_name": "rank_anomalies",
+      "service": "ts-admin-route-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-admin-route-service_mem",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "metrics 异常排名 #10: ts-admin-route-service_mem (score=44.5)",
+      "metrics_snapshot": {
+        "name": "ts-admin-route-service_mem",
+        "service": "ts-admin-route-service",
+        "score": 44.5,
+        "before_p95": 197070848.0,
+        "after_p95": 197427200.0
+      }
+    },
+    "ev_0012": {
+      "evidence_id": "ev_0012",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "compare_call_edges",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [
+          681847,
+          681848
+        ],
+        "trace_id": "61917d4e6c0460c213711cbc8cc5816b",
+        "span_ids": [
+          "e3777338cf9c892f",
+          "5d093dffbdfe4df7"
+        ],
+        "caller": "ts-preserve-service",
+        "callee": "ts-travel-service",
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用边 ts-preserve-service -> ts-travel-service 子 Span P95(ms): 380.39 -> 1670.46 (delta=1290.07ms)",
+      "metrics_snapshot": {
+        "caller": "ts-preserve-service",
+        "callee": "ts-travel-service",
+        "before": {
+          "calls": 50,
+          "p50_ms": 271.83,
+          "p90_ms": 304.92,
+          "p95_ms": 380.39
+        },
+        "after": {
+          "calls": 50,
+          "p50_ms": 700.85,
+          "p90_ms": 1518.15,
+          "p95_ms": 1670.46
+        },
+        "delta_p95_ms": 1290.07,
+        "ratio_p90": 4.98
+      }
+    },
+    "ev_0013": {
+      "evidence_id": "ev_0013",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "compare_call_edges",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [
+          494001,
+          494006
+        ],
+        "trace_id": "3de0ddb750d57fd2dbe908f6e4c245b9",
+        "span_ids": [
+          "5670160f02fddd9b",
+          "d0736554c13c0f21"
+        ],
+        "caller": "ts-admin-travel-service",
+        "callee": "ts-travel-service",
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用边 ts-admin-travel-service -> ts-travel-service 子 Span P95(ms): 80.07 -> 1069.65 (delta=989.58ms)",
+      "metrics_snapshot": {
+        "caller": "ts-admin-travel-service",
+        "callee": "ts-travel-service",
+        "before": {
+          "calls": 98,
+          "p50_ms": 67.52,
+          "p90_ms": 76.27,
+          "p95_ms": 80.07
+        },
+        "after": {
+          "calls": 90,
+          "p50_ms": 275.37,
+          "p90_ms": 711.37,
+          "p95_ms": 1069.65
+        },
+        "delta_p95_ms": 989.58,
+        "ratio_p90": 9.33
+      }
+    },
+    "ev_0014": {
+      "evidence_id": "ev_0014",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "compare_call_edges",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [
+          493969,
+          493970
+        ],
+        "trace_id": "12982a18f7f87947d4d71ca11d7b74f2",
+        "span_ids": [
+          "806a334521938d5b",
+          "de464b8228e15a0c"
+        ],
+        "caller": "ts-travel-service",
+        "callee": "ts-seat-service",
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用边 ts-travel-service -> ts-seat-service 子 Span P95(ms): 58.31 -> 697.9 (delta=639.59ms)",
+      "metrics_snapshot": {
+        "caller": "ts-travel-service",
+        "callee": "ts-seat-service",
+        "before": {
+          "calls": 1148,
+          "p50_ms": 42.72,
+          "p90_ms": 52.33,
+          "p95_ms": 58.31
+        },
+        "after": {
+          "calls": 1074,
+          "p50_ms": 56.06,
+          "p90_ms": 461.99,
+          "p95_ms": 697.9
+        },
+        "delta_p95_ms": 639.59,
+        "ratio_p90": 8.83
+      }
+    },
+    "ev_0015": {
+      "evidence_id": "ev_0015",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "compare_call_edges",
+      "service": null,
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用链覆盖与路线 B 限制: 按路线 B 仅对比实际观测到的跨服务调用边与时间窗统计，不做单请求剩余时长归因；窗口内无 ts-ui-dashboard Span，入口指标与后端调用边无法按单请求 ID 直接串联；traces.csv 的 statusCode 全空，无法从调用边确认 HTTP/gRPC 状态报错",
+      "metrics_snapshot": {
+        "total_spans": 718091,
+        "nonempty_parent_spans": 711998,
+        "resolved_parent_links": 711995,
+        "parent_link_hit_rate": 1.0,
+        "visible_traces": 6094,
+        "single_root_resolved_traces": 6093,
+        "dashboard_span_count": 0,
+        "has_status_code": false
+      }
+    },
+    "ev_0016": {
+      "evidence_id": "ev_0016",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-order-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-order-other-service_POST",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #1: ts-order-other-service_POST (score=18.0)",
+      "metrics_snapshot": {
+        "name": "ts-order-other-service_POST",
+        "service": "ts-order-other-service",
+        "score": 18.0,
+        "before_max": 5.0,
+        "after_max": 18.0
+      }
+    },
+    "ev_0017": {
+      "evidence_id": "ev_0017",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-route-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-route-service_GET",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #2: ts-route-service_GET (score=14.0)",
+      "metrics_snapshot": {
+        "name": "ts-route-service_GET",
+        "service": "ts-route-service",
+        "score": 14.0,
+        "before_max": 5.0,
+        "after_max": 14.0
+      }
+    },
+    "ev_0018": {
+      "evidence_id": "ev_0018",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-travel-service_TripRepository.findByTripId",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #3: ts-travel-service_TripRepository.findByTripId (score=14.0)",
+      "metrics_snapshot": {
+        "name": "ts-travel-service_TripRepository.findByTripId",
+        "service": "ts-travel-service",
+        "score": 14.0,
+        "before_max": 4.0,
+        "after_max": 14.0
+      }
+    },
+    "ev_0019": {
+      "evidence_id": "ev_0019",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-travel-service_find-ts.trip",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #4: ts-travel-service_find-ts.trip (score=14.0)",
+      "metrics_snapshot": {
+        "name": "ts-travel-service_find-ts.trip",
+        "service": "ts-travel-service",
+        "score": 14.0,
+        "before_max": 5.0,
+        "after_max": 14.0
+      }
+    },
+    "ev_0020": {
+      "evidence_id": "ev_0020",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-train-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-train-service_GET",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #5: ts-train-service_GET (score=13.0)",
+      "metrics_snapshot": {
+        "name": "ts-train-service_GET",
+        "service": "ts-train-service",
+        "score": 13.0,
+        "before_max": 2.0,
+        "after_max": 13.0
+      }
+    },
+    "ev_0021": {
+      "evidence_id": "ev_0021",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-ticketinfo-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-ticketinfo-service_GET",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #6: ts-ticketinfo-service_GET (score=13.0)",
+      "metrics_snapshot": {
+        "name": "ts-ticketinfo-service_GET",
+        "service": "ts-ticketinfo-service",
+        "score": 13.0,
+        "before_max": 2.0,
+        "after_max": 13.0
+      }
+    },
+    "ev_0022": {
+      "evidence_id": "ev_0022",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-order-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-order-other-service_POST-orderOtherService-orderOther-tickets",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #7: ts-order-other-service_POST-orderOtherService-orderOther-tickets (score=13.0)",
+      "metrics_snapshot": {
+        "name": "ts-order-other-service_POST-orderOtherService-orderOther-tickets",
+        "service": "ts-order-other-service",
+        "score": 13.0,
+        "before_max": 4.0,
+        "after_max": 13.0
+      }
+    },
+    "ev_0023": {
+      "evidence_id": "ev_0023",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-seat-service_POST-seatservice-seats-left-tickets",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #8: ts-seat-service_POST-seatservice-seats-left-tickets (score=10.0)",
+      "metrics_snapshot": {
+        "name": "ts-seat-service_POST-seatservice-seats-left-tickets",
+        "service": "ts-seat-service",
+        "score": 10.0,
+        "before_max": 2.0,
+        "after_max": 10.0
+      }
+    },
+    "ev_0024": {
+      "evidence_id": "ev_0024",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-order-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-order-other-service_GET",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #9: ts-order-other-service_GET (score=10.0)",
+      "metrics_snapshot": {
+        "name": "ts-order-other-service_GET",
+        "service": "ts-order-other-service",
+        "score": 10.0,
+        "before_max": 2.0,
+        "after_max": 10.0
+      }
+    },
+    "ev_0025": {
+      "evidence_id": "ev_0025",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-order-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "tracets_lat.csv",
+        "modality": "metrics",
+        "column": "ts-order-other-service_OrderOtherRepository.findByTravelDateAndTrainNumber",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "trace_latency 异常排名 #10: ts-order-other-service_OrderOtherRepository.findByTravelDateAndTrainNumber (score=10.0)",
+      "metrics_snapshot": {
+        "name": "ts-order-other-service_OrderOtherRepository.findByTravelDateAndTrainNumber",
+        "service": "ts-order-other-service",
+        "score": 10.0,
+        "before_max": 2.0,
+        "after_max": 10.0
+      }
+    },
+    "ev_0026": {
+      "evidence_id": "ev_0026",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-travel-service_168",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #1: ts-travel-service_168 (score=506.0)",
+      "metrics_snapshot": {
+        "name": "ts-travel-service_168",
+        "service": "ts-travel-service",
+        "score": 506.0,
+        "before_max": 0.0,
+        "after_max": 506.0
+      }
+    },
+    "ev_0027": {
+      "evidence_id": "ev_0027",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-service_165",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #2: ts-preserve-service_165 (score=5.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-service_165",
+        "service": "ts-preserve-service",
+        "score": 5.0,
+        "before_max": 5.0,
+        "after_max": 5.0
+      }
+    },
+    "ev_0028": {
+      "evidence_id": "ev_0028",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-order-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-order-service_29",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #3: ts-order-service_29 (score=4.154)",
+      "metrics_snapshot": {
+        "name": "ts-order-service_29",
+        "service": "ts-order-service",
+        "score": 4.154,
+        "before_max": 52.0,
+        "after_max": 45.0
+      }
+    },
+    "ev_0029": {
+      "evidence_id": "ev_0029",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-other-service_74",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #4: ts-preserve-other-service_74 (score=4.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-other-service_74",
+        "service": "ts-preserve-other-service",
+        "score": 4.0,
+        "before_max": 3.0,
+        "after_max": 4.0
+      }
+    },
+    "ev_0030": {
+      "evidence_id": "ev_0030",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-other-service_75",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #5: ts-preserve-other-service_75 (score=4.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-other-service_75",
+        "service": "ts-preserve-other-service",
+        "score": 4.0,
+        "before_max": 3.0,
+        "after_max": 4.0
+      }
+    },
+    "ev_0031": {
+      "evidence_id": "ev_0031",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-other-service_76",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #6: ts-preserve-other-service_76 (score=4.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-other-service_76",
+        "service": "ts-preserve-other-service",
+        "score": 4.0,
+        "before_max": 3.0,
+        "after_max": 4.0
+      }
+    },
+    "ev_0032": {
+      "evidence_id": "ev_0032",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-other-service_77",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #7: ts-preserve-other-service_77 (score=4.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-other-service_77",
+        "service": "ts-preserve-other-service",
+        "score": 4.0,
+        "before_max": 3.0,
+        "after_max": 4.0
+      }
+    },
+    "ev_0033": {
+      "evidence_id": "ev_0033",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-other-service_87",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #8: ts-preserve-other-service_87 (score=4.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-other-service_87",
+        "service": "ts-preserve-other-service",
+        "score": 4.0,
+        "before_max": 3.0,
+        "after_max": 4.0
+      }
+    },
+    "ev_0034": {
+      "evidence_id": "ev_0034",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-other-service_88",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #9: ts-preserve-other-service_88 (score=4.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-other-service_88",
+        "service": "ts-preserve-other-service",
+        "score": 4.0,
+        "before_max": 12.0,
+        "after_max": 16.0
+      }
+    },
+    "ev_0035": {
+      "evidence_id": "ev_0035",
+      "case_id": "re2-tt-0009",
+      "step": 1,
+      "tool_name": "rank_anomalies",
+      "service": "ts-preserve-other-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logts.csv",
+        "modality": "metrics",
+        "column": "ts-preserve-other-service_89",
+        "csv_lines": [
+          11,
+          90
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "logs 异常排名 #10: ts-preserve-other-service_89 (score=4.0)",
+      "metrics_snapshot": {
+        "name": "ts-preserve-other-service_89",
+        "service": "ts-preserve-other-service",
+        "score": 4.0,
+        "before_max": 9.0,
+        "after_max": 12.0
+      }
+    },
+    "ev_0036": {
+      "evidence_id": "ev_0036",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "search_logs",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logs.csv",
+        "modality": "logs",
+        "column": null,
+        "csv_lines": [
+          244074,
+          244203,
+          244333,
+          245102
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": "error|exception|timeout|fail|refused",
+        "zero_match": false
+      },
+      "summary": "服务 ts-travel-service 日志模板命中 before=0 -> after=4",
+      "metrics_snapshot": {
+        "before": 0,
+        "after": 4,
+        "delta": 4
+      }
+    },
+    "ev_0037": {
+      "evidence_id": "ev_0037",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "search_logs",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logs.csv",
+        "modality": "logs",
+        "column": null,
+        "csv_lines": [
+          244076,
+          244205,
+          244336,
+          245104
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": "error|exception|timeout|fail|refused",
+        "zero_match": false
+      },
+      "summary": "服务 ts-travel-service 日志模板命中 before=0 -> after=4",
+      "metrics_snapshot": {
+        "before": 0,
+        "after": 4,
+        "delta": 4
+      }
+    },
+    "ev_0038": {
+      "evidence_id": "ev_0038",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "search_logs",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logs.csv",
+        "modality": "logs",
+        "column": null,
+        "csv_lines": [
+          244133,
+          244264,
+          244393,
+          245161
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": "error|exception|timeout|fail|refused",
+        "zero_match": false
+      },
+      "summary": "服务 ts-travel-service 日志模板命中 before=0 -> after=4",
+      "metrics_snapshot": {
+        "before": 0,
+        "after": 4,
+        "delta": 4
+      }
+    },
+    "ev_0039": {
+      "evidence_id": "ev_0039",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "search_logs",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logs.csv",
+        "modality": "logs",
+        "column": null,
+        "csv_lines": [
+          244190,
+          244320,
+          244449,
+          245217
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": "error|exception|timeout|fail|refused",
+        "zero_match": false
+      },
+      "summary": "服务 ts-travel-service 日志模板命中 before=0 -> after=4",
+      "metrics_snapshot": {
+        "before": 0,
+        "after": 4,
+        "delta": 4
+      }
+    },
+    "ev_0040": {
+      "evidence_id": "ev_0040",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          590536
+        ],
+        "trace_id": "c03debf1649f54263d1f1a842cf169a2",
+        "span_ids": [
+          "57d32c5201e3388b"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "find ts.trip",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-travel-service::find ts.trip P95(ms): 1.6 -> 207.54 (P90倍率=142.73)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 3088,
+          "p50_ms": 1.19,
+          "p90_ms": 1.42,
+          "p95_ms": 1.6
+        },
+        "after": {
+          "requests": 2923,
+          "p50_ms": 1.22,
+          "p90_ms": 202.68,
+          "p95_ms": 207.54
+        },
+        "change_ratio_p90": 142.73,
+        "delta_p95_ms": 205.94
+      }
+    },
+    "ev_0041": {
+      "evidence_id": "ev_0041",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          590535
+        ],
+        "trace_id": "c03debf1649f54263d1f1a842cf169a2",
+        "span_ids": [
+          "6305924182af0b83"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "TripRepository.findByTripId",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-travel-service::TripRepository.findByTripId P95(ms): 2.01 -> 208.11 (P90倍率=112.33)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 2738,
+          "p50_ms": 1.56,
+          "p90_ms": 1.81,
+          "p95_ms": 2.01
+        },
+        "after": {
+          "requests": 2595,
+          "p50_ms": 1.6,
+          "p90_ms": 203.31,
+          "p95_ms": 208.11
+        },
+        "change_ratio_p90": 112.33,
+        "delta_p95_ms": 206.1
+      }
+    },
+    "ev_0042": {
+      "evidence_id": "ev_0042",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          494021
+        ],
+        "trace_id": "12982a18f7f87947d4d71ca11d7b74f2",
+        "span_ids": [
+          "26b8e5e6f3acd881"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "GET /api/v1/travelservice/train_types/{tripId}",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-travel-service::GET /api/v1/travelservice/train_types/{tripId} P95(ms): 13.47 -> 225.8 (P90倍率=18.1)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 1198,
+          "p50_ms": 10.46,
+          "p90_ms": 12.08,
+          "p95_ms": 13.47
+        },
+        "after": {
+          "requests": 1124,
+          "p50_ms": 11.2,
+          "p90_ms": 218.68,
+          "p95_ms": 225.8
+        },
+        "change_ratio_p90": 18.1,
+        "delta_p95_ms": 212.33
+      }
+    },
+    "ev_0043": {
+      "evidence_id": "ev_0043",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          558931
+        ],
+        "trace_id": "00de63021ac187c721f3f57aca0acc3a",
+        "span_ids": [
+          "1f5be45d431f183a"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "GET /api/v1/travelservice/routes/{tripId}",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-travel-service::GET /api/v1/travelservice/routes/{tripId} P95(ms): 16.28 -> 254.94 (P90倍率=17.7)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 1440,
+          "p50_ms": 10.03,
+          "p90_ms": 12.35,
+          "p95_ms": 16.28
+        },
+        "after": {
+          "requests": 1371,
+          "p50_ms": 10.71,
+          "p90_ms": 218.59,
+          "p95_ms": 254.94
+        },
+        "change_ratio_p90": 17.7,
+        "delta_p95_ms": 238.66
+      }
+    },
+    "ev_0044": {
+      "evidence_id": "ev_0044",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          494006
+        ],
+        "trace_id": "3de0ddb750d57fd2dbe908f6e4c245b9",
+        "span_ids": [
+          "d0736554c13c0f21"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "GET /api/v1/travelservice/admin_trip",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-travel-service::GET /api/v1/travelservice/admin_trip P95(ms): 80.07 -> 1069.65 (P90倍率=9.33)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 98,
+          "p50_ms": 67.52,
+          "p90_ms": 76.27,
+          "p95_ms": 80.07
+        },
+        "after": {
+          "requests": 90,
+          "p50_ms": 275.37,
+          "p90_ms": 711.37,
+          "p95_ms": 1069.65
+        },
+        "change_ratio_p90": 9.33,
+        "delta_p95_ms": 989.58
+      }
+    },
+    "ev_0045": {
+      "evidence_id": "ev_0045",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 覆盖度核查: 窗口内 traces.csv 不含 ts-ui-dashboard Span，无法将入口延迟按单请求连接到下游；窗口内 traces.csv 的 statusCode 全空，无法从 Span 状态直接确认请求报错",
+      "metrics_snapshot": {
+        "has_status_code": false,
+        "dashboard_span_count": 0
+      }
+    },
+    "ev_0046": {
+      "evidence_id": "ev_0046",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          669143
+        ],
+        "trace_id": "049b7e30a3228b102330fe51cf318065",
+        "span_ids": [
+          "1e8e14bce0c3980f"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "POST /api/v1/seatservice/seats",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-seat-service::POST /api/v1/seatservice/seats P95(ms): 51.29 -> 464.34 (P90倍率=6.5)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 72,
+          "p50_ms": 39.81,
+          "p90_ms": 47.38,
+          "p95_ms": 51.29
+        },
+        "after": {
+          "requests": 81,
+          "p50_ms": 43.74,
+          "p90_ms": 307.87,
+          "p95_ms": 464.34
+        },
+        "change_ratio_p90": 6.5,
+        "delta_p95_ms": 413.05
+      }
+    },
+    "ev_0047": {
+      "evidence_id": "ev_0047",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          493970
+        ],
+        "trace_id": "12982a18f7f87947d4d71ca11d7b74f2",
+        "span_ids": [
+          "de464b8228e15a0c"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "POST /api/v1/seatservice/seats/left_tickets",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-seat-service::POST /api/v1/seatservice/seats/left_tickets P95(ms): 54.42 -> 447.82 (P90倍率=5.07)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 2910,
+          "p50_ms": 41.96,
+          "p90_ms": 50.21,
+          "p95_ms": 54.42
+        },
+        "after": {
+          "requests": 2798,
+          "p50_ms": 44.41,
+          "p90_ms": 254.32,
+          "p95_ms": 447.82
+        },
+        "change_ratio_p90": 5.07,
+        "delta_p95_ms": 393.4
+      }
+    },
+    "ev_0048": {
+      "evidence_id": "ev_0048",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          558930
+        ],
+        "trace_id": "00de63021ac187c721f3f57aca0acc3a",
+        "span_ids": [
+          "d88b5e49a6836b05"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "GET",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-seat-service::GET P95(ms): 15.26 -> 216.84 (P90倍率=1.37)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 8875,
+          "p50_ms": 11.57,
+          "p90_ms": 13.77,
+          "p95_ms": 15.26
+        },
+        "after": {
+          "requests": 8556,
+          "p50_ms": 11.77,
+          "p90_ms": 18.81,
+          "p95_ms": 216.84
+        },
+        "change_ratio_p90": 1.37,
+        "delta_p95_ms": 201.58
+      }
+    },
+    "ev_0049": {
+      "evidence_id": "ev_0049",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [
+          567873
+        ],
+        "trace_id": "af2f1f8786e8402c2164467c83830aa1",
+        "span_ids": [
+          "9c4c0202d3206085"
+        ],
+        "caller": null,
+        "callee": null,
+        "operation": "POST",
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 操作 ts-seat-service::POST P95(ms): 14.06 -> 15.33 (P90倍率=1.09)",
+      "metrics_snapshot": {
+        "before": {
+          "requests": 2982,
+          "p50_ms": 7.55,
+          "p90_ms": 12.0,
+          "p95_ms": 14.06
+        },
+        "after": {
+          "requests": 2879,
+          "p50_ms": 8.1,
+          "p90_ms": 13.1,
+          "p95_ms": 15.33
+        },
+        "change_ratio_p90": 1.09,
+        "delta_p95_ms": 1.27
+      }
+    },
+    "ev_0050": {
+      "evidence_id": "ev_0050",
+      "case_id": "re2-tt-0009",
+      "step": 2,
+      "tool_name": "trace_summary",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "traces",
+        "column": null,
+        "csv_lines": [],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "Trace 覆盖度核查: 窗口内 traces.csv 不含 ts-ui-dashboard Span，无法将入口延迟按单请求连接到下游；窗口内 traces.csv 的 statusCode 全空，无法从 Span 状态直接确认请求报错",
+      "metrics_snapshot": {
+        "has_status_code": false,
+        "dashboard_span_count": 0
+      }
+    },
+    "ev_0051": {
+      "evidence_id": "ev_0051",
+      "case_id": "re2-tt-0009",
+      "step": 3,
+      "tool_name": "get_metric",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-travel-service_latency-90",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "指标 ts-travel-service_latency 注入前后 P95: 0.2994 -> 0.8714",
+      "metrics_snapshot": {
+        "metric": "ts-travel-service_latency",
+        "before": {
+          "count": 600,
+          "mean": 0.181,
+          "p50": 0.1246,
+          "p95": 0.2994,
+          "max": 0.3189
+        },
+        "after": {
+          "count": 600,
+          "mean": 0.6741,
+          "p50": 0.7103,
+          "p95": 0.8714,
+          "max": 0.9589
+        }
+      }
+    },
+    "ev_0052": {
+      "evidence_id": "ev_0052",
+      "case_id": "re2-tt-0009",
+      "step": 3,
+      "tool_name": "get_metric",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-travel-service_error",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "指标 ts-travel-service_error 注入前后 P95: 0.0 -> 0.0",
+      "metrics_snapshot": {
+        "metric": "ts-travel-service_error",
+        "before": {
+          "count": 600,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "after": {
+          "count": 600,
+          "mean": 0.0017,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.067
+        }
+      }
+    },
+    "ev_0053": {
+      "evidence_id": "ev_0053",
+      "case_id": "re2-tt-0009",
+      "step": 3,
+      "tool_name": "get_metric",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-travel-service_cpu",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "指标 ts-travel-service_cpu 注入前后 P95: 4.7147 -> 13.0025",
+      "metrics_snapshot": {
+        "metric": "ts-travel-service_cpu",
+        "before": {
+          "count": 600,
+          "mean": 3.7106,
+          "p50": 3.7175,
+          "p95": 4.7147,
+          "max": 5.6314
+        },
+        "after": {
+          "count": 600,
+          "mean": 4.5279,
+          "p50": 3.7472,
+          "p95": 13.0025,
+          "max": 16.9528
+        }
+      }
+    },
+    "ev_0054": {
+      "evidence_id": "ev_0054",
+      "case_id": "re2-tt-0009",
+      "step": 3,
+      "tool_name": "get_metric",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-seat-service_latency-90",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "指标 ts-seat-service_latency 注入前后 P95: 0.0745 -> 0.4023",
+      "metrics_snapshot": {
+        "metric": "ts-seat-service_latency",
+        "before": {
+          "count": 600,
+          "mean": 0.0615,
+          "p50": 0.0639,
+          "p95": 0.0745,
+          "max": 0.0757
+        },
+        "after": {
+          "count": 600,
+          "mean": 0.3038,
+          "p50": 0.3318,
+          "p95": 0.4023,
+          "max": 0.4263
+        }
+      }
+    },
+    "ev_0055": {
+      "evidence_id": "ev_0055",
+      "case_id": "re2-tt-0009",
+      "step": 4,
+      "tool_name": "get_metric",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-seat-service_cpu",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "指标 ts-seat-service_cpu 注入前后 P95: 3.8455 -> 3.5428",
+      "metrics_snapshot": {
+        "metric": "ts-seat-service_cpu",
+        "before": {
+          "count": 600,
+          "mean": 3.1415,
+          "p50": 3.1686,
+          "p95": 3.8455,
+          "max": 4.3672
+        },
+        "after": {
+          "count": 600,
+          "mean": 2.8623,
+          "p50": 2.8185,
+          "p95": 3.5428,
+          "max": 3.6089
+        }
+      }
+    },
+    "ev_0056": {
+      "evidence_id": "ev_0056",
+      "case_id": "re2-tt-0009",
+      "step": 4,
+      "tool_name": "get_metric",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-seat-service_socket",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "指标 ts-seat-service_socket 注入前后 P95: 13.0 -> 16.0",
+      "metrics_snapshot": {
+        "metric": "ts-seat-service_socket",
+        "before": {
+          "count": 600,
+          "mean": 11.3317,
+          "p50": 11.0,
+          "p95": 13.0,
+          "max": 14.0
+        },
+        "after": {
+          "count": 600,
+          "mean": 12.6,
+          "p50": 12.0,
+          "p95": 16.0,
+          "max": 17.0
+        }
+      }
+    },
+    "ev_0057": {
+      "evidence_id": "ev_0057",
+      "case_id": "re2-tt-0009",
+      "step": 4,
+      "tool_name": "get_metric",
+      "service": "ts-travel-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-travel-service_socket",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "指标 ts-travel-service_socket 注入前后 P95: 20.0 -> 24.0",
+      "metrics_snapshot": {
+        "metric": "ts-travel-service_socket",
+        "before": {
+          "count": 600,
+          "mean": 16.845,
+          "p50": 17.0,
+          "p95": 20.0,
+          "max": 20.0
+        },
+        "after": {
+          "count": 600,
+          "mean": 20.4883,
+          "p50": 20.0,
+          "p95": 24.0,
+          "max": 27.0
+        }
+      }
+    },
+    "ev_0058": {
+      "evidence_id": "ev_0058",
+      "case_id": "re2-tt-0009",
+      "step": 5,
+      "tool_name": "compare_call_edges",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [
+          493969,
+          493970
+        ],
+        "trace_id": "12982a18f7f87947d4d71ca11d7b74f2",
+        "span_ids": [
+          "806a334521938d5b",
+          "de464b8228e15a0c"
+        ],
+        "caller": "ts-travel-service",
+        "callee": "ts-seat-service",
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用边 ts-travel-service -> ts-seat-service 子 Span P95(ms): 58.31 -> 697.9 (delta=639.59ms)",
+      "metrics_snapshot": {
+        "caller": "ts-travel-service",
+        "callee": "ts-seat-service",
+        "before": {
+          "calls": 1148,
+          "p50_ms": 42.72,
+          "p90_ms": 52.33,
+          "p95_ms": 58.31
+        },
+        "after": {
+          "calls": 1074,
+          "p50_ms": 56.06,
+          "p90_ms": 461.99,
+          "p95_ms": 697.9
+        },
+        "delta_p95_ms": 639.59,
+        "ratio_p90": 8.83
+      }
+    },
+    "ev_0059": {
+      "evidence_id": "ev_0059",
+      "case_id": "re2-tt-0009",
+      "step": 5,
+      "tool_name": "compare_call_edges",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [
+          669142,
+          669143
+        ],
+        "trace_id": "049b7e30a3228b102330fe51cf318065",
+        "span_ids": [
+          "7f4bc4c335f26fa9",
+          "1e8e14bce0c3980f"
+        ],
+        "caller": "ts-preserve-service",
+        "callee": "ts-seat-service",
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用边 ts-preserve-service -> ts-seat-service 子 Span P95(ms): 66.41 -> 500.9 (delta=434.49ms)",
+      "metrics_snapshot": {
+        "caller": "ts-preserve-service",
+        "callee": "ts-seat-service",
+        "before": {
+          "calls": 50,
+          "p50_ms": 41.04,
+          "p90_ms": 48.75,
+          "p95_ms": 66.41
+        },
+        "after": {
+          "calls": 50,
+          "p50_ms": 47.94,
+          "p90_ms": 405.21,
+          "p95_ms": 500.9
+        },
+        "delta_p95_ms": 434.49,
+        "ratio_p90": 8.31
+      }
+    },
+    "ev_0060": {
+      "evidence_id": "ev_0060",
+      "case_id": "re2-tt-0009",
+      "step": 5,
+      "tool_name": "compare_call_edges",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [
+          743254,
+          743257
+        ],
+        "trace_id": "65f140854d68f1df1ccb7505a4fc5369",
+        "span_ids": [
+          "67a051df39d42b6f",
+          "ccca74669c82b8d0"
+        ],
+        "caller": "ts-travel2-service",
+        "callee": "ts-seat-service",
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用边 ts-travel2-service -> ts-seat-service 子 Span P95(ms): 52.78 -> 52.8 (delta=0.02ms)",
+      "metrics_snapshot": {
+        "caller": "ts-travel2-service",
+        "callee": "ts-seat-service",
+        "before": {
+          "calls": 1762,
+          "p50_ms": 41.58,
+          "p90_ms": 48.63,
+          "p95_ms": 52.78
+        },
+        "after": {
+          "calls": 1724,
+          "p50_ms": 42.68,
+          "p90_ms": 50.14,
+          "p95_ms": 52.8
+        },
+        "delta_p95_ms": 0.02,
+        "ratio_p90": 1.03
+      }
+    },
+    "ev_0061": {
+      "evidence_id": "ev_0061",
+      "case_id": "re2-tt-0009",
+      "step": 5,
+      "tool_name": "compare_call_edges",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [
+          567849,
+          567855
+        ],
+        "trace_id": "af2f1f8786e8402c2164467c83830aa1",
+        "span_ids": [
+          "80f3e1370995da10",
+          "bd94f5f289884aa5"
+        ],
+        "caller": "ts-preserve-other-service",
+        "callee": "ts-seat-service",
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用边 ts-preserve-other-service -> ts-seat-service 子 Span P95(ms): 46.8 -> 46.39 (delta=-0.41ms)",
+      "metrics_snapshot": {
+        "caller": "ts-preserve-other-service",
+        "callee": "ts-seat-service",
+        "before": {
+          "calls": 22,
+          "p50_ms": 36.85,
+          "p90_ms": 40.16,
+          "p95_ms": 46.8
+        },
+        "after": {
+          "calls": 31,
+          "p50_ms": 38.08,
+          "p90_ms": 45.39,
+          "p95_ms": 46.39
+        },
+        "delta_p95_ms": -0.41,
+        "ratio_p90": 1.13
+      }
+    },
+    "ev_0062": {
+      "evidence_id": "ev_0062",
+      "case_id": "re2-tt-0009",
+      "step": 5,
+      "tool_name": "compare_call_edges",
+      "service": null,
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "traces.csv",
+        "modality": "call_edges",
+        "column": null,
+        "csv_lines": [],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "调用链覆盖与路线 B 限制: 按路线 B 仅对比实际观测到的跨服务调用边与时间窗统计，不做单请求剩余时长归因；窗口内无 ts-ui-dashboard Span，入口指标与后端调用边无法按单请求 ID 直接串联；traces.csv 的 statusCode 全空，无法从调用边确认 HTTP/gRPC 状态报错",
+      "metrics_snapshot": {
+        "total_spans": 718091,
+        "nonempty_parent_spans": 711998,
+        "resolved_parent_links": 711995,
+        "parent_link_hit_rate": 1.0,
+        "visible_traces": 6094,
+        "single_root_resolved_traces": 6093,
+        "dashboard_span_count": 0,
+        "has_status_code": false
+      }
+    },
+    "ev_0063": {
+      "evidence_id": "ev_0063",
+      "case_id": "re2-tt-0009",
+      "step": 5,
+      "tool_name": "search_logs",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "logs.csv",
+        "modality": "logs",
+        "column": null,
+        "csv_lines": [],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": "error|exception|timeout|fail|refused|slow",
+        "zero_match": true
+      },
+      "summary": "日志检索匹配 0 行（service=ts-seat-service, pattern=error|exception|timeout|fail|refused|slow）",
+      "metrics_snapshot": {
+        "matches": 0
+      }
+    },
+    "ev_0064": {
+      "evidence_id": "ev_0064",
+      "case_id": "re2-tt-0009",
+      "step": 5,
+      "tool_name": "get_metric",
+      "service": "ts-seat-service",
+      "time_window": {
+        "start": 1708453998,
+        "end": 1708455198,
+        "inject_time": 1708454598
+      },
+      "locator": {
+        "file": "metrics.csv",
+        "modality": "metrics",
+        "column": "ts-seat-service_mem",
+        "csv_lines": [
+          122,
+          1321
+        ],
+        "trace_id": null,
+        "span_ids": [],
+        "caller": null,
+        "callee": null,
+        "operation": null,
+        "pattern": null,
+        "zero_match": false
+      },
+      "summary": "指标 ts-seat-service_mem 注入前后 P95: 241106944.0 -> 241467801.6",
+      "metrics_snapshot": {
+        "metric": "ts-seat-service_mem",
+        "before": {
+          "count": 600,
+          "mean": 240971659.9467,
+          "p50": 240979968.0,
+          "p95": 241106944.0,
+          "max": 241176576.0
+        },
+        "after": {
+          "count": 600,
+          "mean": 241310337.7067,
+          "p50": 241381376.0,
+          "p95": 241467801.6,
+          "max": 241508352.0
+        }
+      }
+    }
+  },
+  "report": {
+    "run_id": "run_re2-tt-0009_20261128T140403Z_ebeed9",
+    "case_id": "re2-tt-0009",
+    "route_mode": "route_b_edge_and_service_window",
+    "stop_reason": "completed",
+    "stop_detail": "调用边对比显示延迟增量集中在 ts-travel-service→ts-seat-service 边（P90 52→462ms，P95 +640ms），而 ts-travel2-service/ts-preserve-other-service→ts-seat-service 边几乎无变化，说明 ts-seat-service 自身并非全局劣化；ts-travel-service 自身 latency 指标在注入后由 0.18 升至 0.67（P50 0.12→0.71），并出现 506 条注入前为 0 的 ERROR 日志（含 UnknownHostException: ts-ticketinfo-service），其 CPU 仅在窗口末段短暂升高，无内存/磁盘异常。因此定位 ts-travel-service 为根因服务，受害上游为 ts-preserve-service、ts-admin-travel-service 等。由于 statusCode 全空、无 ts-ui-dashboard Span，且日志错误与延迟升高在时间上不完全重合，具体故障机制（delay 注入 vs 依赖解析失败引发的重试/超时）无法唯一确定，fault_type 记为 unknown。",
+    "baseline_service_ranks": [
+      "ts-order-other-service",
+      "ts-order-service",
+      "ts-admin-user-service",
+      "ts-preserve-service",
+      "ts-admin-route-service",
+      "ts-execute-service",
+      "ts-food-service",
+      "ts-travel-plan-service",
+      "ts-rebook-service",
+      "ts-admin-order-service",
+      "ts-travel-service",
+      "ts-notification-service",
+      "ts-route-plan-service",
+      "ts-cancel-service",
+      "ts-contacts-service",
+      "ts-verification-code-service",
+      "ts-seat-service",
+      "ts-security-service",
+      "ts-inside-payment-service",
+      "ts-inside-payment-mongo",
+      "ts-admin-basic-info-service",
+      "ts-admin-travel-service",
+      "ts-assurance-mongo",
+      "ts-assurance-service",
+      "ts-auth-mongo",
+      "ts-auth-service",
+      "ts-avatar-service",
+      "ts-basic-service",
+      "ts-config-mongo",
+      "ts-config-service",
+      "ts-consign-mongo",
+      "ts-consign-price-mongo",
+      "ts-consign-price-service",
+      "ts-consign-service",
+      "ts-contacts-mongo",
+      "ts-food-map-mongo",
+      "ts-food-map-service",
+      "ts-food-mongo",
+      "ts-food-mysql",
+      "ts-news-service",
+      "ts-notification-mongo",
+      "ts-order-mongo",
+      "ts-order-other-mongo",
+      "ts-payment-mongo",
+      "ts-payment-service",
+      "ts-preserve-mongo",
+      "ts-preserve-other-mongo",
+      "ts-preserve-other-service",
+      "ts-price-mongo",
+      "ts-price-service",
+      "ts-route-mongo",
+      "ts-route-service",
+      "ts-security-mongo",
+      "ts-station-mongo",
+      "ts-station-service",
+      "ts-ticket-office-mongo",
+      "ts-ticket-office-service",
+      "ts-ticketinfo-service",
+      "ts-train-mongo",
+      "ts-train-service",
+      "ts-travel-mongo",
+      "ts-travel2-mongo",
+      "ts-travel2-service",
+      "ts-ui-dashboard",
+      "ts-user-mongo",
+      "ts-user-service",
+      "ts-voucher-mysql",
+      "ts-voucher-service"
+    ],
+    "final_service_ranks": [
+      "ts-travel-service",
+      "ts-seat-service",
+      "ts-preserve-service",
+      "ts-order-other-service",
+      "ts-order-service",
+      "ts-admin-user-service",
+      "ts-admin-route-service",
+      "ts-execute-service",
+      "ts-food-service",
+      "ts-travel-plan-service",
+      "ts-rebook-service",
+      "ts-admin-order-service",
+      "ts-notification-service",
+      "ts-route-plan-service",
+      "ts-cancel-service",
+      "ts-contacts-service",
+      "ts-verification-code-service",
+      "ts-security-service",
+      "ts-inside-payment-service",
+      "ts-inside-payment-mongo",
+      "ts-admin-basic-info-service",
+      "ts-admin-travel-service",
+      "ts-assurance-mongo",
+      "ts-assurance-service",
+      "ts-auth-mongo",
+      "ts-auth-service",
+      "ts-avatar-service",
+      "ts-basic-service",
+      "ts-config-mongo",
+      "ts-config-service",
+      "ts-consign-mongo",
+      "ts-consign-price-mongo",
+      "ts-consign-price-service",
+      "ts-consign-service",
+      "ts-contacts-mongo",
+      "ts-food-map-mongo",
+      "ts-food-map-service",
+      "ts-food-mongo",
+      "ts-food-mysql",
+      "ts-news-service",
+      "ts-notification-mongo",
+      "ts-order-mongo",
+      "ts-order-other-mongo",
+      "ts-payment-mongo",
+      "ts-payment-service",
+      "ts-preserve-mongo",
+      "ts-preserve-other-mongo",
+      "ts-preserve-other-service",
+      "ts-price-mongo",
+      "ts-price-service",
+      "ts-route-mongo",
+      "ts-route-service",
+      "ts-security-mongo",
+      "ts-station-mongo",
+      "ts-station-service",
+      "ts-ticket-office-mongo",
+      "ts-ticket-office-service",
+      "ts-ticketinfo-service",
+      "ts-train-mongo",
+      "ts-train-service",
+      "ts-travel-mongo",
+      "ts-travel2-mongo",
+      "ts-travel2-service",
+      "ts-ui-dashboard",
+      "ts-user-mongo",
+      "ts-user-service",
+      "ts-voucher-mysql",
+      "ts-voucher-service"
+    ],
+    "rank_changes": [
+      {
+        "service": "ts-travel-service",
+        "baseline_rank": 11,
+        "final_rank": 1,
+        "delta": 10,
+        "direction": "up"
+      },
+      {
+        "service": "ts-seat-service",
+        "baseline_rank": 17,
+        "final_rank": 2,
+        "delta": 15,
+        "direction": "up"
+      },
+      {
+        "service": "ts-preserve-service",
+        "baseline_rank": 4,
+        "final_rank": 3,
+        "delta": 1,
+        "direction": "up"
+      },
+      {
+        "service": "ts-order-other-service",
+        "baseline_rank": 1,
+        "final_rank": 4,
+        "delta": -3,
+        "direction": "down"
+      },
+      {
+        "service": "ts-order-service",
+        "baseline_rank": 2,
+        "final_rank": 5,
+        "delta": -3,
+        "direction": "down"
+      },
+      {
+        "service": "ts-admin-user-service",
+        "baseline_rank": 3,
+        "final_rank": 6,
+        "delta": -3,
+        "direction": "down"
+      },
+      {
+        "service": "ts-admin-route-service",
+        "baseline_rank": 5,
+        "final_rank": 7,
+        "delta": -2,
+        "direction": "down"
+      },
+      {
+        "service": "ts-execute-service",
+        "baseline_rank": 6,
+        "final_rank": 8,
+        "delta": -2,
+        "direction": "down"
+      },
+      {
+        "service": "ts-food-service",
+        "baseline_rank": 7,
+        "final_rank": 9,
+        "delta": -2,
+        "direction": "down"
+      },
+      {
+        "service": "ts-travel-plan-service",
+        "baseline_rank": 8,
+        "final_rank": 10,
+        "delta": -2,
+        "direction": "down"
+      }
+    ],
+    "service_rankings": [
+      {
+        "rank": 1,
+        "service": "ts-travel-service",
+        "fault_type": "unknown",
+        "confidence": "medium",
+        "rationale": "注入后自身 latency 指标 P50 由 0.1246 升至 0.7103、P95 由 0.2994 升至 0.8714，且注入前为 0 的 ERROR 日志在注入后出现 506 条（含 java.net.UnknownHostException: ts-ticketinfo-service）；其下游调用边 ts-travel-service→ts-seat-service 的 P90 由 52.33ms 升至 461.99ms、P95 增加 639.59ms，而其他调用方到 ts-seat-service 的边基本不变，说明劣化源自 ts-travel-service 侧而非 ts-seat-service 全局。CPU 仅在窗口末段短暂升高（P95 4.71→13.0），无内存/磁盘异常，故不判定为 cpu/mem/disk 类故障；具体机制（delay 或依赖解析失败）证据不足。",
+        "evidence_ids": [
+          "ev_0012",
+          "ev_0013",
+          "ev_0014",
+          "ev_0026",
+          "ev_0036",
+          "ev_0037",
+          "ev_0040",
+          "ev_0041",
+          "ev_0051",
+          "ev_0052",
+          "ev_0053",
+          "ev_0057",
+          "ev_0058"
+        ]
+      },
+      {
+        "rank": 2,
+        "service": "ts-seat-service",
+        "fault_type": "unknown",
+        "confidence": "low",
+        "rationale": "ts-seat-service 的 left_tickets 操作 P90 由 50.21ms 升至 254.32ms、P95 增加 393.4ms，但其 CPU（3.14→2.86）与内存（241.0MB→241.3MB）均无异常，且仅来自 ts-travel-service 与 ts-preserve-service 的调用边劣化，来自 ts-travel2-service（ratio_p90=1.03）与 ts-preserve-other-service（ratio_p90=1.13）的边无变化，日志中无任何 error/exception 记录，更符合被上游拖累/同 trace 内慢调用的表现而非自身根因。",
+        "evidence_ids": [
+          "ev_0046",
+          "ev_0047",
+          "ev_0054",
+          "ev_0055",
+          "ev_0056",
+          "ev_0058",
+          "ev_0059",
+          "ev_0060",
+          "ev_0061",
+          "ev_0063",
+          "ev_0064"
+        ]
+      },
+      {
+        "rank": 3,
+        "service": "ts-preserve-service",
+        "fault_type": "unknown",
+        "confidence": "low",
+        "rationale": "ts-preserve-service 的 latency 指标 P95 由 0.95 升至 3.8875，但其到 ts-travel-service 的调用边 P90 由 304.92ms 升至 1518.15ms（ratio 4.98）、到 ts-seat-service 的边 P90 由 48.75ms 升至 405.21ms，属于典型的上游受害入口，自身日志无异常增长（模板计数注入前后均为 5）。",
+        "evidence_ids": [
+          "ev_0005",
+          "ev_0012",
+          "ev_0027",
+          "ev_0059"
+        ]
+      }
+    ],
+    "observations": [
+      {
+        "polarity": "supporting",
+        "service": "ts-travel-service",
+        "statement": "ts-travel-service 的 latency 指标在注入时刻后立即抬升并持续：注入前 P50=0.1246/P95=0.2994，注入后 P50=0.7103/P95=0.8714，分桶序列在 1708454628 起由约 0.28 跃升至 0.48~0.87。",
+        "evidence_ids": [
+          "ev_0051"
+        ]
+      },
+      {
+        "polarity": "supporting",
+        "service": "ts-travel-service",
+        "statement": "ts-travel-service 的 ERROR 日志模板在注入前为 0 条、注入后出现 506 条，另有 4 条 java.net.UnknownHostException: ts-ticketinfo-service 与 4 条 dispatcherServlet 抛异常记录，均为注入前 0 条。",
+        "evidence_ids": [
+          "ev_0026",
+          "ev_0036",
+          "ev_0037",
+          "ev_0038",
+          "ev_0039"
+        ]
+      },
+      {
+        "polarity": "supporting",
+        "service": "ts-travel-service",
+        "statement": "ts-travel-service 内部操作 find ts.trip 与 TripRepository.findByTripId 的 P90 由约 1.4~1.8ms 升至约 203ms（ratio 112~143），说明延迟发生在服务内部处理路径而非仅入口排队。",
+        "evidence_ids": [
+          "ev_0040",
+          "ev_0041"
+        ]
+      },
+      {
+        "polarity": "supporting",
+        "service": "ts-travel-service",
+        "statement": "调用边 ts-travel-service→ts-seat-service 的 P90 由 52.33ms 升至 461.99ms、P95 增加 639.59ms（ratio_p90=8.83），是窗口内延迟增量最大的跨服务边之一。",
+        "evidence_ids": [
+          "ev_0014",
+          "ev_0058"
+        ]
+      },
+      {
+        "polarity": "refuting",
+        "service": "ts-seat-service",
+        "statement": "ts-seat-service 并非全局劣化：来自 ts-travel2-service 的调用边 ratio_p90=1.03（P95 变化 0.02ms）、来自 ts-preserve-other-service 的边 ratio_p90=1.13（P95 -0.41ms），仅来自 ts-travel-service 与 ts-preserve-service 的边显著变慢。",
+        "evidence_ids": [
+          "ev_0060",
+          "ev_0061"
+        ]
+      },
+      {
+        "polarity": "refuting",
+        "service": "ts-seat-service",
+        "statement": "ts-seat-service 的 CPU（均值 3.14→2.86，P95 3.85→3.54）与内存（241.0MB→241.3MB）在注入后无异常抬升，且其日志中无任何 error/exception/timeout 匹配（0 条），不支持其自身为资源型根因。",
+        "evidence_ids": [
+          "ev_0055",
+          "ev_0063",
+          "ev_0064"
+        ]
+      },
+      {
+        "polarity": "supporting",
+        "service": "ts-preserve-service",
+        "statement": "ts-preserve-service 与 ts-admin-travel-service 到 ts-travel-service 的调用边 P90 分别由 304.92ms 升至 1518.15ms、由 76.27ms 升至 711.37ms，符合上游受害入口特征。",
+        "evidence_ids": [
+          "ev_0012",
+          "ev_0013"
+        ]
+      },
+      {
+        "polarity": "neutral",
+        "service": "ts-travel-service",
+        "statement": "ts-travel-service 的 CPU 仅在窗口末段（1708455018~1708455048）短暂升至 11.7~14.0，其余时段与基线相当；socket 计数由 16.8 升至 20.5，属连接数轻度增加，均不足以单独解释持续延迟。",
+        "evidence_ids": [
+          "ev_0053",
+          "ev_0057"
+        ]
+      },
+      {
+        "polarity": "neutral",
+        "service": null,
+        "statement": "trace 覆盖度显示 parent_link_hit_rate=1.0、可见 trace 6094 条，但 dashboard_span_count=0 且 statusCode 全空，无法将入口请求与后端调用链按单请求串联或从状态码确认报错。",
+        "evidence_ids": [
+          "ev_0015",
+          "ev_0062"
+        ]
+      }
+    ],
+    "unverified_mechanisms": [
+      {
+        "service": "ts-travel-service",
+        "mechanism": "故障机制是网络/处理延迟注入（delay）还是依赖解析失败（UnknownHostException: ts-ticketinfo-service）引发的重试与超时，现有遥测无法区分：延迟指标在注入后立即持续抬升，而 ERROR 日志与 CPU 尖峰集中在窗口末段，两者时间不完全重合。",
+        "missing_evidence": "traces.csv 的 statusCode 全空，无法确认调用失败率与重试次数；缺少 ts-ticketinfo-service 侧调用边与 DNS/连接层指标，无法验证解析失败是否为延迟来源。",
+        "evidence_ids": [
+          "ev_0037",
+          "ev_0051",
+          "ev_0052",
+          "ev_0053",
+          "ev_0015"
+        ]
+      },
+      {
+        "service": "ts-travel-service",
+        "mechanism": "ts-travel-service 内部处理变慢（find ts.trip / TripRepository.findByTripId P90 升至约 203ms）是否由自身资源竞争（CPU/GC）导致，还是由下游调用阻塞导致。",
+        "missing_evidence": "缺少 JVM GC/线程池指标与单请求剩余时长归因；CPU 仅在末段短暂升高，无法与全程延迟抬升对应。",
+        "evidence_ids": [
+          "ev_0040",
+          "ev_0041",
+          "ev_0053"
+        ]
+      },
+      {
+        "service": null,
+        "mechanism": "入口请求（ts-ui-dashboard）到后端调用链的单请求串联与端到端影响面评估。",
+        "missing_evidence": "窗口内 traces.csv 不含 ts-ui-dashboard Span（dashboard_span_count=0），无法按单请求 ID 将入口延迟与后端调用边关联。",
+        "evidence_ids": [
+          "ev_0015",
+          "ev_0045",
+          "ev_0050"
+        ]
+      }
+    ],
+    "data_coverage_notes": [
+      "按路线 B 仅对比实际观测到的跨服务调用边与时间窗统计，不做单请求剩余时长归因",
+      "窗口内无 ts-ui-dashboard Span，入口指标与后端调用边无法按单请求 ID 直接串联",
+      "traces.csv 的 statusCode 全空，无法从调用边确认 HTTP/gRPC 状态报错",
+      "窗口内 traces.csv 不含 ts-ui-dashboard Span，无法将入口延迟按单请求连接到下游",
+      "窗口内 traces.csv 的 statusCode 全空，无法从 Span 状态直接确认请求报错"
+    ],
+    "citation_intercepts": []
+  }
+}
