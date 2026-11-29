@@ -144,8 +144,14 @@ class DiagnosisService:
 
         def _execute() -> None:
             def _on_event(evt: InvestigationEvent) -> None:
+                # 完成事件由存储层在归档后落盘，再由服务广播。
+                if evt.event_type == "run_completed":
+                    return
                 self.store.append_event(evt)
                 self._broker.publish(run_id, evt)
+
+            def _on_evidence(items: list[EvidenceItem]) -> None:
+                self.store.add_evidence(run_id, items)
 
             runner = InvestigationRunner(
                 chat_model=chat_model,
@@ -155,6 +161,7 @@ class DiagnosisService:
                 sandbox_timeout_s=self.config.sandbox_timeout_s,
                 tool_max_chars=self.config.tool_max_chars,
                 event_sink=_on_event,
+                evidence_sink=_on_evidence,
             )
             try:
                 report, events, evidence_map, usage = runner.run(run_id=run_id, case_dir=case_dir)
@@ -173,6 +180,7 @@ class DiagnosisService:
                     evidence_map=evidence_map,
                     report=report,
                 )
+                self._broker.publish(run_id, events[-1])
             except Exception as exc:
                 existing_events = self.store.get_events(run_id)
                 fail_evt = InvestigationEvent(
@@ -184,8 +192,6 @@ class DiagnosisService:
                     step=existing_events[-1].step if existing_events else 0,
                     payload={"error": "诊断运行执行异常"},
                 )
-                self.store.append_event(fail_evt)
-                self._broker.publish(run_id, fail_evt)
                 fail_rec = record.model_copy(
                     update={
                         "status": "failed",
@@ -199,6 +205,7 @@ class DiagnosisService:
                     evidence_map=self.store.get_evidence_map(run_id),
                     report=None,
                 )
+                self._broker.publish(run_id, fail_evt)
             finally:
                 self._broker.publish(run_id, None)
 

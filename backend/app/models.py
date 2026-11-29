@@ -114,8 +114,8 @@ class BudgetLimits(BaseModel):
 
     max_steps: int = Field(default=10, ge=1, le=100)
     max_tokens: int = Field(default=32000, ge=100)
-    max_cost_usd: float = Field(default=0.50, ge=0.0)
-    max_duration_s: float = Field(default=180.0, gt=0.0)
+    max_cost_usd: float = Field(default=0.50, ge=0.0, allow_inf_nan=False)
+    max_duration_s: float = Field(default=180.0, gt=0.0, allow_inf_nan=False)
 
 
 class RunUsage(BaseModel):
@@ -196,11 +196,19 @@ class FinalReport(BaseModel):
     baseline_service_ranks: list[str]
     final_service_ranks: list[str]
     rank_changes: list[RankChange]
-    service_rankings: list[RankedService] = Field(min_length=1)
-    observations: list[ObservationClaim] = Field(min_length=1)
+    service_rankings: list[RankedService]
+    observations: list[ObservationClaim]
     unverified_mechanisms: list[UnverifiedMechanism] = Field(default_factory=list)
     data_coverage_notes: list[str] = Field(default_factory=list)
     citation_intercepts: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _check_observations(self) -> "FinalReport":
+        if self.service_rankings and self.observations:
+            return self
+        if self.stop_reason == "budget_exhausted" and not self.service_rankings and not self.observations:
+            return self
+        raise ValueError("报告必须包含服务排名和有证据的观测")
 
 
 class InvestigationEvent(BaseModel):

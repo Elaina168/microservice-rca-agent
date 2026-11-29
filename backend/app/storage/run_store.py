@@ -58,6 +58,13 @@ class RunStore:
                 handle.write(json.dumps(event.model_dump(), ensure_ascii=False) + "\n")
                 handle.flush()
 
+    def add_evidence(self, run_id: str, items: list[EvidenceItem]) -> None:
+        with self._lock:
+            path = self._run_dir(run_id) / "evidence.json"
+            evidence = json.loads(path.read_text(encoding="utf-8"))
+            evidence.update({item.evidence_id: item.model_dump() for item in items})
+            _atomic_write_json(path, evidence)
+
     def finalize_run(
         self,
         *,
@@ -66,6 +73,7 @@ class RunStore:
         evidence_map: dict[str, EvidenceItem],
         report: Optional[FinalReport],
     ) -> None:
+        """归档运行数据后，将事件列表末尾的终止事件追加到实时日志。"""
         with self._lock:
             rdir = self._run_dir(record.run_id)
             rdir.mkdir(parents=True, exist_ok=True)
@@ -73,7 +81,6 @@ class RunStore:
             events_list = [e.model_dump() for e in events]
             evidence_dict = {eid: ev.model_dump() for eid, ev in evidence_map.items()}
 
-            _atomic_write_json(rdir / "run.json", run_dict)
             _atomic_write_json(rdir / "events.json", events_list)
             _atomic_write_json(rdir / "evidence.json", evidence_dict)
             if report is not None:
@@ -88,6 +95,8 @@ class RunStore:
                         "report": report_dict,
                     },
                 )
+            _atomic_write_json(rdir / "run.json", run_dict)
+            self.append_event(events[-1])
 
     def get_run(self, run_id: str) -> Optional[RunRecord]:
         with self._lock:
@@ -121,11 +130,12 @@ class RunStore:
             json_path = rdir / "events.json"
             events: list[InvestigationEvent] = []
             if jsonl_path.is_file():
-                for line in jsonl_path.read_text(encoding="utf-8").splitlines():
-                    if line.strip():
-                        evt = InvestigationEvent.model_validate_json(line)
-                        if evt.seq > after_seq:
-                            events.append(evt)
+                with jsonl_path.open(encoding="utf-8") as handle:
+                    for line in handle:
+                        if line.strip():
+                            evt = InvestigationEvent.model_validate_json(line)
+                            if evt.seq > after_seq:
+                                events.append(evt)
                 return events
             if json_path.is_file():
                 raw_list = json.loads(json_path.read_text(encoding="utf-8"))

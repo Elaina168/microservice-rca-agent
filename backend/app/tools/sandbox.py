@@ -5,8 +5,10 @@ import copy
 import json
 import os
 from pathlib import Path
+from queue import Empty, Queue
 import subprocess
 import threading
+import time
 from typing import Any, Optional
 
 from app.models import EvidenceItem, RawEvidenceSlice
@@ -41,8 +43,10 @@ def build_sandbox_command(
     *,
     runtime: Optional[str] = None,
     wsl_distro: Optional[str] = None,
+    timeout_s: Optional[float] = None,
 ) -> list[str]:
     """校验匿名案例目录并构造严格的 Bubblewrap 只读挂载命令。"""
+    deadline = None if timeout_s is None else time.monotonic() + timeout_s
     resolved_case = Path(case_dir).resolve(strict=True)
     metadata = resolved_case / "task.json"
     if metadata.is_symlink() or not metadata.is_file():
@@ -67,10 +71,12 @@ def build_sandbox_command(
     base_path, worker_path = resolved_case.as_posix(), worker.as_posix()
     if wsl_prefix:
         base_path = subprocess.check_output(
-            wsl_prefix + ["wslpath", "-a", base_path], encoding="utf-8"
+            wsl_prefix + ["wslpath", "-a", base_path], encoding="utf-8",
+            timeout=None if deadline is None else max(0.0, deadline - time.monotonic()),
         ).strip()
         worker_path = subprocess.check_output(
-            wsl_prefix + ["wslpath", "-a", worker_path], encoding="utf-8"
+            wsl_prefix + ["wslpath", "-a", worker_path], encoding="utf-8",
+            timeout=None if deadline is None else max(0.0, deadline - time.monotonic()),
         ).strip()
 
     cmd = wsl_prefix + [
@@ -176,25 +182,25 @@ class CaseSandboxSession:
         self._lock = threading.Lock()
 
     def __enter__(self) -> "CaseSandboxSession":
-        self.start()
         return self
 
     def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
         self.close()
 
-    def start(self) -> None:
+    def start(self, timeout_s: float) -> None:
         if self._proc is not None and self._proc.poll() is None:
             return
         cmd = build_sandbox_command(
             self.case_dir,
             runtime=self.runtime,
             wsl_distro=self.wsl_distro,
+            timeout_s=timeout_s,
         )
         self._proc = subprocess.Popen(
             cmd,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
             encoding="utf-8",
             errors="replace",
             bufsize=1,
@@ -216,29 +222,56 @@ class CaseSandboxSession:
             proc.kill()
             proc.wait(timeout=5)
 
-    def _send_raw(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def _send_raw(self, payload: dict[str, Any], timeout_s: Optional[float] = None) -> dict[str, Any]:
+        deadline = time.monotonic() + min(self.timeout_s, timeout_s if timeout_s is not None else self.timeout_s)
         with self._lock:
-            self.start()
-            assert self._proc is not None and self._proc.stdin is not None and self._proc.stdout is not None
-            wire = json.dumps(payload, ensure_ascii=False) + "\n"
+            available = deadline - time.monotonic()
+            if available <= 0:
+                raise TimeoutError("沙箱查询超时")
             try:
-                self._proc.stdin.write(wire)
-                self._proc.stdin.flush()
-                line = self._proc.stdout.readline()
-            except Exception as exc:
+                self.start(available)
+            except subprocess.TimeoutExpired as exc:
+                raise TimeoutError("沙箱启动超时") from exc
+            assert self._proc is not None and self._proc.stdin is not None and self._proc.stdout is not None
+            proc = self._proc
+            wire = json.dumps(payload, ensure_ascii=False) + "\n"
+            received: Queue[str | OSError | ValueError] = Queue(maxsize=1)
+
+            # 管道读写放到单次查询线程，预算到期后终止进程并解除阻塞。
+            def exchange() -> None:
+                try:
+                    proc.stdin.write(wire)
+                    proc.stdin.flush()
+                    received.put(proc.stdout.readline())
+                except (OSError, ValueError) as exc:
+                    received.put(exc)
+
+            threading.Thread(target=exchange, daemon=True).start()
+            try:
+                line = received.get(timeout=max(0.0, deadline - time.monotonic()))
+            except Empty as exc:
+                proc.kill()
                 self.close()
-                raise RuntimeError("沙箱进程通信异常") from exc
+                raise TimeoutError("沙箱查询超时") from exc
+            if isinstance(line, (OSError, ValueError)):
+                self.close()
+                raise RuntimeError("沙箱进程通信异常") from line
             if not line:
                 rc = self._proc.poll()
                 self.close()
                 raise RuntimeError(f"诊断沙箱进程意外退出（状态码 {rc}）")
             return json.loads(line)
 
-    def call_tool(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:
+    def call_tool(
+        self, tool_name: str, args: dict[str, Any], *,
+        timeout_s: Optional[float] = None, truncate: bool = True,
+    ) -> dict[str, Any]:
         """在隔离沙箱内执行单个只读调查工具并按预算裁剪输出。"""
-        raw = self._send_raw({"op": "tool", "tool": tool_name, "args": args})
-        if "error" in raw:
+        raw = self._send_raw({"op": "tool", "tool": tool_name, "args": args}, timeout_s=timeout_s)
+        if "error" in raw or not truncate:
             return raw
+        if tool_name == "rank_anomalies" and raw.get("modality") == "metrics":
+            raw["service_ranks"] = raw["service_ranks"][:len(raw["ranked"])]
         return truncate_tool_result(raw, max_chars=self.max_chars)
 
     def lookup(self, evidence: EvidenceItem) -> dict[str, Any]:
@@ -280,7 +313,7 @@ def query_case_once(
     )
     if completed.returncode != 0:
         raise RuntimeError(f"诊断沙箱进程退出，状态码 {completed.returncode}")
-    lines = [ln for ln in completed.stdout.splitlines() if ln.strip()]
+    lines = [ln for ln in completed.stdout.split("\n") if ln.strip()]
     if len(lines) != len(requests):
         raise RuntimeError("诊断沙箱响应数量与请求数量不一致")
     outputs = []
@@ -322,7 +355,7 @@ def lookup_raw_evidence(
     )
     if completed.returncode != 0:
         raise RuntimeError(f"证据回查沙箱退出，状态码 {completed.returncode}")
-    lines = [ln for ln in completed.stdout.splitlines() if ln.strip()]
+    lines = [ln for ln in completed.stdout.split("\n") if ln.strip()]
     if len(lines) != 1:
         raise RuntimeError("证据回查响应异常")
     data = json.loads(lines[0])

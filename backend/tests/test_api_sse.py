@@ -12,6 +12,8 @@ from app.agent.llm import LLMResponse, LLMToolCall
 from app.api.app import create_app
 from app.cli import collect_report_evidence_ids
 from app.config import AppConfig
+from app.models import BudgetLimits, EvidenceItem, RunRecord, SourceLocator, TimeWindow
+from app.storage.run_store import RunStore
 from tests.conftest import ScriptedChatModel
 
 
@@ -168,3 +170,37 @@ def test_api_blocks_holdout_case_path_traversal_and_missing_key(synthetic_blind_
     assert traversal_resp.status_code == 400
     # 未知运行与未知 evidence_id 返回 404
     assert mock_client.get("/api/runs/run_missing_01").status_code == 404
+
+
+def test_api_evidence_lookup_returns_unavailable_when_case_split_is_invalid(synthetic_blind_env):
+    cfg = AppConfig(
+        blind_root=synthetic_blind_env["blind_root"],
+        split_file=synthetic_blind_env["split_file"],
+        runs_dir=synthetic_blind_env["runs_dir"],
+    )
+    store = RunStore(cfg.runs_dir)
+    record = RunRecord(
+        run_id="run_split_failure",
+        case_id="re2-tt-9001",
+        model="mock/api-test",
+        budgets=BudgetLimits(),
+        created_at="2026-11-29T00:00:00+00:00",
+    )
+    store.create_run(record)
+    store.add_evidence(record.run_id, [
+        EvidenceItem(
+            evidence_id="ev_0001",
+            case_id=record.case_id,
+            step=0,
+            tool_name="get_metric",
+            time_window=TimeWindow(start=1706026670, end=1706026730),
+            locator=SourceLocator(file="metrics.csv", modality="metrics"),
+            summary="路由服务 CPU",
+        ),
+    ])
+    cfg.split_file.write_text("{", encoding="utf-8")
+
+    with TestClient(create_app(cfg)) as client:
+        response = client.get(f"/api/runs/{record.run_id}/evidence/ev_0001")
+
+    assert response.status_code == 503

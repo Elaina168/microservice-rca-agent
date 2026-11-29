@@ -7,7 +7,7 @@ from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict
 
-from app.api.case_registry import CaseAccessError, CaseNotFoundError
+from app.api.case_registry import CaseAccessError, CaseNotFoundError, CaseSplitError
 from app.api.service import ChatModelFactory, DiagnosisService
 from app.config import AppConfig
 from app.models import BudgetLimits
@@ -45,7 +45,10 @@ def create_app(
 
     @api.get("/api/cases")
     def list_cases() -> dict:
-        return {"cases": svc.registry.list_cases()}
+        try:
+            return {"cases": svc.registry.list_cases()}
+        except CaseSplitError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     @api.post("/api/runs", status_code=201)
     def create_run(body: CreateRunRequest) -> dict:
@@ -158,6 +161,8 @@ def create_app(
             raw_slice = svc.lookup_evidence_raw(run_id, evidence_id)
         except (ValueError, CaseAccessError, CaseNotFoundError) as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except CaseSplitError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
         except RuntimeError as exc:
             raise HTTPException(status_code=500, detail=str(exc)) from exc
         if raw_slice is None:

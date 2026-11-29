@@ -7,7 +7,7 @@ from typing import Any, Callable, Union
 
 import pytest
 
-from app.agent.llm import LLMResponse, LLMToolCall
+from app.agent.llm import CompletionBudget, LLMResponse, LLMToolCall, ModelBudgetError
 
 StepResponder = Union[LLMResponse, Callable[[list[dict[str, Any]], int], LLMResponse]]
 
@@ -24,6 +24,8 @@ class ScriptedChatModel:
         self,
         messages: list[dict[str, Any]],
         tools: list[dict[str, Any]],
+        *,
+        remaining: CompletionBudget,
     ) -> LLMResponse:
         idx = len(self.calls)
         self.calls.append(messages)
@@ -31,9 +33,12 @@ class ScriptedChatModel:
             # 超出脚本长度时返回空工具调用，交由预算上限或循环保护收敛
             return LLMResponse(content="no more scripted steps", tool_calls=[], input_tokens=50, output_tokens=20, cost_usd=0.001)
         responder = self.steps[idx]
-        if callable(responder):
-            return responder(messages, idx + 1)
-        return responder
+        reply = responder(messages, idx + 1) if callable(responder) else responder
+        if reply.input_tokens + reply.output_tokens > remaining.tokens:
+            raise ModelBudgetError("剩余 Token 硬预算不足")
+        if reply.cost_usd is not None and reply.cost_usd > remaining.cost_usd:
+            raise ModelBudgetError("剩余费用硬预算不足")
+        return reply
 
 
 @pytest.fixture

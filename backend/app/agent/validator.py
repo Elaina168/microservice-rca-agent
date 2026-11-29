@@ -124,7 +124,6 @@ def build_validated_final_report(
             svc_to_eids.setdefault(ev.service, []).append(eid)
         else:
             global_eids.append(eid)
-    fallback_eid = next(iter(evidence_map.keys()))
 
     rankings: list[RankedService] = []
     observations: list[ObservationClaim] = []
@@ -193,7 +192,8 @@ def build_validated_final_report(
             )
 
     # 若预算触顶或全部越界被清空，基于真实已收集证据与当前工作排名构建确定性报告
-    if not rankings:
+    if not rankings and evidence_map:
+        fallback_eid = next(iter(evidence_map))
         seed_order = [s for s in working_service_ranks if s in candidates_set] or [
             s for s in baseline_service_ranks if s in candidates_set
         ] or candidate_services[:5]

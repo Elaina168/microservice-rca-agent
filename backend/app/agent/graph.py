@@ -9,7 +9,7 @@ from typing import Any, Callable, Optional, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from app.agent.llm import ChatModel, LLMToolCall
+from app.agent.llm import ChatModel, CompletionBudget, LLMToolCall, ModelBudgetError
 from app.agent.prompts import (
     ROUTE_B_SYSTEM_PROMPT,
     build_initial_user_message,
@@ -27,7 +27,7 @@ from app.models import (
     TimeWindow,
 )
 from app.tools.evidence_builder import register_tool_evidence
-from app.tools.sandbox import CaseSandboxSession
+from app.tools.sandbox import CaseSandboxSession, truncate_tool_result
 from app.tools.schemas import (
     ToolValidationFailure,
     canonical_call_signature,
@@ -36,6 +36,7 @@ from app.tools.schemas import (
 )
 
 EventSink = Callable[[InvestigationEvent], None]
+EvidenceSink = Callable[[list[EvidenceItem]], None]
 ClockFn = Callable[[], float]
 
 
@@ -88,6 +89,7 @@ class InvestigationRunner:
         sandbox_timeout_s: int = 180,
         tool_max_chars: int = 6000,
         event_sink: Optional[EventSink] = None,
+        evidence_sink: Optional[EvidenceSink] = None,
         clock: ClockFn = time.monotonic,
     ) -> None:
         self.chat_model = chat_model
@@ -97,6 +99,7 @@ class InvestigationRunner:
         self.sandbox_timeout_s = sandbox_timeout_s
         self.tool_max_chars = tool_max_chars
         self.event_sink = event_sink
+        self.evidence_sink = evidence_sink
         self.clock = clock
 
     def run(
@@ -133,11 +136,23 @@ class InvestigationRunner:
                 return f"达到耗时硬预算上限 ({usage.duration_s:.2f}s >= {self.budgets.max_duration_s:.2f}s)"
             if usage.total_tokens >= self.budgets.max_tokens:
                 return f"达到 Token 硬预算上限 ({usage.total_tokens} >= {self.budgets.max_tokens})"
-            if not usage.unpriced_model and usage.cost_usd >= self.budgets.max_cost_usd:
+            if usage.unpriced_model:
+                return "费用硬预算无法核验，模型未返回可计费的用量"
+            if usage.cost_usd >= self.budgets.max_cost_usd:
                 return f"达到费用硬预算上限 (${usage.cost_usd:.6f} >= ${self.budgets.max_cost_usd:.6f})"
             if check_steps and usage.steps_used >= self.budgets.max_steps:
                 return f"达到步数硬预算上限 ({usage.steps_used} >= {self.budgets.max_steps})"
             return None
+
+        def _stop_for_budget(step: int, usage: RunUsage, detail: str) -> dict[str, Any]:
+            usage.duration_s = _elapsed()
+            _emit("budget_triggered", step, {"reason": detail})
+            return {
+                "usage": usage,
+                "should_stop": True,
+                "stop_reason": "budget_exhausted",
+                "stop_detail": detail,
+            }
 
         with CaseSandboxSession(
             case_dir,
@@ -146,6 +161,16 @@ class InvestigationRunner:
             timeout_s=self.sandbox_timeout_s,
             max_chars=self.tool_max_chars,
         ) as sandbox:
+            def _query(tool: str, args: dict[str, Any], *, truncate: bool = True) -> dict[str, Any]:
+                remaining = self.budgets.max_duration_s - (self.clock() - started_at)
+                if remaining <= 0:
+                    raise ModelBudgetError("达到耗时硬预算上限，停止沙箱查询")
+                try:
+                    return sandbox.call_tool(tool, args, timeout_s=remaining, truncate=truncate)
+                except TimeoutError as exc:
+                    if remaining > self.sandbox_timeout_s and self.clock() - started_at < self.budgets.max_duration_s:
+                        raise
+                    raise ModelBudgetError("达到耗时硬预算上限，沙箱查询已停止") from exc
 
             # --- 节点 1：基线候选初始化 ---
             def init_baseline(state: InvestigationState) -> dict[str, Any]:
@@ -156,7 +181,10 @@ class InvestigationRunner:
                     {"model": self.chat_model.model_name, "budgets": self.budgets.model_dump()},
                 )
 
-                raw_desc = sandbox.call_tool("describe_case", {})
+                try:
+                    raw_desc = _query("describe_case", {}, truncate=False)
+                except ModelBudgetError as exc:
+                    return _stop_for_budget(0, usage, str(exc))
                 if "error" in raw_desc:
                     raise RuntimeError(f"初始化读取案例元数据失败: {raw_desc['error']}")
                 usage.tool_calls_count += 1
@@ -179,33 +207,41 @@ class InvestigationRunner:
                 )
                 for ev in desc_evs:
                     evidence_map[ev.evidence_id] = ev
+                if self.evidence_sink is not None:
+                    self.evidence_sink(desc_evs)
 
-                raw_baro = sandbox.call_tool("rank_anomalies", {"modality": "metrics", "top_k": 20})
-                usage.tool_calls_count += 1
-                if "error" in raw_baro:
-                    baro_enriched: dict[str, Any] = {"ranked": [], "service_ranks": []}
-                    baro_evs: list[EvidenceItem] = []
+                candidates = list(desc_enriched["candidate_services"])
+                baseline_ranks: list[str] = []
+                baro_enriched: dict[str, Any] = {"ranked": [], "service_ranks": []}
+                baro_evs: list[EvidenceItem] = []
+                baseline_deadline = None
+                try:
+                    raw_baro = _query("rank_anomalies", {"modality": "metrics", "top_k": 20}, truncate=False)
+                except ModelBudgetError as exc:
+                    baseline_deadline = str(exc)
                 else:
+                    usage.tool_calls_count += 1
+                    if "error" in raw_baro:
+                        raise RuntimeError(f"BARO 基线初始化失败: {raw_baro['error']}")
+                    baseline_ranks = raw_baro["service_ranks"]
+                    raw_baro["service_ranks"] = baseline_ranks[:20]
                     baro_enriched, baro_evs, seq = register_tool_evidence(
                         case_id=case_id,
                         step=0,
                         tool_name="rank_anomalies",
-                        tool_result=raw_baro,
+                        tool_result=truncate_tool_result(raw_baro, max_chars=self.tool_max_chars),
                         default_window=win,
                         next_seq=seq,
                     )
                     for ev in baro_evs:
                         evidence_map[ev.evidence_id] = ev
+                    if self.evidence_sink is not None and baro_evs:
+                        self.evidence_sink(baro_evs)
 
-                candidates = list(desc_enriched.get("candidate_services") or [])
-                baseline_ranks = list(baro_enriched.get("service_ranks") or [])
-                for svc in candidates:
-                    if svc not in baseline_ranks:
-                        baseline_ranks.append(svc)
-
+                working_seeds = [svc for svc in baseline_ranks if svc in candidates]
                 scores = {
                     svc: round(max(1.0, 20.0 - idx), 2)
-                    for idx, svc in enumerate(baseline_ranks[:20])
+                    for idx, svc in enumerate(working_seeds[:20])
                 }
                 init_sigs = {
                     canonical_call_signature("describe_case", {}): [e.evidence_id for e in desc_evs],
@@ -237,32 +273,13 @@ class InvestigationRunner:
                     },
                 ]
                 usage.duration_s = _elapsed()
-                budget_hit = _check_budget(usage, check_steps=False)
-                if budget_hit:
-                    _emit("budget_triggered", 0, {"reason": budget_hit})
-                    return {
-                        "case_meta": desc_enriched,
-                        "default_window": win,
-                        "candidate_services": candidates,
-                        "baseline_service_ranks": baseline_ranks,
-                        "working_service_ranks": list(baseline_ranks[:10]),
-                        "service_evidence_scores": scores,
-                        "messages": messages,
-                        "evidence_map": evidence_map,
-                        "next_evidence_seq": seq,
-                        "executed_signatures": init_sigs,
-                        "usage": usage,
-                        "should_stop": True,
-                        "stop_reason": "budget_exhausted",
-                        "stop_detail": budget_hit,
-                    }
-
-                return {
+                budget_hit = baseline_deadline or _check_budget(usage, check_steps=False)
+                updates = {
                     "case_meta": desc_enriched,
                     "default_window": win,
                     "candidate_services": candidates,
                     "baseline_service_ranks": baseline_ranks,
-                    "working_service_ranks": list(baseline_ranks[:10]),
+                    "working_service_ranks": working_seeds[:10],
                     "service_evidence_scores": scores,
                     "messages": messages,
                     "evidence_map": evidence_map,
@@ -270,20 +287,16 @@ class InvestigationRunner:
                     "executed_signatures": init_sigs,
                     "usage": usage,
                 }
+                if budget_hit:
+                    updates.update(_stop_for_budget(0, usage, budget_hit))
+                return updates
 
             # --- 节点 2：规划下一步查询 ---
             def plan_next_step(state: InvestigationState) -> dict[str, Any]:
                 usage = state["usage"].model_copy(deep=True)
                 pre_hit = _check_budget(usage, check_steps=True)
                 if pre_hit:
-                    _emit("budget_triggered", state["step"], {"reason": pre_hit})
-                    return {
-                        "usage": usage,
-                        "planned_tool_calls": [],
-                        "should_stop": True,
-                        "stop_reason": "budget_exhausted",
-                        "stop_detail": pre_hit,
-                    }
+                    return _stop_for_budget(state["step"], usage, pre_hit)
 
                 next_step = state["step"] + 1
                 msgs = list(state["messages"])
@@ -296,7 +309,19 @@ class InvestigationRunner:
                 call_messages = msgs + [{"role": "user", "content": reminder}]
                 tools = openai_tool_specs(include_finish=True)
 
-                llm_resp = self.chat_model.complete(call_messages, tools)
+                remaining = CompletionBudget(
+                    self.budgets.max_tokens - usage.total_tokens,
+                    self.budgets.max_cost_usd - usage.cost_usd,
+                    self.budgets.max_duration_s - (self.clock() - started_at),
+                )
+                try:
+                    llm_resp = self.chat_model.complete(call_messages, tools, remaining=remaining)
+                except ModelBudgetError as exc:
+                    if exc.request_started:
+                        usage.steps_used += 1
+                        usage.unpriced_model = True
+                        return {"step": next_step, **_stop_for_budget(next_step, usage, str(exc))}
+                    return _stop_for_budget(state["step"], usage, str(exc))
                 usage.steps_used += 1
                 usage.input_tokens += llm_resp.input_tokens
                 usage.output_tokens += llm_resp.output_tokens
@@ -304,7 +329,7 @@ class InvestigationRunner:
                 if llm_resp.cost_usd is None:
                     usage.unpriced_model = True
                 else:
-                    usage.cost_usd = round(usage.cost_usd + llm_resp.cost_usd, 6)
+                    usage.cost_usd += llm_resp.cost_usd
                 usage.duration_s = _elapsed()
 
                 assistant_msg: dict[str, Any] = {"role": "assistant", "content": llm_resp.content or ""}
@@ -526,7 +551,14 @@ class InvestigationRunner:
 
                     # 5) 在隔离沙箱中执行真实只读查询
                     t0 = self.clock()
-                    raw_res = sandbox.call_tool(tc.name, norm_args)
+                    try:
+                        raw_res = _query(tc.name, norm_args)
+                    except ModelBudgetError as exc:
+                        stop_detail = str(exc)
+                        _emit("budget_triggered", step, {"reason": stop_detail})
+                        should_stop = True
+                        stop_reason = "budget_exhausted"
+                        break
                     elapsed_ms = round((self.clock() - t0) * 1000, 1)
                     usage.tool_calls_count += 1
 
@@ -569,6 +601,8 @@ class InvestigationRunner:
                         evidence_map[ev.evidence_id] = ev
                         if ev.service and ev.service in state["candidate_services"]:
                             scores[ev.service] = round(scores.get(ev.service, 5.0) + 3.0, 2)
+                    if new_evs and self.evidence_sink is not None:
+                        self.evidence_sink(new_evs)
 
                     for note in enriched_res.get("missing_evidence_notes") or []:
                         if note not in coverage_notes:
