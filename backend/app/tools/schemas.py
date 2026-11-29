@@ -215,7 +215,11 @@ def canonical_call_signature(tool_name: str, normalized_args: dict[str, Any]) ->
     return f"{tool_name}:{json.dumps(cleaned, sort_keys=True, ensure_ascii=True)}"
 
 
-def openai_tool_specs(include_finish: bool = True) -> list[dict[str, Any]]:
+def openai_tool_specs(
+    include_finish: bool = True,
+    *,
+    include_call_edges: bool = True,
+) -> list[dict[str, Any]]:
     """生成提供给 LLM 的 OpenAI / LiteLLM 函数调用定义。"""
     specs: list[dict[str, Any]] = [
         {
@@ -304,25 +308,28 @@ def openai_tool_specs(include_finish: bool = True) -> list[dict[str, Any]]:
                 },
             },
         },
-        {
-            "type": "function",
-            "function": {
-                "name": "compare_call_edges",
-                "description": "路线 B 调用边对比工具：在同一 traceID 内按 parentSpanID=spanID 匹配实际观测到的跨服务调用边，对比注入前后调用次数与子 Span 延迟变化，并输出覆盖度与缺失证据说明。",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "caller": {"type": "string", "description": "上游调用方服务名（可选）。"},
-                        "callee": {"type": "string", "description": "下游被调方服务名（可选）。"},
-                        "start": {"type": "integer", "description": "起始 Unix 秒（可选）。"},
-                        "end": {"type": "integer", "description": "结束 Unix 秒（可选）。"},
-                        "top_k": {"type": "integer", "description": "返回调用边数量（默认 20，最大 100）。"},
-                    },
-                    "additionalProperties": False,
-                },
-            },
-        },
     ]
+    if include_call_edges:
+        specs.append(
+            {
+                "type": "function",
+                "function": {
+                    "name": "compare_call_edges",
+                    "description": "路线 B 调用边对比工具：在同一 traceID 内按 parentSpanID=spanID 匹配实际观测到的跨服务调用边，对比注入前后调用次数与子 Span 延迟变化，并输出覆盖度与缺失证据说明。",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "caller": {"type": "string", "description": "上游调用方服务名（可选）。"},
+                            "callee": {"type": "string", "description": "下游被调方服务名（可选）。"},
+                            "start": {"type": "integer", "description": "起始 Unix 秒（可选）。"},
+                            "end": {"type": "integer", "description": "结束 Unix 秒（可选）。"},
+                            "top_k": {"type": "integer", "description": "返回调用边数量（默认 20，最大 100）。"},
+                        },
+                        "additionalProperties": False,
+                    },
+                },
+            }
+        )
     if include_finish:
         specs.append(
             {

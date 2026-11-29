@@ -1,0 +1,157 @@
+{
+  "method": "our_agent",
+  "strict_mode": true,
+  "n_cases": 18,
+  "unique_verified": 690,
+  "unique_total": 690,
+  "unique_rate": 1.0,
+  "claim_refs_verified": 1315,
+  "claim_refs_total": 1315,
+  "claim_refs_rate": 1.0,
+  "per_case": [
+    {
+      "case_id": "re2-tt-0013",
+      "unique_cited": 47,
+      "unique_verified": 47,
+      "claim_refs_total": 90,
+      "claim_refs_verified": 90,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0015",
+      "unique_cited": 44,
+      "unique_verified": 44,
+      "claim_refs_total": 78,
+      "claim_refs_verified": 78,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0017",
+      "unique_cited": 33,
+      "unique_verified": 33,
+      "claim_refs_total": 72,
+      "claim_refs_verified": 72,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0019",
+      "unique_cited": 51,
+      "unique_verified": 51,
+      "claim_refs_total": 89,
+      "claim_refs_verified": 89,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0021",
+      "unique_cited": 26,
+      "unique_verified": 26,
+      "claim_refs_total": 44,
+      "claim_refs_verified": 44,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0024",
+      "unique_cited": 31,
+      "unique_verified": 31,
+      "claim_refs_total": 60,
+      "claim_refs_verified": 60,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0027",
+      "unique_cited": 41,
+      "unique_verified": 41,
+      "claim_refs_total": 88,
+      "claim_refs_verified": 88,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0028",
+      "unique_cited": 47,
+      "unique_verified": 47,
+      "claim_refs_total": 91,
+      "claim_refs_verified": 91,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0044",
+      "unique_cited": 52,
+      "unique_verified": 52,
+      "claim_refs_total": 96,
+      "claim_refs_verified": 96,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0055",
+      "unique_cited": 37,
+      "unique_verified": 37,
+      "claim_refs_total": 74,
+      "claim_refs_verified": 74,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0060",
+      "unique_cited": 40,
+      "unique_verified": 40,
+      "claim_refs_total": 71,
+      "claim_refs_verified": 71,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0061",
+      "unique_cited": 35,
+      "unique_verified": 35,
+      "claim_refs_total": 70,
+      "claim_refs_verified": 70,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0062",
+      "unique_cited": 43,
+      "unique_verified": 43,
+      "claim_refs_total": 72,
+      "claim_refs_verified": 72,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0065",
+      "unique_cited": 31,
+      "unique_verified": 31,
+      "claim_refs_total": 60,
+      "claim_refs_verified": 60,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0067",
+      "unique_cited": 26,
+      "unique_verified": 26,
+      "claim_refs_total": 59,
+      "claim_refs_verified": 59,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0076",
+      "unique_cited": 36,
+      "unique_verified": 36,
+      "claim_refs_total": 71,
+      "claim_refs_verified": 71,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0086",
+      "unique_cited": 40,
+      "unique_verified": 40,
+      "claim_refs_total": 72,
+      "claim_refs_verified": 72,
+      "failures": []
+    },
+    {
+      "case_id": "re2-tt-0089",
+      "unique_cited": 30,
+      "unique_verified": 30,
+      "claim_refs_total": 58,
+      "claim_refs_verified": 58,
+      "failures": []
+    }
+  ]
+}

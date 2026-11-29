@@ -362,3 +362,28 @@ def test_duplicate_calls_and_invalid_parameters_tracked_and_guarded(synthetic_bl
     assert "重复调用" in report.stop_detail
     assert sum(1 for e in events if e.event_type == "duplicate_call_intercepted") == 2
     assert sum(1 for e in events if e.event_type == "tool_validation_error") == 3
+
+
+def test_ablation_disable_call_edges_hides_and_blocks_tool(synthetic_blind_env):
+    from app.tools.schemas import openai_tool_specs
+
+    tool_names = [s["function"]["name"] for s in openai_tool_specs(include_finish=True, include_call_edges=False)]
+    assert "compare_call_edges" not in tool_names
+
+    dev_case = synthetic_blind_env["dev_case"]
+    step1 = LLMResponse(
+        content="尝试调用被消融禁用的工具",
+        tool_calls=[LLMToolCall("c_dis", "compare_call_edges", "{}")],
+        input_tokens=100,
+        output_tokens=50,
+        cost_usd=0.001,
+    )
+    runner = InvestigationRunner(
+        chat_model=ScriptedChatModel([step1]),
+        budgets=BudgetLimits(max_steps=1, max_tokens=10000, max_cost_usd=0.5, max_duration_s=60.0),
+        enable_call_edges=False,
+    )
+    report, events, _, usage = runner.run(run_id="run_ablation_off", case_dir=dev_case)
+    assert usage.invalid_param_count == 1
+    assert any(e.event_type == "tool_validation_error" and e.payload.get("tool") == "compare_call_edges" for e in events)
+    assert report.stop_reason == "budget_exhausted"

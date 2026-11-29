@@ -20,6 +20,23 @@ class ModelBudgetError(RuntimeError):
         self.request_started = request_started
 
 
+class ModelResponseError(RuntimeError):
+    """模型已返回带计费信息的回执，但响应体结构缺失或无法解析（保留实际用量）。"""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        input_tokens: int = 0,
+        output_tokens: int = 0,
+        cost_usd: Optional[float] = None,
+    ) -> None:
+        super().__init__(message)
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
+        self.cost_usd = cost_usd
+
+
 @dataclass(frozen=True)
 class CompletionBudget:
     tokens: int
@@ -92,6 +109,8 @@ class LiteLLMChatModel:
         tools: list[dict[str, Any]],
         *,
         remaining: CompletionBudget,
+        tool_choice: Optional[Any] = None,
+        response_format: Optional[dict[str, Any]] = None,
     ) -> LLMResponse:
         deadline = time.monotonic() + remaining.timeout_s
         request_started = Event()
@@ -100,7 +119,17 @@ class LiteLLMChatModel:
         # 同时约束本地预检和供应商请求，冷启动阻塞时也能按预算停手。
         def request() -> None:
             try:
-                result.put(self._complete(messages, tools, remaining, deadline, request_started))
+                result.put(
+                    self._complete(
+                        messages,
+                        tools,
+                        remaining,
+                        deadline,
+                        request_started,
+                        tool_choice=tool_choice,
+                        response_format=response_format,
+                    )
+                )
             except Exception as exc:
                 result.put(exc)
 
@@ -122,6 +151,9 @@ class LiteLLMChatModel:
         remaining: CompletionBudget,
         deadline: float,
         request_started: Event,
+        *,
+        tool_choice: Optional[Any] = None,
+        response_format: Optional[dict[str, Any]] = None,
     ) -> LLMResponse:
         os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
         import litellm
@@ -131,7 +163,10 @@ class LiteLLMChatModel:
         token_count = None
         if counter is not None:
             try:
-                token_count = counter(model=self.model_name, messages=messages, tools=tools)
+                count_kwargs: dict[str, Any] = {"model": self.model_name, "messages": messages}
+                if tools:
+                    count_kwargs["tools"] = tools
+                token_count = counter(**count_kwargs)
             except (ValueError, LookupError, RuntimeError, TypeError):
                 token_count = None
         if token_count is not None:
@@ -191,11 +226,16 @@ class LiteLLMChatModel:
         kwargs: dict[str, Any] = {
             "model": self.model_name,
             "messages": messages,
-            "tools": tools,
             limit_key: output_cap,
             "num_retries": 0,
             "drop_params": False,
         }
+        if tools:
+            kwargs["tools"] = tools
+        if tool_choice is not None and "tool_choice" in supported:
+            kwargs["tool_choice"] = tool_choice
+        if response_format is not None and "response_format" in supported:
+            kwargs["response_format"] = response_format
         if "max_retries" in supported:
             kwargs["max_retries"] = 0
         if "temperature" in supported:
@@ -230,16 +270,32 @@ class LiteLLMChatModel:
             except Exception:
                 cost = None
 
-        msg = response.choices[0].message
-        raw_tcs = getattr(msg, "tool_calls", None) or []
-        parsed_tcs = [
-            LLMToolCall(
-                call_id=str(tc.id),
-                name=str(tc.function.name),
-                raw_arguments=str(tc.function.arguments or "{}"),
+        choices = getattr(response, "choices", None) or []
+        if not choices or getattr(choices[0], "message", None) is None:
+            raise ModelResponseError(
+                "模型回执缺少有效的 choices/message 内容",
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                cost_usd=cost,
             )
-            for tc in raw_tcs
-        ]
+        msg = choices[0].message
+        raw_tcs = getattr(msg, "tool_calls", None) or []
+        try:
+            parsed_tcs = [
+                LLMToolCall(
+                    call_id=str(tc.id),
+                    name=str(tc.function.name),
+                    raw_arguments=str(tc.function.arguments or "{}"),
+                )
+                for tc in raw_tcs
+            ]
+        except Exception as exc:
+            raise ModelResponseError(
+                f"模型回执 tool_calls 结构解析失败: {exc}",
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                cost_usd=cost,
+            ) from exc
         return LLMResponse(
             content=str(msg.content or ""),
             tool_calls=parsed_tcs,

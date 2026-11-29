@@ -513,6 +513,7 @@ class SandboxCaseEngine:
                 "route_mode": "route_b_edge_and_service_window",
                 "time_window": {"start": s, "end": e, "inject_time": self.inject_time},
                 "edges": [],
+                "n_edges": 0,
                 "coverage": {
                     "total_spans": 0,
                     "nonempty_parent_spans": 0,
@@ -524,7 +525,10 @@ class SandboxCaseEngine:
                     "has_status_code": False,
                 },
                 "missing_evidence_notes": ["指定时间窗口内无任何 Trace Span 记录"],
-                "zero_locator": {"file": "traces.csv", "modality": "call_edges", "zero_match": True},
+                "zero_locator": {
+                    "file": "traces.csv", "modality": "call_edges",
+                    "caller": caller, "callee": callee, "zero_match": True,
+                },
             }
 
         has_parent = win["parentSpanID"] != ""
@@ -735,10 +739,21 @@ class SandboxCaseEngine:
             # 零匹配或全表窗口概览（例如 tracets_err 全零验证）
             sampled = win.head(10)
             records = [{"csv_line": int(r["csv_line"]), "time": int(r["time"])} for _, r in sampled.iterrows()]
+            stats = {"total_rows_in_window": int(len(win))}
+            if locator.get("zero_match"):
+                if (s, e) != (self.window["start"], self.window["end"]):
+                    raise SafeToolError("异常排序零匹配回查要求原标准窗口")
+                modality = {
+                    "logts.csv": "logs", "tracets_lat.csv": "trace_latency", "tracets_err.csv": "trace_errors",
+                }.get(file_name)
+                if modality is None:
+                    raise SafeToolError("无法还原此序列的零匹配查询")
+                matches = self.rank_anomalies(modality=modality, top_k=1)["n_series"]
+                stats.update(matches=matches, zero_match=matches == 0)
             return {
                 "raw_file": file_name,
                 "records": records,
-                "window_stats": {"total_rows_in_window": int(len(win)), "zero_match": bool(locator.get("zero_match"))},
+                "window_stats": stats,
                 "note": f"时间窗 [{s}, {e}) 内共核实 {len(win)} 行原始时间序列记录",
             }
 
@@ -776,15 +791,24 @@ class SandboxCaseEngine:
             tr = self._traces()
             win = tr[(tr["t"] >= s) & (tr["t"] < e)]
             sample_lines = {int(x) for x in win["csv_line"].head(5).tolist()}
+            stats = {
+                "window_total_spans": int(len(win)),
+                "dashboard_span_count": int((win["service"] == "ts-ui-dashboard").sum()),
+                "has_status_code": bool((win["statusCode"] != "").any()),
+            }
+            if locator.get("zero_match"):
+                if locator["modality"] == "call_edges":
+                    matches = self.compare_call_edges(
+                        caller=locator.get("caller"), callee=locator.get("callee"),
+                        start=s, end=e, top_k=1,
+                    )["n_edges"]
+                else:
+                    matches = self.trace_summary(service=service, start=s, end=e, top_k=1)["n_operations"]
+                stats.update(matches=matches, zero_match=matches == 0)
             return {
                 "raw_file": "traces.csv",
                 "records": self._raw_csv_records(full_path, sample_lines),
-                "window_stats": {
-                    "window_total_spans": int(len(win)),
-                    "dashboard_span_count": int((win["service"] == "ts-ui-dashboard").sum()),
-                    "has_status_code": bool((win["statusCode"] != "").any()),
-                    "zero_match": bool(locator.get("zero_match", False)),
-                },
+                "window_stats": stats,
                 "note": f"已核实 traces.csv 在时间窗 [{s}, {e}) 内的原始覆盖度统计与样本记录",
             }
 

@@ -1,0 +1,563 @@
+{
+  "split": "test",
+  "n_cases": 18,
+  "case_ids": [
+    "re2-tt-0013",
+    "re2-tt-0015",
+    "re2-tt-0017",
+    "re2-tt-0019",
+    "re2-tt-0021",
+    "re2-tt-0024",
+    "re2-tt-0027",
+    "re2-tt-0028",
+    "re2-tt-0044",
+    "re2-tt-0055",
+    "re2-tt-0060",
+    "re2-tt-0061",
+    "re2-tt-0062",
+    "re2-tt-0065",
+    "re2-tt-0067",
+    "re2-tt-0076",
+    "re2-tt-0086",
+    "re2-tt-0089"
+  ],
+  "methods": {
+    "baro": {
+      "n_cases": 18,
+      "coverage_hits": 18,
+      "coverage_rate": 1.0,
+      "ac1_hits": 12,
+      "ac1_rate": 0.6667,
+      "ac3_hits": 17,
+      "ac3_rate": 0.9444,
+      "ac5_hits": 17,
+      "ac5_rate": 0.9444,
+      "avg5": 0.8778,
+      "wall_time_mean_s": 4.451,
+      "wall_time_p95_s": 5.593,
+      "tokens_mean": 0,
+      "tokens_total": 0,
+      "cost_mean_usd": 0.0,
+      "cost_total_usd": 0.0,
+      "tool_calls_mean": 1,
+      "steps_mean": 0,
+      "stop_reasons": {
+        "completed": 18
+      },
+      "service_by_fault": {
+        "cpu": {
+          "n": 3,
+          "AC@1": 0.3333333333333333,
+          "AC@3": 0.6666666666666666,
+          "AC@5": 0.6666666666666666,
+          "Avg@5": 0.5333333333333333,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.4892156862745098
+        },
+        "mem": {
+          "n": 3,
+          "AC@1": 0.6666666666666666,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 0.9333333333333333,
+          "Chance@5": 0.04390451832907076,
+          "Lift@5": 0.8894288150042626
+        },
+        "disk": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "socket": {
+          "n": 3,
+          "AC@1": 0.6666666666666666,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 0.9333333333333333,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.8892156862745099
+        },
+        "delay": {
+          "n": 3,
+          "AC@1": 0.3333333333333333,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 0.8666666666666666,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.8225490196078431
+        },
+        "loss": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        }
+      }
+    },
+    "oneshot": {
+      "n_cases": 18,
+      "coverage_hits": 18,
+      "coverage_rate": 1.0,
+      "ac1_hits": 17,
+      "ac1_rate": 0.9444,
+      "ac3_hits": 17,
+      "ac3_rate": 0.9444,
+      "ac5_hits": 17,
+      "ac5_rate": 0.9444,
+      "avg5": 0.9444,
+      "wall_time_mean_s": 10.241,
+      "wall_time_p95_s": 13.496,
+      "tokens_mean": 8062.9,
+      "tokens_total": 145132,
+      "cost_mean_usd": 0.000261,
+      "cost_total_usd": 0.004697,
+      "tool_calls_mean": 6,
+      "steps_mean": 1,
+      "stop_reasons": {
+        "completed": 18
+      },
+      "service_by_fault": {
+        "cpu": {
+          "n": 3,
+          "AC@1": 0.6666666666666666,
+          "AC@3": 0.6666666666666666,
+          "AC@5": 0.6666666666666666,
+          "Avg@5": 0.6666666666666666,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.6225490196078431
+        },
+        "mem": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.04390451832907076,
+          "Lift@5": 0.9560954816709293
+        },
+        "disk": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "socket": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "delay": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "loss": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        }
+      }
+    },
+    "official_react": {
+      "n_cases": 18,
+      "coverage_hits": 18,
+      "coverage_rate": 1.0,
+      "ac1_hits": 18,
+      "ac1_rate": 1.0,
+      "ac3_hits": 18,
+      "ac3_rate": 1.0,
+      "ac5_hits": 18,
+      "ac5_rate": 1.0,
+      "avg5": 1.0,
+      "wall_time_mean_s": 18.24,
+      "wall_time_p95_s": 24.836,
+      "tokens_mean": 65128.6,
+      "tokens_total": 1172315,
+      "cost_mean_usd": 0.002612,
+      "cost_total_usd": 0.047016,
+      "tool_calls_mean": 21.06,
+      "steps_mean": 7.17,
+      "stop_reasons": {
+        "submit": 18
+      },
+      "service_by_fault": {
+        "cpu": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "mem": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.04390451832907076,
+          "Lift@5": 0.9560954816709293
+        },
+        "disk": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "socket": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "delay": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "loss": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        }
+      }
+    },
+    "our_agent": {
+      "n_cases": 18,
+      "coverage_hits": 18,
+      "coverage_rate": 1.0,
+      "ac1_hits": 17,
+      "ac1_rate": 0.9444,
+      "ac3_hits": 17,
+      "ac3_rate": 0.9444,
+      "ac5_hits": 17,
+      "ac5_rate": 0.9444,
+      "avg5": 0.9444,
+      "wall_time_mean_s": 32.22,
+      "wall_time_p95_s": 42.785,
+      "tokens_mean": 91899.3,
+      "tokens_total": 1654188,
+      "cost_mean_usd": 0.00539,
+      "cost_total_usd": 0.097018,
+      "tool_calls_mean": 20.61,
+      "steps_mean": 6.72,
+      "stop_reasons": {
+        "completed": 18
+      },
+      "service_by_fault": {
+        "cpu": {
+          "n": 3,
+          "AC@1": 0.6666666666666666,
+          "AC@3": 0.6666666666666666,
+          "AC@5": 0.6666666666666666,
+          "Avg@5": 0.6666666666666666,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.6225490196078431
+        },
+        "mem": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.04390451832907076,
+          "Lift@5": 0.9560954816709293
+        },
+        "disk": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "socket": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "delay": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "loss": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        }
+      }
+    },
+    "our_agent_no_edges": {
+      "n_cases": 18,
+      "coverage_hits": 18,
+      "coverage_rate": 1.0,
+      "ac1_hits": 16,
+      "ac1_rate": 0.8889,
+      "ac3_hits": 16,
+      "ac3_rate": 0.8889,
+      "ac5_hits": 17,
+      "ac5_rate": 0.9444,
+      "avg5": 0.9111,
+      "wall_time_mean_s": 25.073,
+      "wall_time_p95_s": 28.667,
+      "tokens_mean": 78324.2,
+      "tokens_total": 1409835,
+      "cost_mean_usd": 0.004791,
+      "cost_total_usd": 0.086244,
+      "tool_calls_mean": 19.33,
+      "steps_mean": 6.67,
+      "stop_reasons": {
+        "completed": 18
+      },
+      "service_by_fault": {
+        "cpu": {
+          "n": 3,
+          "AC@1": 0.3333333333333333,
+          "AC@3": 0.3333333333333333,
+          "AC@5": 0.6666666666666666,
+          "Avg@5": 0.4666666666666666,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.4225490196078431
+        },
+        "mem": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.04390451832907076,
+          "Lift@5": 0.9560954816709293
+        },
+        "disk": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "socket": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "delay": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        },
+        "loss": {
+          "n": 3,
+          "AC@1": 1.0,
+          "AC@3": 1.0,
+          "AC@5": 1.0,
+          "Avg@5": 1.0,
+          "Chance@5": 0.044117647058823525,
+          "Lift@5": 0.9558823529411765
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "our_agent_vs_baro": {
+      "n_improved": 5,
+      "n_tied": 12,
+      "n_degraded": 1,
+      "improved": [
+        {
+          "case_id": "re2-tt-0013",
+          "from_rank": 2,
+          "to_rank": 1,
+          "fault": "delay",
+          "true_service": "ts-order-service"
+        },
+        {
+          "case_id": "re2-tt-0055",
+          "from_rank": 2,
+          "to_rank": 1,
+          "fault": "delay",
+          "true_service": "ts-order-service"
+        },
+        {
+          "case_id": "re2-tt-0061",
+          "from_rank": 2,
+          "to_rank": 1,
+          "fault": "mem",
+          "true_service": "ts-order-service"
+        },
+        {
+          "case_id": "re2-tt-0065",
+          "from_rank": 3,
+          "to_rank": 1,
+          "fault": "cpu",
+          "true_service": "ts-auth-service"
+        },
+        {
+          "case_id": "re2-tt-0067",
+          "from_rank": 2,
+          "to_rank": 1,
+          "fault": "socket",
+          "true_service": "ts-route-service"
+        }
+      ],
+      "tied": [
+        "re2-tt-0015",
+        "re2-tt-0017",
+        "re2-tt-0021",
+        "re2-tt-0024",
+        "re2-tt-0027",
+        "re2-tt-0028",
+        "re2-tt-0044",
+        "re2-tt-0060",
+        "re2-tt-0062",
+        "re2-tt-0076",
+        "re2-tt-0086",
+        "re2-tt-0089"
+      ],
+      "degraded": [
+        {
+          "case_id": "re2-tt-0019",
+          "from_rank": 16,
+          "to_rank": 18,
+          "fault": "cpu",
+          "true_service": "ts-auth-service"
+        }
+      ]
+    },
+    "our_agent_vs_official_react": {
+      "n_improved": 0,
+      "n_tied": 17,
+      "n_degraded": 1,
+      "improved": [],
+      "tied": [
+        "re2-tt-0013",
+        "re2-tt-0015",
+        "re2-tt-0017",
+        "re2-tt-0021",
+        "re2-tt-0024",
+        "re2-tt-0027",
+        "re2-tt-0028",
+        "re2-tt-0044",
+        "re2-tt-0055",
+        "re2-tt-0060",
+        "re2-tt-0061",
+        "re2-tt-0062",
+        "re2-tt-0065",
+        "re2-tt-0067",
+        "re2-tt-0076",
+        "re2-tt-0086",
+        "re2-tt-0089"
+      ],
+      "degraded": [
+        {
+          "case_id": "re2-tt-0019",
+          "from_rank": 1,
+          "to_rank": 18,
+          "fault": "cpu",
+          "true_service": "ts-auth-service"
+        }
+      ]
+    },
+    "ablation_with_edges_vs_without_edges": {
+      "n_improved": 1,
+      "n_tied": 16,
+      "n_degraded": 1,
+      "improved": [
+        {
+          "case_id": "re2-tt-0027",
+          "from_rank": 4,
+          "to_rank": 1,
+          "fault": "cpu",
+          "true_service": "ts-auth-service"
+        }
+      ],
+      "tied": [
+        "re2-tt-0013",
+        "re2-tt-0015",
+        "re2-tt-0017",
+        "re2-tt-0021",
+        "re2-tt-0024",
+        "re2-tt-0028",
+        "re2-tt-0044",
+        "re2-tt-0055",
+        "re2-tt-0060",
+        "re2-tt-0061",
+        "re2-tt-0062",
+        "re2-tt-0065",
+        "re2-tt-0067",
+        "re2-tt-0076",
+        "re2-tt-0086",
+        "re2-tt-0089"
+      ],
+      "degraded": [
+        {
+          "case_id": "re2-tt-0019",
+          "from_rank": 17,
+          "to_rank": 18,
+          "fault": "cpu",
+          "true_service": "ts-auth-service"
+        }
+      ]
+    }
+  }
+}

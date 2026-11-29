@@ -154,20 +154,18 @@ def register_tool_evidence(
                 )
                 row["evidence_id"] = ev_id
         # 为窗口级 Trace 覆盖缺失说明分配独立可回查证据，方便报告诚实引用缺失事实
-        if enriched.get("missing_evidence_notes"):
+        zero_loc = enriched.pop("zero_locator", None)
+        if enriched.get("missing_evidence_notes") or zero_loc:
             cov_ev_id = _mint(
                 enriched.get("service"),
-                {"file": "traces.csv", "modality": "traces", "zero_match": len(rows) == 0},
-                "Trace 覆盖度核查: " + "；".join(enriched["missing_evidence_notes"]),
+                zero_loc or {"file": "traces.csv", "modality": "traces"},
+                "Trace 覆盖度核查: " + "；".join(enriched.get("missing_evidence_notes", [])),
                 {
                     "has_status_code": enriched.get("has_status_code"),
                     "dashboard_span_count": enriched.get("dashboard_span_count"),
                 },
             )
             enriched["coverage_evidence_id"] = cov_ev_id
-        else:
-            enriched.pop("zero_locator", None)
-        enriched.pop("zero_locator", None)
         return enriched, items, seq
 
     if tool_name == "compare_call_edges":
@@ -196,12 +194,11 @@ def register_tool_evidence(
         cov = enriched.get("coverage", {})
         cov_ev_id = _mint(
             None,
-            {"file": "traces.csv", "modality": "call_edges", "zero_match": len(edges) == 0},
+            enriched.pop("zero_locator", {"file": "traces.csv", "modality": "call_edges"}),
             "调用链覆盖与路线 B 限制: " + "；".join(enriched.get("missing_evidence_notes", [])),
             cov,
         )
         enriched["coverage_evidence_id"] = cov_ev_id
-        enriched.pop("zero_locator", None)
         return enriched, items, seq
 
     return enriched, items, seq

@@ -9,8 +9,9 @@ from typing import Any, Callable, Optional, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from app.agent.llm import ChatModel, CompletionBudget, LLMToolCall, ModelBudgetError
+from app.agent.llm import ChatModel, CompletionBudget, LLMToolCall, ModelBudgetError, ModelResponseError
 from app.agent.prompts import (
+    ROUTE_B_NO_CALL_EDGES_SYSTEM_PROMPT,
     ROUTE_B_SYSTEM_PROMPT,
     build_initial_user_message,
     build_status_reminder,
@@ -91,6 +92,7 @@ class InvestigationRunner:
         event_sink: Optional[EventSink] = None,
         evidence_sink: Optional[EvidenceSink] = None,
         clock: ClockFn = time.monotonic,
+        enable_call_edges: bool = True,
     ) -> None:
         self.chat_model = chat_model
         self.budgets = budgets
@@ -101,6 +103,7 @@ class InvestigationRunner:
         self.event_sink = event_sink
         self.evidence_sink = evidence_sink
         self.clock = clock
+        self.enable_call_edges = enable_call_edges
 
     def run(
         self,
@@ -261,14 +264,20 @@ class InvestigationRunner:
                     },
                 )
 
+                sys_prompt = (
+                    ROUTE_B_SYSTEM_PROMPT
+                    if self.enable_call_edges
+                    else ROUTE_B_NO_CALL_EDGES_SYSTEM_PROMPT
+                )
                 messages = [
-                    {"role": "system", "content": ROUTE_B_SYSTEM_PROMPT},
+                    {"role": "system", "content": sys_prompt},
                     {
                         "role": "user",
                         "content": build_initial_user_message(
                             case_meta=desc_enriched,
                             baseline_metrics=baro_enriched,
                             budgets=self.budgets,
+                            enable_call_edges=self.enable_call_edges,
                         ),
                     },
                 ]
@@ -307,7 +316,10 @@ class InvestigationRunner:
                     working_ranks=state["working_service_ranks"],
                 )
                 call_messages = msgs + [{"role": "user", "content": reminder}]
-                tools = openai_tool_specs(include_finish=True)
+                tools = openai_tool_specs(
+                    include_finish=True,
+                    include_call_edges=self.enable_call_edges,
+                )
 
                 remaining = CompletionBudget(
                     self.budgets.max_tokens - usage.total_tokens,
@@ -322,6 +334,18 @@ class InvestigationRunner:
                         usage.unpriced_model = True
                         return {"step": next_step, **_stop_for_budget(next_step, usage, str(exc))}
                     return _stop_for_budget(state["step"], usage, str(exc))
+                except ModelResponseError as exc:
+                    usage.steps_used += 1
+                    usage.input_tokens += exc.input_tokens
+                    usage.output_tokens += exc.output_tokens
+                    usage.total_tokens = usage.input_tokens + usage.output_tokens
+                    if exc.cost_usd is None:
+                        usage.unpriced_model = True
+                    else:
+                        usage.cost_usd += exc.cost_usd
+                    usage.duration_s = _elapsed()
+                    setattr(exc, "cumulative_usage", usage)
+                    raise
                 usage.steps_used += 1
                 usage.input_tokens += llm_resp.input_tokens
                 usage.output_tokens += llm_resp.output_tokens
@@ -437,7 +461,24 @@ class InvestigationRunner:
                         )
                         continue
 
-                    # 2) Pydantic v2 强类型参数校验
+                    # 2) Pydantic v2 强类型参数校验（消融关闭调用边工具时显式拒绝）
+                    if not self.enable_call_edges and tc.name == "compare_call_edges":
+                        usage.invalid_param_count += 1
+                        any_invalid_in_step = True
+                        err_payload = {"error": "当前消融配置已禁用 compare_call_edges 工具"}
+                        _emit(
+                            "tool_validation_error",
+                            step,
+                            {"tool": tc.name, "reason": err_payload["error"]},
+                        )
+                        msgs.append(
+                            {
+                                "role": "tool",
+                                "tool_call_id": tc.call_id,
+                                "content": json.dumps(err_payload, ensure_ascii=False),
+                            }
+                        )
+                        continue
                     try:
                         norm_args = validate_tool_args(tc.name, parsed_args)
                     except ToolValidationFailure as exc:

@@ -44,6 +44,7 @@ def build_sandbox_command(
     runtime: Optional[str] = None,
     wsl_distro: Optional[str] = None,
     timeout_s: Optional[float] = None,
+    worker_script: Optional[Path] = None,
 ) -> list[str]:
     """校验匿名案例目录并构造严格的 Bubblewrap 只读挂载命令。"""
     deadline = None if timeout_s is None else time.monotonic() + timeout_s
@@ -67,7 +68,8 @@ def build_sandbox_command(
     rt = runtime or os.environ.get("RCA_PHASE0_RUNTIME", "/home/elaina/.cache/rca-phase0-runtime")
     wsl_prefix = ["wsl.exe", "-d", distro, "--"] if os.name == "nt" else []
 
-    worker = Path(__file__).with_name("sandbox_worker.py").resolve(strict=True)
+    worker = (Path(worker_script) if worker_script is not None else Path(__file__).with_name("sandbox_worker.py")).resolve(strict=True)
+    guest_worker = f"/{worker.name}"
     base_path, worker_path = resolved_case.as_posix(), worker.as_posix()
     if wsl_prefix:
         base_path = subprocess.check_output(
@@ -116,7 +118,7 @@ def build_sandbox_command(
     cmd += [
         "--ro-bind",
         worker_path,
-        "/sandbox_worker.py",
+        guest_worker,
         "--remount-ro",
         "/",
         "--chdir",
@@ -124,7 +126,7 @@ def build_sandbox_command(
         "--",
         f"{rt}/venv/bin/python",
         "-B",
-        "/sandbox_worker.py",
+        guest_worker,
     ]
     return cmd
 
