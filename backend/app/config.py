@@ -27,8 +27,10 @@ class AppConfig(BaseModel):
     live_enabled: bool = True
 
     # Linux/WSL 只读沙箱配置
-    wsl_distro: str = "Ubuntu-22.04"
-    sandbox_runtime: str = "/home/elaina/.cache/rca-phase0-runtime"
+    wsl_distro: str = Field(default_factory=lambda: os.environ.get("RCA_PHASE0_WSL_DISTRO", "Ubuntu-22.04"))
+    sandbox_runtime: str = Field(
+        default_factory=lambda: os.environ.get("RCA_PHASE0_RUNTIME", "/home/elaina/.cache/rca-phase0-runtime")
+    )
     sandbox_timeout_s: int = 180
     tool_max_chars: int = 6000
 
