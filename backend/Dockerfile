@@ -1,0 +1,10 @@
+FROM public.ecr.aws/docker/library/python:3.13-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 RCA_RUNS_DIR=/var/lib/rca/runs
+WORKDIR /srv/rca
+COPY pyproject.toml ./
+COPY app ./app
+RUN pip install --no-cache-dir . && mkdir -p "$RCA_RUNS_DIR" && chown -R 10001:10001 /var/lib/rca
+USER 10001:10001
+
+CMD ["uvicorn", "app.api.app:app", "--host", "0.0.0.0", "--port", "8000"]

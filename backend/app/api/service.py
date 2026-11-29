@@ -21,6 +21,7 @@ from app.models import (
     RawEvidenceSlice,
     RunRecord,
 )
+from app.storage.replay import RecordedReplay
 from app.storage.run_store import RunStore
 from app.tools.sandbox import lookup_raw_evidence
 
@@ -106,6 +107,7 @@ class DiagnosisService:
             allow_holdout=config.allow_holdout,
         )
         self.store = RunStore(config.runs_dir)
+        self.replay = RecordedReplay.load()
         self.chat_model_factory = chat_model_factory or default_chat_model_factory
         self._broker = _LiveSubscribers()
         self._executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="rca-worker")
@@ -125,6 +127,8 @@ class DiagnosisService:
         budgets: Optional[BudgetLimits] = None,
         wait: bool = False,
     ) -> RunRecord:
+        if not self.config.live_enabled:
+            raise RuntimeError("当前部署仅提供录制回放")
         case_dir = self.registry.resolve_case_dir(case_id)
         chat_model = self.chat_model_factory(self.config)
         active_budgets = budgets or self.default_budgets()
@@ -220,6 +224,10 @@ class DiagnosisService:
 
     async def stream_sse(self, run_id: str, *, after_seq: int = 0) -> AsyncIterator[str]:
         """先回放已落盘历史事件，若任务仍在运行则继续实时推送新增事件直至结束。"""
+        if run_id == self.replay.run.run_id:
+            for evt in self.get_events(run_id, after_seq=after_seq):
+                yield format_sse_event(evt)
+            return
         loop = asyncio.get_running_loop()
         queue = self._broker.register(run_id, loop)
         try:
@@ -266,21 +274,31 @@ class DiagnosisService:
             self._broker.unregister(run_id, queue)
 
     def get_run(self, run_id: str) -> Optional[RunRecord]:
+        if run_id == self.replay.run.run_id:
+            return self.replay.run
         return self.store.get_run(run_id)
 
     def list_runs(self) -> list[RunRecord]:
-        return self.store.list_runs()
+        return [self.replay.run, *self.store.list_runs()]
 
     def get_events(self, run_id: str, *, after_seq: int = 0) -> list[InvestigationEvent]:
+        if run_id == self.replay.run.run_id:
+            return [event for event in self.replay.events if event.seq > after_seq]
         return self.store.get_events(run_id, after_seq=after_seq)
 
     def get_report(self, run_id: str) -> Optional[FinalReport]:
+        if run_id == self.replay.run.run_id:
+            return self.replay.report
         return self.store.get_report(run_id)
 
     def list_evidence(self, run_id: str) -> list[EvidenceItem]:
+        if run_id == self.replay.run.run_id:
+            return list(self.replay.evidence.values())
         return list(self.store.get_evidence_map(run_id).values())
 
     def lookup_evidence_raw(self, run_id: str, evidence_id: str) -> Optional[RawEvidenceSlice]:
+        if run_id == self.replay.run.run_id:
+            return self.replay.raw_slices.get(evidence_id)
         ev = self.store.get_evidence_item(run_id, evidence_id)
         if ev is None:
             return None

@@ -24,6 +24,7 @@ class AppConfig(BaseModel):
     split_file: Path = Field(default_factory=lambda: _project_root() / "backend" / "eval" / "phase0-split.json")
     runs_dir: Path = Field(default_factory=lambda: _project_root() / "data" / "runs")
     allow_holdout: bool = False
+    live_enabled: bool = True
 
     # Linux/WSL 只读沙箱配置
     wsl_distro: str = "Ubuntu-22.04"
@@ -85,6 +86,7 @@ class AppConfig(BaseModel):
             split_file=split_file,
             runs_dir=runs_dir,
             allow_holdout=os.environ.get("RCA_ALLOW_HOLDOUT", "").lower() in ("1", "true", "yes"),
+            live_enabled=os.environ.get("RCA_LIVE_ENABLED", "true").lower() in ("1", "true", "yes"),
             wsl_distro=os.environ.get("RCA_PHASE0_WSL_DISTRO", "Ubuntu-22.04"),
             sandbox_runtime=os.environ.get("RCA_PHASE0_RUNTIME", "/home/elaina/.cache/rca-phase0-runtime"),
             sandbox_timeout_s=int(os.environ.get("RCA_SANDBOX_TIMEOUT_S", "180")),
@@ -108,6 +110,7 @@ class AppConfig(BaseModel):
             "has_api_key": bool(self.llm_api_key),
             "has_custom_api_base": bool(self.llm_api_base),
             "allow_holdout": self.allow_holdout,
+            "live_enabled": self.live_enabled,
             "tool_max_chars": self.tool_max_chars,
             "default_budgets": {
                 "max_steps": self.default_max_steps,

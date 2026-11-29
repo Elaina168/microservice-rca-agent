@@ -45,6 +45,8 @@ def create_app(
 
     @api.get("/api/cases")
     def list_cases() -> dict:
+        if not cfg.live_enabled:
+            return {"cases": []}
         try:
             return {"cases": svc.registry.list_cases()}
         except CaseSplitError as exc:
