@@ -14,9 +14,16 @@
 
 返回诊断报告，打开 `ts-travel-service` 段落的 `ev_0055`，查看 `logs.csv` 的匹配行。关闭抽屉后刷新，案例、排名和时间线由当前 URL 与持久化运行接口恢复。报告标记 `fault_type=unknown`，因为没有 dashboard Span，且 `traces.csv` 的 `statusCode` 缺失，具体故障机制仍缺证据。
 
-## 02:20–03:00 交代留出实验和运行边界
+## 02:20–03:00 交代留出实验、评测大盘与运行边界
 
-按故障组独立留出的 18 案里，服务级 AC@1 为 BARO 12 案、单次摘要 17 案、官方参考 Agent 18 案、本项目 17 案。人工复核中，104 条排名理由与观测陈述有 91 条获得所引证据支持。实时模式使用同样的界面，新增事件由 SSE 推送，刷新后从已持久化的事件接续。 [Phase 2 实验报告](phase2-eval-report.md)
+点击顶部 **评测大盘** Tab（或访问 [评测大盘](http://127.0.0.1:8080/?tab=eval)），直接展示冻结归档：18 案留出集上服务级 AC@1 为 BARO 12 案、单次摘要 17 案、官方参考 Agent 18 案、本项目 17 案，严格引用回查 690/690（100%）；同时展示 Phase 2 人工复核（91/104）、Phase 4 Batch 1 证据质量加固对照（37.0% → 55.6%）以及 Runbook 28+8 四路检索消融（`hybrid_rrf` MRR@5=1.0000）。实时模式使用同样的界面，新增事件由 SSE 推送，刷新后从已持久化的事件接续。 [Phase 2 实验报告](phase2-eval-report.md)
+
+## 可选加时演示（完整模式：Runbook RAG + HITL 审批 + 重启恢复）
+
+若需现场演示应急处置闭环，使用 `docker compose --profile full up --build -d --wait` 启动：
+
+1. 在 `replay_re2-tt-0009` 页面点击 **生成应急处置方案**，展示 `hybrid` 双路检索结果：因本案为 `fault_type=unknown`，系统仅推荐「继续补充测量（`action_type=measure`）」并阻止误执行重启/限流；点开 `rb_*` 与 `ev_*` 抽屉可双向核验依据。
+2. 对可审批的明确故障案例执行 `docker compose --profile full restart backend` 后刷新页面，方案版本与哈希（`plan_sha256`）从 PostgreSQL `PostgresSaver` 完整恢复，批准后 Dry-Run 仅认领一次并落入幂等审计台账。
 
 ## 录制来源
 

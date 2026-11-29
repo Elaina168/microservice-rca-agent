@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { api, eventTypes, runPath } from './api'
 import type { InvestigationEvent, RawEvidence, Report, Run } from './api'
+import { Drawer, EvidenceLinks } from './drawer'
+import { EvalDashboard } from './eval_dashboard'
+import { RemediationPanel } from './remediation'
 import './styles.css'
 
 const eventLabels: Record<InvestigationEvent['event_type'], string> = {
@@ -18,43 +21,21 @@ const stopLabels: Record<string, string> = {
 const statusLabels = { running: '运行中', completed: '已完成', failed: '已失败' }
 const modeLabel = (run: Run) => run.mode === 'replay' ? 'Recorded Replay' : 'Live Run'
 const urlRun = () => new URLSearchParams(window.location.search).get('run') ?? ''
+const urlTab = (): 'workbench' | 'eval' => new URLSearchParams(window.location.search).get('tab') === 'eval' ? 'eval' : 'workbench'
 const printValue = (value: unknown) => typeof value === 'string' ? value : JSON.stringify(value) ?? '—'
 const errorText = (error: unknown) => error instanceof Error ? error.message : String(error)
 
-function EvidenceLinks({ ids, open }: { ids: string[]; open: (id: string) => void }) {
-  return <div className="evidence-links">
-    {ids.map(id => <button className="evidence-link" key={id} onClick={() => open(id)}>{id} ↗</button>)}
-  </div>
-}
-
 function EvidenceDrawer({ runId, id, close }: { runId: string; id: string; close: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
   const [raw, setRaw] = useState<RawEvidence>()
   const [error, setError] = useState('')
   useEffect(() => {
-    dialog.current!.showModal()
     const request = new AbortController()
     api<RawEvidence>(`${runPath(runId)}/evidence/${encodeURIComponent(id)}`, { signal: request.signal })
       .then(setRaw).catch(error => { if (!request.signal.aborted) setError(errorText(error)) })
     return () => request.abort()
   }, [id, runId])
   const columns = raw ? [...new Set(raw.records.flatMap(row => Object.keys(row)))] : []
-  return <dialog
-    className="drawer"
-    ref={dialog}
-    onCancel={close}
-    onClick={event => {
-      if (event.target !== event.currentTarget) return
-      const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect()
-      const { clientX, clientY } = event
-      if (clientX < left || clientX >= right || clientY < top || clientY >= bottom) close()
-    }}
-    aria-labelledby="drawer-title"
-  >
-    <div className="drawer-head">
-      <div><div className="eyebrow">原始遥测</div><h2 id="drawer-title">{id}</h2></div>
-      <button className="close" aria-label="关闭证据" onClick={close}>×</button>
-    </div>
+  return <Drawer kind="原始遥测" title={id} closeLabel="关闭证据" close={close}>
     {error && <p role="alert" className="error">{error}</p>}
     {!raw && !error && <p role="status">正在读取…</p>}
     {raw && <>
@@ -75,7 +56,7 @@ function EvidenceDrawer({ runId, id, close }: { runId: string; id: string; close
       {Object.keys(raw.window_stats).length > 0 &&
         <details><summary>窗口统计</summary><pre>{JSON.stringify(raw.window_stats, null, 2)}</pre></details>}
     </>}
-  </dialog>
+  </Drawer>
 }
 
 function Ranking({ report, events }: { report?: Report; events: InvestigationEvent[] }) {
@@ -167,7 +148,11 @@ function ReportPanel({ report, open }: { report?: Report; open: (id: string) => 
   </section>
 }
 
-function Workspace({ id, onUpdate }: { id: string; onUpdate: (run: Run) => void }) {
+function Workspace({ id, onUpdate, remediationEnabled }: {
+  id: string
+  onUpdate: (run: Run) => void
+  remediationEnabled: boolean
+}) {
   const [run, setRun] = useState<Run>()
   const [report, setReport] = useState<Report>()
   const [events, setEvents] = useState<InvestigationEvent[]>([])
@@ -241,20 +226,32 @@ function Workspace({ id, onUpdate }: { id: string; onUpdate: (run: Run) => void 
       <Ranking events={events} report={report} />
       <ReportPanel report={report} open={setSelectedEvidence} />
     </div>
+    {remediationEnabled && report && <RemediationPanel runId={id} openEvidence={setSelectedEvidence} />}
     <Timeline events={events} open={setSelectedEvidence} />
     {selectedEvidence && <EvidenceDrawer key={selectedEvidence} id={selectedEvidence} runId={id} close={() => setSelectedEvidence('')} />}
   </>
 }
 
 function App() {
+  const [tab, setTab] = useState<'workbench' | 'eval'>(urlTab)
   const [id, setId] = useState(urlRun)
   const [runs, setRuns] = useState<Run[]>([])
   const [cases, setCases] = useState<{ case_id: string }[]>([])
   const [caseId, setCaseId] = useState('')
   const [liveEnabled, setLiveEnabled] = useState(false)
+  const [remediationEnabled, setRemediationEnabled] = useState(false)
   const [starting, setStarting] = useState(false)
   const [initialError, setInitialError] = useState('')
   const [liveError, setLiveError] = useState('')
+
+  function switchTab(next: 'workbench' | 'eval') {
+    const url = new URL(window.location.href)
+    if (next === 'eval') url.searchParams.set('tab', 'eval')
+    else url.searchParams.delete('tab')
+    url.hash = ''
+    window.history.pushState(null, '', url)
+    setTab(next)
+  }
 
   function selectRun(runId: string, replace = false) {
     const url = new URL(window.location.href)
@@ -265,14 +262,18 @@ function App() {
   }
 
   useEffect(() => {
-    const onPop = () => setId(urlRun())
+    const onPop = () => {
+      setId(urlRun())
+      setTab(urlTab())
+    }
     window.addEventListener('popstate', onPop)
     void api<{ runs: Run[] }>('/runs').then(({ runs }) => {
       setRuns(runs)
       if (!urlRun() && runs.length) selectRun(runs[0].run_id, true)
     }).catch(error => setInitialError(errorText(error)))
-    void api<{ config: { live_enabled: boolean } }>('/health').then(async ({ config }) => {
+    void api<{ config: { live_enabled: boolean; remediation_enabled: boolean } }>('/health').then(async ({ config }) => {
       setLiveEnabled(config.live_enabled)
+      setRemediationEnabled(config.remediation_enabled)
       if (!config.live_enabled) return
       const result = await api<{ cases: { case_id: string }[] }>('/cases')
       setCases(result.cases)
@@ -308,32 +309,56 @@ function App() {
     <header className="topbar">
       <div className="shell nav">
         <div className="brand"><span aria-hidden="true">⌁</span> TrainTicket <small>故障诊断工作台</small></div>
-        <nav aria-label="工作台导航"><a href="#report">诊断报告</a><a href="#timeline">时间线</a></nav>
+        <div className="nav-right">
+          <div className="tab-switch" role="tablist" aria-label="视图切换">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'workbench'}
+              className={tab === 'workbench' ? 'tab-btn active' : 'tab-btn'}
+              onClick={() => switchTab('workbench')}
+            >诊断工作台</button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'eval'}
+              className={tab === 'eval' ? 'tab-btn active' : 'tab-btn'}
+              onClick={() => switchTab('eval')}
+            >评测大盘</button>
+          </div>
+          {tab === 'workbench' && <nav aria-label="工作台导航">
+            <a href="#report">诊断报告</a>
+            {remediationEnabled && runs.some(run => run.run_id === id && run.status === 'completed') && <a href="#remediation">应急处置</a>}
+            <a href="#timeline">时间线</a>
+          </nav>}
+        </div>
       </div>
     </header>
     <main className="shell">
-      <div className="toolbar">
-        <label>诊断运行
-          <select value={id} onChange={event => selectRun(event.target.value)}>
-            {!runs.some(run => run.run_id === id) && <option value={id}>{id || '读取运行列表…'}</option>}
-            {runs.map(run => <option value={run.run_id} key={run.run_id}>
-              {modeLabel(run)} · {run.mode === 'live' ? run.run_id : run.case_id}
-            </option>)}
-          </select>
-        </label>
-        {liveEnabled ? <div className="live-actions">
-          <label>开发案例 <select value={caseId} onChange={event => setCaseId(event.target.value)} disabled={!cases.length}>
-            {!cases.length && <option value="">暂无开发案例</option>}
-            {cases.map(item => <option key={item.case_id}>{item.case_id}</option>)}
-          </select></label>
-          <button className="primary" disabled={!caseId || starting} onClick={() => void startRun()}>
-            {starting ? '正在启动…' : '启动 Live Run'}
-          </button>
-        </div> : <span className="muted">当前部署提供录制回放</span>}
-      </div>
-      {initialError && <p role="alert" className="error">{initialError}</p>}
-      {liveError && <p role="alert" className="error">{liveError}</p>}
-      {id && <Workspace key={id} id={id} onUpdate={updateRun} />}
+      {tab === 'eval' ? <EvalDashboard /> : <>
+        <div className="toolbar">
+          <label>诊断运行
+            <select value={id} onChange={event => selectRun(event.target.value)}>
+              {!runs.some(run => run.run_id === id) && <option value={id}>{id || '读取运行列表…'}</option>}
+              {runs.map(run => <option value={run.run_id} key={run.run_id}>
+                {modeLabel(run)} · {run.mode === 'live' ? run.run_id : run.case_id}
+              </option>)}
+            </select>
+          </label>
+          {liveEnabled ? <div className="live-actions">
+            <label>开发案例 <select value={caseId} onChange={event => setCaseId(event.target.value)} disabled={!cases.length}>
+              {!cases.length && <option value="">暂无开发案例</option>}
+              {cases.map(item => <option key={item.case_id}>{item.case_id}</option>)}
+            </select></label>
+            <button className="primary" disabled={!caseId || starting} onClick={() => void startRun()}>
+              {starting ? '正在启动…' : '启动 Live Run'}
+            </button>
+          </div> : <span className="muted">当前部署提供录制回放</span>}
+        </div>
+        {initialError && <p role="alert" className="error">{initialError}</p>}
+        {liveError && <p role="alert" className="error">{liveError}</p>}
+        {id && <Workspace key={id} id={id} onUpdate={updateRun} remediationEnabled={remediationEnabled} />}
+      </>}
     </main>
   </>
 }

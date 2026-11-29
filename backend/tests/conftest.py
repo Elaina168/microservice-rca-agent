@@ -2,14 +2,52 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
-from typing import Any, Callable, Union
+from typing import Any, Callable, Iterator, Union
+from uuid import uuid4
 
 import pytest
 
 from app.agent.llm import CompletionBudget, LLMResponse, LLMToolCall, ModelBudgetError
 
 StepResponder = Union[LLMResponse, Callable[[list[dict[str, Any]], int], LLMResponse]]
+
+
+@pytest.fixture(scope="session")
+def _postgres_server_dsn() -> Iterator[str]:
+    configured = os.environ.get("RCA_DATABASE_URL")
+    if configured:
+        yield configured
+        return
+
+    from testcontainers.community.postgres import PostgresContainer
+
+    image = os.environ.get("RCA_POSTGRES_IMAGE", "pgvector/pgvector:pg16")
+    with PostgresContainer(image, driver=None) as container:
+        yield container.get_connection_url()
+
+
+@pytest.fixture
+def postgres_dsn(_postgres_server_dsn: str) -> Iterator[str]:
+    """每个用例使用自己的真实数据库，重启与并发不会复用其他用例的状态。"""
+    from psycopg import connect, sql
+    from psycopg.conninfo import make_conninfo
+
+    name = f"rca_test_{uuid4().hex}"
+    identifier = sql.Identifier(name)
+    with connect(_postgres_server_dsn, autocommit=True, connect_timeout=10) as admin:
+        version, has_vector = admin.execute(
+            "SELECT current_setting('server_version_num')::int, "
+            "EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'vector')"
+        ).fetchone()
+        if not (160000 <= version < 170000 and has_vector):
+            pytest.fail("真库集成测试要求 PostgreSQL 16，并须安装 pgvector 扩展文件")
+        admin.execute(sql.SQL("CREATE DATABASE {}").format(identifier))
+        try:
+            yield make_conninfo(_postgres_server_dsn, dbname=name)
+        finally:
+            admin.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(identifier))
 
 
 class ScriptedChatModel:

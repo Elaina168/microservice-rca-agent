@@ -1,0 +1,122 @@
+[
+  {
+    "doc_id": "cpu-throttling",
+    "title": "CPU 节流与饱和排查",
+    "chunks": [
+      {"chunk_id":"rb_cpu_measure","section_title":"CPU 与节流时序","fault_types":["cpu"],"action_type":"measure","risk_level":"low","text":"以故障注入时刻对齐服务各实例的 CPU 使用率、容器节流时间和节流周期占比，记录注入前后统计及单位。对照相同实例的请求量、操作耗时和 CPU 限额，区分持续瓶颈与短时尖峰。"},
+      {"chunk_id":"rb_cpu_upstream","section_title":"区分计算瓶颈与传导","fault_types":["cpu","delay"],"action_type":"measure","risk_level":"low","text":"确认本服务计算指标是否先于调用边时延恶化。逐条记录入边、出边与本地操作窗口，观察下游同时间的资源指标。聚合分位数无法分解单次请求，单个代表 Span 不能证明整窗归因。"},
+      {"chunk_id":"rb_cpu_capacity","section_title":"核对请求与运行时容量","fault_types":["cpu"],"action_type":"measure","risk_level":"low","text":"查询只读容量面板中的副本健康、CPU 请求及限额、节点负载与队列等待。CPU 百分比没有附带限额或节流数据时，只能记录候选瓶颈，不直接宣布饱和。"},
+      {"chunk_id":"rb_cpu_limit","section_title":"CPU 饱和时限流的审批前置条件","fault_types":["cpu"],"action_type":"rate_limit","risk_level":"high","text":"先核实 CPU 节流与请求堆积同窗出现，确认健康副本余量、受影响流量及当前限流配置。由值班负责人评估影响、核准作用范围与撤销阈值。审批通过后只模拟限流变更，记录参数和预期告警。"}
+    ]
+  },
+  {
+    "doc_id": "memory-oom",
+    "title": "内存压力与 OOM 排查",
+    "chunks": [
+      {"chunk_id":"rb_memory_measure","section_title":"区分工作集增长与 OOM","fault_types":["mem"],"action_type":"measure","risk_level":"low","text":"以字节和容器限制对齐内存工作集曲线，同时查看 GC、重启次数和退出原因。短窗台阶可能来自缓存预热；没有退出理由或持续增长数据时，不断言内存泄漏或 OOM。"},
+      {"chunk_id":"rb_memory_exit","section_title":"核查 OOMKilled 与重启事件","fault_types":["mem"],"action_type":"measure","risk_level":"low","text":"从只读工作负载事件确认目标 Pod 是否出现 OOMKilled、退出发生时间和最近一轮实例。核对同一实例的内存限制和事件先后，避免将其他副本的退出误绑到当前服务。"},
+      {"chunk_id":"rb_memory_gc","section_title":"容量与 GC 对照","fault_types":["mem"],"action_type":"measure","risk_level":"low","text":"记录 GC 暂停分布、堆内存工作集和队列积压，核对已知的版本变更与流量模式。请求计数平稳只说明观测窗口计数相近，不能单独排除缓存增长或请求体变化。"},
+      {"chunk_id":"rb_memory_restart","section_title":"OOM 候选 Pod 安全重启前置条件","fault_types":["mem"],"action_type":"restart","risk_level":"high","text":"核对候选 Pod 与 OOMKilled 记录、内存压力和目标服务的关联。值班审批前确认健康副本容量、应用可重入性、终止宽限窗口以及失败时撤销或人工处理方案。Dry-Run 仅展示单 Pod 重启范围、前置检查和预期审计，不触发实际重启。"}
+    ]
+  },
+  {
+    "doc_id": "disk-io",
+    "title": "磁盘 I/O 与存储压力排查",
+    "chunks": [
+      {"chunk_id":"rb_disk_measure","section_title":"磁盘时延与吞吐","fault_types":["disk"],"action_type":"measure","risk_level":"low","text":"同时看服务磁盘 I/O、宿主卷读写吞吐、I/O 等待和队列深度，按各指标原定义解释单位。采集单位不明时只对比同一序列的时窗变化，不将原始数值写成固定吞吐单位。"},
+      {"chunk_id":"rb_disk_capacity","section_title":"空间与挂载卷核对","fault_types":["disk"],"action_type":"measure","risk_level":"low","text":"核对存储卷容量、inode 使用率以及同节点其他工作负载，用只读磁盘与挂载卷指标区分空间耗尽、共享节点 I/O 压力和应用自身慢查询。"},
+      {"chunk_id":"rb_disk_dependency","section_title":"本地磁盘或数据库依赖","fault_types":["disk","delay"],"action_type":"measure","risk_level":"low","text":"对照应用操作耗时、存储请求耗时和磁盘指标的变化顺序。数据库调用只占观测的一部分，须逐项核对可见调用边；保持对缺失卷或缺失下游记录的说明。"},
+      {"chunk_id":"rb_disk_no_cleanup","section_title":"保留诊断现场","fault_types":["disk"],"action_type":"measure","risk_level":"low","text":"收集峰值窗口、挂载卷名称、存储事件和服务影响范围。清理数据属于变更处置，未确认持久数据与恢复点时不得建议自动删除；先交给对应存储负责人审阅。"}
+    ]
+  },
+  {
+    "doc_id": "network-delay",
+    "title": "网络延迟与服务调用时延排查",
+    "chunks": [
+      {"chunk_id":"rb_delay_edge","section_title":"对照下游调用边和操作延迟","fault_types":["delay","unknown"],"action_type":"measure","risk_level":"low","text":"用相同观测窗比较服务指标与候选出入边。逐条核对调用方、被调方、样本数及 P90 延迟。服务 latency 用秒，Span 和调用边用毫秒，先换算再比较。按可见调用边复核下游依赖，保留未关联请求范围。"},
+      {"chunk_id":"rb_delay_status","section_title":"捕获缺失的状态码与链路覆盖","fault_types":["delay","unknown"],"action_type":"measure","risk_level":"low","text":"先确认入口 Span、traceID、parentSpanID 和状态码是否采集。入口或 statusCode 缺失时补查协议侧超时、HTTP/gRPC 状态或成功率，并记录具体采集盲区。观察到延迟抬升仍需与丢包、重试和排队分别核对。"},
+      {"chunk_id":"rb_delay_baseline","section_title":"建立分位数基准","fault_types":["delay"],"action_type":"measure","risk_level":"low","text":"选择故障前后的同长度窗口并保持相同采样口径。操作级 P50、P90、P95 分开对齐，样本数稀少时报告覆盖。避免把一条调用边的分位数直接当成服务对外请求的分位数。"},
+      {"chunk_id":"rb_delay_limits","section_title":"延迟来源暂不能区分时继续观测","fault_types":["delay","unknown"],"action_type":"measure","risk_level":"low","text":"同时收集客户端重试、连接池等待、操作级耗时和上下游指标。如果链路覆盖不足，将服务定位与故障机制分开登记，说明观测证据还不能证明下游慢调用或网络时延是唯一原因。"}
+    ]
+  },
+  {
+    "doc_id": "packet-loss",
+    "title": "网络丢包和重试排查",
+    "chunks": [
+      {"chunk_id":"rb_loss_counters","section_title":"对齐丢包、重传和超时","fault_types":["loss"],"action_type":"measure","risk_level":"low","text":"按接口、源和目标区分丢包、TCP 重传、连接超时与应用层重试。使用相同服务、相同方向和相同时间窗核对注入前后差异，避免把全局计数归给单条服务边。"},
+      {"chunk_id":"rb_loss_trace","section_title":"复核尾延迟与缺失样本","fault_types":["loss","delay"],"action_type":"measure","risk_level":"low","text":"尾延迟形态与部分错误可支持网络异常候选，但没有状态码、客户端重试计数或丢包观测时保留不确定性。分别记录成功样本数与缺失样本数。"},
+      {"chunk_id":"rb_loss_scope","section_title":"确定是否多条依赖共同受影响","fault_types":["loss"],"action_type":"measure","risk_level":"low","text":"横向对比同节点其他服务，以及调用同一依赖的独立上游。分别记录主机接口和容器接口计数，使用独立健康链路作为对照，以缩小故障范围。"},
+      {"chunk_id":"rb_loss_retry","section_title":"检查重试放大与流量影响","fault_types":["loss"],"action_type":"measure","risk_level":"low","text":"同步读取客户端请求数、重试次数、连接池使用和上游错误率，区分实际流量增长与重试放大。模型报告中的请求计数仅能说明对应采样窗口内观测到的量。"}
+    ]
+  },
+  {
+    "doc_id": "socket-exhaustion",
+    "title": "Socket 与连接池耗尽排查",
+    "chunks": [
+      {"chunk_id":"rb_socket_limits","section_title":"比对连接数和实际限制","fault_types":["socket"],"action_type":"measure","risk_level":"low","text":"核对目标服务的 socket 数、文件描述符使用及进程限制、连接池活跃数和等待数。单个连接数曲线上升不能证明耗尽，需补充限制或获取连接失败记录。"},
+      {"chunk_id":"rb_socket_states","section_title":"辨别连接状态","fault_types":["socket"],"action_type":"measure","risk_level":"low","text":"从只读连接状态统计区分活跃连接、等待关闭与连接建立失败。确认变化是否局限于特定实例、端口或依赖，再核对同窗口的连接拒绝或超时日志。"},
+      {"chunk_id":"rb_socket_pool","section_title":"核查池等待与应用耗时","fault_types":["socket","delay"],"action_type":"measure","risk_level":"low","text":"对齐池等待、应用线程等待与下游调用边的时序。仅在同一服务和依赖都出现一致变化时说明相关性，未采集连接池数据时在结论中标明。"},
+      {"chunk_id":"rb_socket_safeguard","section_title":"连接池异常时的变更边界","fault_types":["socket"],"action_type":"measure","risk_level":"low","text":"持久化连接异常、时间点和目标服务，并核查连接池容量及健康副本。保留现有连接配置直至值班人员确认影响。没有耗尽证据时先提高观测，不直接改池大小。"}
+    ]
+  },
+  {
+    "doc_id": "mongodb-dependency",
+    "title": "MongoDB 连接中断与慢查询排查",
+    "chunks": [
+      {"chunk_id":"rb_mongo_logs","section_title":"按异常模板核查数据库连接","fault_types":["socket","delay","unknown"],"action_type":"measure","risk_level":"low","text":"查看 MongoSocketReadException、连接关闭和服务端错误模板，按应用服务、Mongo 实例和窗口分别复核。单条关闭连接日志不足以判断数据库故障，应与连接失败和数据库端遥测交叉验证。"},
+      {"chunk_id":"rb_mongo_operation","section_title":"验证调用边与慢查询关联","fault_types":["disk","delay"],"action_type":"measure","risk_level":"low","text":"对齐应用到 MongoDB 的出边、可见慢操作以及数据库连接数、磁盘等待和查询耗时。若缺少数据库端指标，明确只观察到应用侧现象。"},
+      {"chunk_id":"rb_mongo_scope","section_title":"核对副本集与受影响读写路径","fault_types":["socket","loss"],"action_type":"measure","risk_level":"low","text":"通过只读健康面板检查副本集角色变更、复制滞后和客户端重连时间，并验证故障是否只影响某实例。应用侧连接关闭可能是局部轮替，不直接据此判断数据库重启。"},
+      {"chunk_id":"rb_mongo_recovery","section_title":"连接恢复的观察验证","fault_types":["socket","delay"],"action_type":"measure","risk_level":"low","text":"恢复后对比同一依赖的连接错误率、重试与延迟分位数，检查卡住的请求是否真正恢复。记录观测盲区，并在数据库负责人确认前维持只读排查。"}
+    ]
+  },
+  {
+    "doc_id": "upstream-victim",
+    "title": "区分上游受害方和下游根因",
+    "chunks": [
+      {"chunk_id":"rb_victim_caller","section_title":"对照调用方和被调方的时序","fault_types":["delay","unknown"],"action_type":"measure","risk_level":"low","text":"对照上游入口、本地操作和下游依赖的变慢时间。多个独立上游到同一被调服务的边同步恶化时，继续检查被调方自身资源和操作。入口告警仅表明影响面，仍需候选服务的直接证据。"},
+      {"chunk_id":"rb_victim_scope","section_title":"不要用代表 Span 外推整个窗口","fault_types":["delay","unknown"],"action_type":"measure","risk_level":"low","text":"用相同 traceID 与父子 Span 关联检查单个例子，并报告该例子的可见范围。父子耗时相近或子 Span 大于父 Span 不能确定整窗耗时归属。比较聚合延迟时应保留样本数和观察窗。"},
+      {"chunk_id":"rb_victim_metrics","section_title":"复核上游资源负向断言","fault_types":["cpu","delay","unknown"],"action_type":"measure","risk_level":"low","text":"要判断上游自身资源未见异常，逐项查询并引用 CPU、内存和磁盘等指标；未查询的项列为待验证。缺少指标、日志或状态码时，向值班人员说明所需补充的测量。"},
+      {"chunk_id":"rb_victim_next","section_title":"候选服务的最小追加测量","fault_types":["unknown"],"action_type":"measure","risk_level":"low","text":"列出受影响上游、候选下游及已核对调用边。为每个候选补查一项能区分故障假设的证据，例如相同操作的 P90、状态码覆盖或缺失的资源指标。当前证据不足以直接执行重启或回滚。"}
+    ]
+  },
+  {
+    "doc_id": "pod-safe-restart",
+    "title": "Pod 安全重启审批",
+    "chunks": [
+      {"chunk_id":"rb_restart_decision","section_title":"安全重启的影响核对","fault_types":["cpu","mem","socket"],"action_type":"restart","risk_level":"high","text":"仅当证据指向可通过单实例重启恢复的实例异常时，提出审批。确认目标 Pod、可用副本、流量摘除、状态持久性及退出宽限，避免未经核对的大范围操作。Dry-Run 默认只展示拟操作范围。"},
+      {"chunk_id":"rb_restart_data","section_title":"有状态实例恢复前的只读检查","fault_types":["mem","socket"],"action_type":"measure","risk_level":"low","text":"确认目标实例角色，核对是否承载未持久化的会话和待提交任务。检查备份状态、仲裁、健康替代副本及只读事件，保留明确的对账记录。"},
+      {"chunk_id":"rb_restart_fingerprint","section_title":"锁定并审核已批准的版本","fault_types":["cpu","mem","socket"],"action_type":"measure","risk_level":"low","text":"在审批卡片核对目标服务、审批备注、方案版本和参数指纹。已批准方案若有参数变化，需要重新审阅新版本。Dry-Run 结果无法确定时进入人工核对。"},
+      {"chunk_id":"rb_restart_recheck","section_title":"复测与恢复判据","fault_types":["cpu","mem","socket"],"action_type":"measure","risk_level":"low","text":"记录期望恢复的健康副本数、就绪信号、错误率与服务延迟。若结果未确认，保留执行认领和相关遥测供对账，不能把重复审批当成恢复措施。"}
+    ]
+  },
+  {
+    "doc_id": "deployment-rollback",
+    "title": "版本回滚审批",
+    "chunks": [
+      {"chunk_id":"rb_rollback_change","section_title":"复核发布时间与症状先后","fault_types":["delay","cpu","mem","unknown"],"action_type":"measure","risk_level":"low","text":"收集部署修订号、版本与配置差异及开始异常时间。检查同版本对照实例和与部署无关的依赖变化。没有变更记录支撑时，先观测，不能直接建议回滚。"},
+      {"chunk_id":"rb_rollback_compatibility","section_title":"回滚前验证数据兼容及可撤销性","fault_types":["delay","cpu","mem"],"action_type":"rollback","risk_level":"high","text":"确认异常与当前修订有证据关联、目标已知正常修订可用，且数据库迁移、消息格式及旧配置兼容。审批须锁定目标修订和变更范围，记录恢复结果和终止条件。仅模拟回滚。"},
+      {"chunk_id":"rb_rollback_signals","section_title":"设定回滚后验收指标","fault_types":["delay","cpu","mem"],"action_type":"measure","risk_level":"low","text":"约定观察时长，记录可用副本、启动错误率、依赖健康、请求成功率及关键业务操作耗时。为无法读取数据或版本不存在的情况设定停止条件并转人工。"},
+      {"chunk_id":"rb_rollback_checkpoint","section_title":"处置异常中断时保留版本证据","fault_types":["delay","cpu","mem"],"action_type":"measure","risk_level":"low","text":"保留已批准版本、触发时间、请求参数指纹及应用可见状态。执行结果不确定时核对部署当前修订和已有台账记录，避免重复下发。"}
+    ]
+  },
+  {
+    "doc_id": "traffic-rate-limit",
+    "title": "流量限流审批",
+    "chunks": [
+      {"chunk_id":"rb_rate_scope","section_title":"测量流量与错误来源","fault_types":["cpu","delay","loss"],"action_type":"measure","risk_level":"low","text":"分别测量入口流量、成功率、重试量、拒绝量和排队长度。区分真实容量压满与下游故障引起的重试膨胀。记录会被影响的服务和请求类型。"},
+      {"chunk_id":"rb_rate_confirm","section_title":"限流演练审批范围","fault_types":["delay","loss"],"action_type":"rate_limit","risk_level":"high","text":"在容量证据和服务影响明确后，确定限流粒度、上限、持续时长、受保护请求和撤销阈值。审批锁定本次参数。通过 Dry-Run 模拟规则命中量和预期影响，不下发配置。"},
+      {"chunk_id":"rb_rate_observe","section_title":"评估错误率与下游恢复","fault_types":["cpu","delay","loss"],"action_type":"measure","risk_level":"low","text":"同时观察应用错误、被拒流量和下游队列。比对稳定或回升趋势，在恢复检查中纳入正常流量损失，避免仅凭服务延迟下降判定处置有效。"},
+      {"chunk_id":"rb_rate_reconcile","section_title":"核对已有规则和配置版本","fault_types":["cpu","delay","loss"],"action_type":"measure","risk_level":"low","text":"审批前读取当前限流规则与版本，确认入口、服务和操作范围。多个应急动作并行时，记录对应审计指纹，无法判断某动作是否已模拟时转人工核对。"}
+    ]
+  },
+  {
+    "doc_id": "insufficient-evidence",
+    "title": "证据不足时的只读处置",
+    "chunks": [
+      {"chunk_id":"rb_missing_next","section_title":"证据有限时优先下一步核查测量","fault_types":["unknown"],"action_type":"measure","risk_level":"low","text":"当根因机制不明确或调用链、状态码和资源证据有限时，选择最小的只读核查：明确候选服务、比较操作延迟和下游依赖、补查状态码及资源指标。说明下一步测量结果将如何区分候选机制。当前证据不足以直接执行重启或回滚。"},
+      {"chunk_id":"rb_missing_sources","section_title":"记录来源、时窗和缺失字段","fault_types":["unknown"],"action_type":"measure","risk_level":"low","text":"逐条绑定本案证据和 Runbook 条款，注明查询时间窗、数据来源及服务角色。没有请求级连接关系或状态码时，写明覆盖限制，并记录计划补齐的探针。"},
+      {"chunk_id":"rb_missing_timing","section_title":"确定下一次调查的触发条件","fault_types":["unknown"],"action_type":"measure","risk_level":"low","text":"确认值班交接时测量责任、预计时间及升级阈值。把未验证的故障类型标出，并记录需要的状态码、指标序列或调用边，等有额外证据再提出审批。"},
+      {"chunk_id":"rb_missing_write","section_title":"证据约束下的应急动作边界","fault_types":["unknown"],"action_type":"measure","risk_level":"low","text":"观测到症状但无法解释机制时，请拟议读查询，暂停写操作。Dry-Run 回执可作为演练审计资料，不能替代对生产风险的判断。确需状态变更时交由值班负责人补齐前置条件。"}
+    ]
+  }
+]

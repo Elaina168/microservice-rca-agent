@@ -1,0 +1,2045 @@
+{
+  "baseline_commit": "34bf648",
+  "sample_seed": 4129,
+  "sample_case_ids": [
+    "re2-tt-0056",
+    "re2-tt-0064",
+    "re2-tt-0068"
+  ],
+  "audit_sections": [
+    "service_rankings",
+    "observations"
+  ],
+  "runs": [
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "model": "deepseek/deepseek-chat",
+      "budgets": {
+        "max_steps": 10,
+        "max_tokens": 200000,
+        "max_cost_usd": 0.25,
+        "max_duration_s": 180.0
+      },
+      "prompt_version": "phase2-route-b-v2",
+      "config_fingerprint": "141c4a2562643a11",
+      "first_ranked_service": "ts-train-service",
+      "stop_reason": "completed",
+      "usage": {
+        "steps": 5,
+        "tool_calls": 14,
+        "input_tokens": 47595,
+        "output_tokens": 3596,
+        "total_tokens": 51191,
+        "cost_usd": 0.004405,
+        "wall_time_s": 44.587,
+        "duplicate_calls": 1,
+        "invalid_params": 0,
+        "citation_intercepts": 0
+      },
+      "reviewed": 17,
+      "supported": 2,
+      "unique_evidence_checked": 34,
+      "zero_match_evidence_ids": [
+        "ev_0028"
+      ],
+      "intercept_reasons": [],
+      "trajectory_path": ".phase0/phase4-batch1-results/before/trajectories/our_agent/re2-tt-0056.json",
+      "trajectory_sha256": "5390f1a350ab6dbe7be3be5568def992178206a8818f3f74d96e11e26b4cbe4f",
+      "raw_lookup_path": ".phase0/phase4-batch1-results/before/raw_lookup/re2-tt-0056.json",
+      "raw_lookup_sha256": "3176979d503dbf03de846d8e91012c9a3986a55dbbf7a1a928eeafb4feb6e789"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "model": "deepseek/deepseek-chat",
+      "budgets": {
+        "max_steps": 10,
+        "max_tokens": 200000,
+        "max_cost_usd": 0.25,
+        "max_duration_s": 180.0
+      },
+      "prompt_version": "phase2-route-b-v2",
+      "config_fingerprint": "141c4a2562643a11",
+      "first_ranked_service": "ts-route-service",
+      "stop_reason": "completed",
+      "usage": {
+        "steps": 6,
+        "tool_calls": 15,
+        "input_tokens": 61566,
+        "output_tokens": 3820,
+        "total_tokens": 65386,
+        "cost_usd": 0.004659,
+        "wall_time_s": 25.976,
+        "duplicate_calls": 1,
+        "invalid_params": 0,
+        "citation_intercepts": 0
+      },
+      "reviewed": 20,
+      "supported": 9,
+      "unique_evidence_checked": 25,
+      "zero_match_evidence_ids": [
+        "ev_0044"
+      ],
+      "intercept_reasons": [],
+      "trajectory_path": ".phase0/phase4-batch1-results/before/trajectories/our_agent/re2-tt-0064.json",
+      "trajectory_sha256": "dbffc82175e2f8f02a5742ebbaf07d45b7bf6e10e598a25a41f3b185946d530b",
+      "raw_lookup_path": ".phase0/phase4-batch1-results/before/raw_lookup/re2-tt-0064.json",
+      "raw_lookup_sha256": "9a6cbbe969ee4076db4e93de6a8c7569b32f0a47c0bc9e5e127f65b1573a587b"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "model": "deepseek/deepseek-chat",
+      "budgets": {
+        "max_steps": 10,
+        "max_tokens": 200000,
+        "max_cost_usd": 0.25,
+        "max_duration_s": 180.0
+      },
+      "prompt_version": "phase2-route-b-v2",
+      "config_fingerprint": "141c4a2562643a11",
+      "first_ranked_service": "ts-train-service",
+      "stop_reason": "completed",
+      "usage": {
+        "steps": 7,
+        "tool_calls": 22,
+        "input_tokens": 92327,
+        "output_tokens": 3819,
+        "total_tokens": 96146,
+        "cost_usd": 0.005792,
+        "wall_time_s": 31.437,
+        "duplicate_calls": 0,
+        "invalid_params": 0,
+        "citation_intercepts": 0
+      },
+      "reviewed": 17,
+      "supported": 9,
+      "unique_evidence_checked": 38,
+      "zero_match_evidence_ids": [
+        "ev_0053"
+      ],
+      "intercept_reasons": [],
+      "trajectory_path": ".phase0/phase4-batch1-results/before/trajectories/our_agent/re2-tt-0068.json",
+      "trajectory_sha256": "4a4243cecd481d3e9e4d1ac92dd4336cdb73d3d40e6c7b66b403bab7621705bc",
+      "raw_lookup_path": ".phase0/phase4-batch1-results/before/raw_lookup/re2-tt-0068.json",
+      "raw_lookup_sha256": "42dd9d7cd6753a6583dfc0c66973472727d59b270ab384e62d689241d733a846"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "model": "deepseek/deepseek-chat",
+      "budgets": {
+        "max_steps": 10,
+        "max_tokens": 200000,
+        "max_cost_usd": 0.25,
+        "max_duration_s": 180.0
+      },
+      "prompt_version": "phase4-route-b-v3",
+      "config_fingerprint": "620ab4128dbef05d",
+      "first_ranked_service": "ts-train-service",
+      "stop_reason": "completed",
+      "usage": {
+        "steps": 6,
+        "tool_calls": 15,
+        "input_tokens": 69231,
+        "output_tokens": 8409,
+        "total_tokens": 77640,
+        "cost_usd": 0.008487,
+        "wall_time_s": 54.384,
+        "duplicate_calls": 0,
+        "invalid_params": 0,
+        "citation_intercepts": 2
+      },
+      "reviewed": 20,
+      "supported": 11,
+      "unique_evidence_checked": 35,
+      "zero_match_evidence_ids": [
+        "ev_0051"
+      ],
+      "intercept_reasons": [
+        "observations[3].statement ts-train-service 的 latency 负向断言：本条未绑定对应查询证据"
+      ],
+      "trajectory_path": ".phase0/phase4-batch1-results/after/trajectories/our_agent/re2-tt-0056.json",
+      "trajectory_sha256": "a081d2e0684603070ba44e343e3dc6d244b474086a6669fd4b823be726e35015",
+      "raw_lookup_path": ".phase0/phase4-batch1-results/after/raw_lookup/re2-tt-0056.json",
+      "raw_lookup_sha256": "191f0d985fae0672f4f560b2465e25e3044df170e869be892c6c409018a57398"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "model": "deepseek/deepseek-chat",
+      "budgets": {
+        "max_steps": 10,
+        "max_tokens": 200000,
+        "max_cost_usd": 0.25,
+        "max_duration_s": 180.0
+      },
+      "prompt_version": "phase4-route-b-v3",
+      "config_fingerprint": "620ab4128dbef05d",
+      "first_ranked_service": "ts-route-service",
+      "stop_reason": "completed",
+      "usage": {
+        "steps": 7,
+        "tool_calls": 17,
+        "input_tokens": 94006,
+        "output_tokens": 8289,
+        "total_tokens": 102295,
+        "cost_usd": 0.008462,
+        "wall_time_s": 41.155,
+        "duplicate_calls": 0,
+        "invalid_params": 0,
+        "citation_intercepts": 1
+      },
+      "reviewed": 20,
+      "supported": 14,
+      "unique_evidence_checked": 32,
+      "zero_match_evidence_ids": [
+        "ev_0039"
+      ],
+      "intercept_reasons": [
+        "unverified_mechanisms[1].mechanism ts-route-service 的 error 负向断言：本次未找到对应查询证据"
+      ],
+      "trajectory_path": ".phase0/phase4-batch1-results/after/trajectories/our_agent/re2-tt-0064.json",
+      "trajectory_sha256": "a4ea71ea9056cddff5ee093de170bda25cb3de44ee1f64baae77026eb8f81266",
+      "raw_lookup_path": ".phase0/phase4-batch1-results/after/raw_lookup/re2-tt-0064.json",
+      "raw_lookup_sha256": "715433d63a35a95902057de29f469572b1ffc29c98779c5dae9e858a4c3837ce"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "model": "deepseek/deepseek-chat",
+      "budgets": {
+        "max_steps": 10,
+        "max_tokens": 200000,
+        "max_cost_usd": 0.25,
+        "max_duration_s": 180.0
+      },
+      "prompt_version": "phase4-route-b-v3",
+      "config_fingerprint": "620ab4128dbef05d",
+      "first_ranked_service": "ts-train-service",
+      "stop_reason": "completed",
+      "usage": {
+        "steps": 8,
+        "tool_calls": 27,
+        "input_tokens": 122750,
+        "output_tokens": 5699,
+        "total_tokens": 128449,
+        "cost_usd": 0.007607,
+        "wall_time_s": 37.721,
+        "duplicate_calls": 0,
+        "invalid_params": 0,
+        "citation_intercepts": 0
+      },
+      "reviewed": 23,
+      "supported": 10,
+      "unique_evidence_checked": 67,
+      "zero_match_evidence_ids": [
+        "ev_0066"
+      ],
+      "intercept_reasons": [],
+      "trajectory_path": ".phase0/phase4-batch1-results/after/trajectories/our_agent/re2-tt-0068.json",
+      "trajectory_sha256": "4303a3914dc6f4a2166339b2313b4d4af87414eea1f2bb556e3e39029b236c09",
+      "raw_lookup_path": ".phase0/phase4-batch1-results/after/raw_lookup/re2-tt-0068.json",
+      "raw_lookup_sha256": "11b30613ef6041d05c406ab3e91db28aaea9a473495dda26c2ada2d7b72891c8"
+    }
+  ],
+  "claims": [
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#1",
+      "service": "ts-train-service",
+      "claim_text": "唯一同时满足『自身资源指标阶跃 + 自身延迟阶跃 + 下游调用边延迟放大』的服务：CPU 均值 3.04→36.10（P95 3.54→40.03），注入时刻起持续维持高位而非尖峰；自身 latency 0.0094→0.071；trace 中 GET /trainservice/trains/{id} P90 4.94→60.04ms、TrainTypeRepository.findById P95 1.74→41.89ms；上游三条调用边 P90 放大 11.6~12.6 倍，且子 Span 耗时几乎等于父 Span 耗时（如 90.02/93.46ms），说明耗时发生在 ts-train-service 内部而非调用方。无 error 日志，符合 CPU 饱和而非报错型故障。",
+      "cited_evidence_ids": [
+        "ev_0002",
+        "ev_0007",
+        "ev_0026",
+        "ev_0027",
+        "ev_0029",
+        "ev_0030",
+        "ev_0031",
+        "ev_0033",
+        "ev_0034",
+        "ev_0035",
+        "ev_0028"
+      ],
+      "verdict": "disputed",
+      "audit_note": "CPU、延迟和入边抬升对得上；没有全面资源调查来证明唯一性或饱和。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#2",
+      "service": "ts-travel-service",
+      "claim_text": "作为 ts-train-service 的上游调用方，其到 ts-train-service 的调用边 P90 由 4.96 升至 62.31ms（12.56 倍），但子 Span 耗时占父 Span 绝大部分，属被下游拖慢的受害入口，非自身资源瓶颈。",
+      "cited_evidence_ids": [
+        "ev_0033",
+        "ev_0023"
+      ],
+      "verdict": "disputed",
+      "audit_note": "入边 P90 可核对；没有绑定 travel 自身资源查询，不能排除自身瓶颈。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#3",
+      "service": "ts-travel2-service",
+      "claim_text": "同为 ts-train-service 上游，调用边 P90 4.91→62.08ms（12.64 倍），子 Span 90.01ms 对父 Span 92.58ms，延迟来自下游 ts-train-service。",
+      "cited_evidence_ids": [
+        "ev_0034",
+        "ev_0022"
+      ],
+      "verdict": "disputed",
+      "audit_note": "边统计和代表 Span 相符；代表 Span 不能证明窗口内服务延迟来源。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#4",
+      "service": "ts-basic-service",
+      "claim_text": "调用 ts-train-service 的边 P90 4.96→57.69ms（11.63 倍），子 Span 79.36ms 大于父 Span 11.86ms，进一步佐证耗时发生在被调方 ts-train-service 内部。",
+      "cited_evidence_ids": [
+        "ev_0035"
+      ],
+      "verdict": "disputed",
+      "audit_note": "79.36/11.86ms 可回查；子 Span 长于父 Span 不能证明内部归因。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#5",
+      "service": "ts-config-service",
+      "claim_text": "CPU 仅出现 8.16/13.61 的短暂尖峰后回落至约 1.5，均值 1.39→2.99，持续性远弱于 ts-train-service；日志中 mongo socket 异常与 ERROR 各仅 1 条，属偶发噪声，不足以解释全局延迟抬升。",
+      "cited_evidence_ids": [
+        "ev_0009",
+        "ev_0037",
+        "ev_0041",
+        "ev_0042",
+        "ev_0043",
+        "ev_0044"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU 分桶及局部 WARN/ERROR 支持短时波动这一相对判断。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#6",
+      "service": "ts-price-service",
+      "claim_text": "CPU 在窗口末段（1705943019 起）才升至 5.34，晚于注入时刻约 7 分钟，且 mem 变化仅约 0.8%，属滞后次要波动；日志中 mongo 连接关闭 17 条为连接池噪声。",
+      "cited_evidence_ids": [
+        "ev_0003",
+        "ev_0011",
+        "ev_0038",
+        "ev_0039"
+      ],
+      "verdict": "disputed",
+      "audit_note": "CPU 后移与连接日志匹配，但缺少证据证明连接池事件是噪声。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#7",
+      "service": "ts-seat-service",
+      "claim_text": "latency P95 0.0908→0.1792 有抬升，但 trace 中其操作最大耗时前后均为 5ms 量级，无自身资源指标阶跃证据，更像受上游链路整体变慢影响。",
+      "cited_evidence_ids": [
+        "ev_0010",
+        "ev_0018",
+        "ev_0021"
+      ],
+      "verdict": "disputed",
+      "audit_note": "绑定的是部分 Trace 排名及服务 latency，无法概括全部操作或上游根因。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#8",
+      "service": "ts-order-service",
+      "claim_text": "latency P95 0.0239→0.0625 有抬升，但 trace 中相关操作最大耗时仅 2→4ms，缺乏自身资源指标异常，判为下游传导的弱信号。",
+      "cited_evidence_ids": [
+        "ev_0004"
+      ],
+      "verdict": "disputed",
+      "audit_note": "仅绑定 latency；2→4ms 的操作及资源排除没有本条证据。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O1",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service CPU 在注入时刻 1705942599 由约 3.1% 阶跃至 9.08%，随后稳定在 37~40%，注入后均值 36.10 对比注入前 3.04，且持续到窗口结束未回落，符合持续性 CPU 资源饱和特征。",
+      "cited_evidence_ids": [
+        "ev_0026",
+        "ev_0007"
+      ],
+      "verdict": "disputed",
+      "audit_note": "CPU 阶跃有证据；百分比和持续平台不能独自证明已经饱和。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O2",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 自身 latency 与 CPU 同步阶跃：注入前稳定在 0.0094~0.0095，注入后升至 0.0606~0.0804，均值 0.0094→0.071，时间点与 CPU 抬升完全一致。",
+      "cited_evidence_ids": [
+        "ev_0027",
+        "ev_0002"
+      ],
+      "verdict": "disputed",
+      "audit_note": "延迟变化有证据，CPU 的同步比较未绑定本条。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O3",
+      "service": "ts-train-service",
+      "claim_text": "trace 层面 ts-train-service 三个操作 P90 均显著上升：GET /trainservice/trains/{id} 4.94→60.04ms（12.15 倍）、TrainTypeRepository.findById 1.63→7.86ms（P95 1.74→41.89ms）、find ts.trainType P95 1.45→14.16ms，且请求量基本持平（6295→5968），排除流量突增解释。",
+      "cited_evidence_ids": [
+        "ev_0029",
+        "ev_0030",
+        "ev_0031",
+        "ev_0012",
+        "ev_0015",
+        "ev_0016"
+      ],
+      "verdict": "disputed",
+      "audit_note": "三个操作统计可查；单操作请求量不足以排除服务的全量流量变化。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O4",
+      "service": "ts-train-service",
+      "claim_text": "三条上游调用边（ts-travel-service、ts-travel2-service、ts-basic-service → ts-train-service）P90 分别放大 12.56、12.64、11.63 倍，且样本中子 Span 耗时接近或超过父 Span 耗时（90.02/93.46ms、90.01/92.58ms、79.36/11.86ms），表明延迟产生于被调方 ts-train-service 内部而非调用方。",
+      "cited_evidence_ids": [
+        "ev_0033",
+        "ev_0034",
+        "ev_0035"
+      ],
+      "verdict": "disputed",
+      "audit_note": "三条入边和代表 Span 数值可查，父子时长不能证明耗时只在被调方。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O5",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 在窗口内无任何 error/exception/timeout/fail 日志匹配（0 条），说明该故障不是报错或连接失败型，而是性能退化型，与 CPU 饱和一致。",
+      "cited_evidence_ids": [
+        "ev_0028"
+      ],
+      "verdict": "disputed",
+      "audit_note": "零匹配可查，无法排除所有报错或连接失败机制。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O6",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 内存仅由 264.2MB 微增至 268.9MB（约 1.8%），无内存泄漏或 OOM 迹象，可排除 mem 型故障。",
+      "cited_evidence_ids": [
+        "ev_0046",
+        "ev_0008"
+      ],
+      "verdict": "disputed",
+      "audit_note": "内存变幅可查；单个窗口不能排除内存型故障或泄漏。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O7",
+      "service": "ts-config-service",
+      "claim_text": "ts-config-service CPU 仅在 1705942659 与 1705942899 出现 8.16/13.61 的孤立尖峰，其余时段维持约 1.2~1.8，均值 1.39→2.99，缺乏持续性；其日志中 mongo socket 异常与 dispatcherServlet ERROR 各仅 1 条，属偶发噪声。",
+      "cited_evidence_ids": [
+        "ev_0037",
+        "ev_0009",
+        "ev_0041",
+        "ev_0042",
+        "ev_0043",
+        "ev_0044"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU 分桶与 WARN/ERROR 模板支持短时现象。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O8",
+      "service": "ts-price-service",
+      "claim_text": "ts-price-service CPU 抬升发生在 1705943019 之后（5.34），晚于注入时刻约 7 分钟，且 mem 仅从 258.9MB 增至 260.9MB，时序上不构成根因；其日志中 17 条 mongo 连接关闭为连接池噪声。",
+      "cited_evidence_ids": [
+        "ev_0038",
+        "ev_0003",
+        "ev_0011",
+        "ev_0039"
+      ],
+      "verdict": "disputed",
+      "audit_note": "时序和日志数量可回查；没有证据证明是连接池噪声。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O9",
+      "service": null,
+      "claim_text": "全局调用边对比显示 ts-admin-travel-service → ts-travel-service / ts-travel2-service 的 P90 放大 2.76~3.49 倍，属管理面入口的传导性变慢，量级低于 ts-train-service 自身的 11.6~12.6 倍，进一步支持根因位于更下游的 ts-train-service。",
+      "cited_evidence_ids": [
+        "ev_0022",
+        "ev_0024",
+        "ev_0025"
+      ],
+      "verdict": "disputed",
+      "audit_note": "两条管理入口边有证据；用于比较的 train 入边未绑定。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#1",
+      "service": "ts-route-service",
+      "claim_text": "唯一在注入时刻发生量级跃变的资源指标持有者：diskio P95 由 79671 升至 1.83e10（约 2.3e5 倍，均值 5.3e4→1.55e10），mem P95 由 2.69e8 升至 7.34e8（约 2.7 倍），cpu P95 由 17.2 升至 35.7；同时它是三条上游调用边(ts-basic-service、ts-travel-service、ts-travel2-service)的共同下游，这些边的 P90 延迟在注入后上升 2.03~10.2 倍，而其自身对外 GET /api/v1/routeservice/routes/{routeId} 的 P90 由 4.56ms 升至 11.52ms、P95 由 5.37ms 升至 53.35ms。其内部 DB 操作 Span 延迟未变、workload 未变、无错误日志，说明瓶颈在服务自身资源而非下游依赖或流量突增。",
+      "cited_evidence_ids": [
+        "ev_0002",
+        "ev_0003",
+        "ev_0004",
+        "ev_0029",
+        "ev_0030",
+        "ev_0031",
+        "ev_0036",
+        "ev_0040",
+        "ev_0041",
+        "ev_0042",
+        "ev_0045",
+        "ev_0046"
+      ],
+      "verdict": "disputed",
+      "audit_note": "资源和入边数字相符，未绑定内部 DB 操作和零匹配日志，且唯一性未经全面调查。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#2",
+      "service": "ts-basic-service",
+      "claim_text": "作为 ts-route-service 的上游调用方，其到 ts-route-service 的调用边 P90 由 4.64ms 升至 47.32ms（10.2 倍），是受害入口而非根因；自身无资源指标跃变证据。",
+      "cited_evidence_ids": [
+        "ev_0029"
+      ],
+      "verdict": "disputed",
+      "audit_note": "入边可核对；未查询自身资源，受害结论写得过于确定。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#3",
+      "service": "ts-travel-service",
+      "claim_text": "到 ts-route-service 的调用边 P90 由 4.57ms 升至 13.17ms（2.88 倍），属下游慢调用拖累的受害调用方；其被 ts-admin-travel-service 调用的边仅上升 1.18 倍，进一步说明延迟来自下游 route-service。",
+      "cited_evidence_ids": [
+        "ev_0031",
+        "ev_0032"
+      ],
+      "verdict": "disputed",
+      "audit_note": "两条相邻边可核对；无法据此把服务整体延迟归因给 route。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#4",
+      "service": "ts-travel2-service",
+      "claim_text": "到 ts-route-service 的调用边 P90 由 4.54ms 升至 9.23ms、P95 由 5.18ms 升至 47.33ms（2.03 倍），同为受害调用方；其被 ts-admin-travel-service 调用的边仅上升 1.16 倍。",
+      "cited_evidence_ids": [
+        "ev_0030",
+        "ev_0034"
+      ],
+      "verdict": "supported",
+      "audit_note": "两条关联边的分位数与放大倍数可核查，支持受影响判断。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#5",
+      "service": "ts-admin-travel-service",
+      "claim_text": "其到 ts-travel-service / ts-travel2-service 的调用边 P90 仅上升 1.18 / 1.16 倍，属最外层受害入口，延迟增幅远小于 route-service 自身指标跃变，不支持其为根因。",
+      "cited_evidence_ids": [
+        "ev_0032",
+        "ev_0034"
+      ],
+      "verdict": "disputed",
+      "audit_note": "两条 admin 出边可核查，未绑定 route 自身指标作幅度比较。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#6",
+      "service": "ts-price-service",
+      "claim_text": "基线 BARO 中 latency 分数 22.18，但注入后 P95 反而由 0.0196 降至 0.01，方向与故障相反，不构成根因证据。",
+      "cited_evidence_ids": [
+        "ev_0006"
+      ],
+      "verdict": "supported",
+      "audit_note": "BARO 分数与 latency P95 下降有同一条证据。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#7",
+      "service": "ts-train-service",
+      "claim_text": "基线 BARO 中 latency 分数 46.62，但注入后 P95 由 0.0371 降至 0.0095，方向与故障相反；trace 中 find ts.trainType 最大延迟亦由 10ms 降至 3ms，不支持其为根因。",
+      "cited_evidence_ids": [
+        "ev_0005"
+      ],
+      "verdict": "disputed",
+      "audit_note": "latency 下降有证据，find ts.trainType 的 10→3ms 未绑定。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#8",
+      "service": "ts-admin-basic-info-service",
+      "claim_text": "mem P95 仅由 2.207e8 微升至 2.277e8（约 3%），量级变化远小于 ts-route-service，属背景噪声级波动。",
+      "cited_evidence_ids": [
+        "ev_0007"
+      ],
+      "verdict": "disputed",
+      "audit_note": "本服务内存数字可查；与 route 的资源对比未绑定。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#9",
+      "service": "ts-food-service",
+      "claim_text": "diskio P95 由 8.22e4 升至 3.35e5（约 4 倍），绝对量级与 ts-route-service 的 1.8e10 相差数个数量级，且不在 route-service 调用链上，判为次要异常。",
+      "cited_evidence_ids": [
+        "ev_0008"
+      ],
+      "verdict": "disputed",
+      "audit_note": "磁盘变化可查；与 route 量级对比和不在调用链均缺本条证据。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#10",
+      "service": "ts-admin-order-service",
+      "claim_text": "cpu P95 由 0.1239 升至 0.173（约 1.4 倍），幅度小且与 route-service 调用链无直接关联，判为背景波动。",
+      "cited_evidence_ids": [
+        "ev_0010"
+      ],
+      "verdict": "disputed",
+      "audit_note": "CPU 变化有证据；未证明与 route 调用链无关联。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O1",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 的 diskio 在注入时刻(1706183080)由约 5.3e4 量级跃升至 2.63e9 并在后续分桶稳定在 1.4e10~1.8e10，注入前 P95 为 79671、注入后 P95 为 1.83e10，是全窗口内幅度最大的资源指标跃变。",
+      "cited_evidence_ids": [
+        "ev_0002",
+        "ev_0040"
+      ],
+      "verdict": "supported",
+      "audit_note": "diskio 序列与统计支撑注入点的明显阶跃。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O2",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 的 mem 在注入时刻由约 2.68e8 阶跃至 7.34e8 并持续维持高位（P95 2.69e8→7.34e8），cpu 亦由均值 8.35 升至 30.77（P95 17.18→35.69），三项资源指标与注入时刻同步变化。",
+      "cited_evidence_ids": [
+        "ev_0003",
+        "ev_0041",
+        "ev_0042"
+      ],
+      "verdict": "supported",
+      "audit_note": "内存和 CPU 的统计、序列可回查。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O3",
+      "service": "ts-route-service",
+      "claim_text": "三条上游调用边(ts-basic-service→ts-route-service P90 4.64→47.32ms、ts-travel-service→ts-route-service P90 4.57→13.17ms、ts-travel2-service→ts-route-service P90 4.54→9.23ms)在注入后同步变慢，且调用次数基本不变(1143→1140、2523→2511、5137→5041)，说明是延迟而非流量或丢包导致。",
+      "cited_evidence_ids": [
+        "ev_0029",
+        "ev_0030",
+        "ev_0031"
+      ],
+      "verdict": "disputed",
+      "audit_note": "入边延迟与样本数可核对；不能用调用量排除丢包。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O4",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 对外操作 GET /api/v1/routeservice/routes/{routeId} 的 P90 由 4.56ms 升至 11.52ms、P95 由 5.37ms 升至 53.35ms，代表慢 Span 达 188.99ms，与其资源指标跃变时间一致。",
+      "cited_evidence_ids": [
+        "ev_0036",
+        "ev_0045"
+      ],
+      "verdict": "supported",
+      "audit_note": "操作分位数、188.99ms 代表 Span 与服务时间序列可回查。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O5",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 内部 DB 操作 Span 未变慢：find ts.routes P90 1.42→1.45ms、RouteRepository.findById P90 2.03→1.96ms，说明延迟并非来自其下游数据库/依赖，而来自服务自身资源瓶颈。",
+      "cited_evidence_ids": [
+        "ev_0037",
+        "ev_0038"
+      ],
+      "verdict": "disputed",
+      "audit_note": "两项 DB 操作 P90 基本稳定；不足以排除所有下游依赖。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O6",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 的 workload 注入前后均值 29.30→29.11、P95 33.47→34.33 基本不变，排除流量突增作为延迟上升的解释。",
+      "cited_evidence_ids": [
+        "ev_0046"
+      ],
+      "verdict": "supported",
+      "audit_note": "所引 workload 的两个窗口统计支持未见流量突增。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O7",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 日志中按 error|exception|timeout|fail|refused|memory|gc|oom 检索无任何匹配，且 tracets_err 在窗口内无非零波动序列，无法据此确认故障机制或请求级报错。",
+      "cited_evidence_ids": [
+        "ev_0044",
+        "ev_0047"
+      ],
+      "verdict": "supported",
+      "audit_note": "对应日志查询零匹配和 trace-error 空序列支持所写观测边界。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O8",
+      "service": "ts-admin-travel-service",
+      "claim_text": "最外层 ts-admin-travel-service 到 ts-travel-service / ts-travel2-service 的调用边 P90 仅上升 1.18 / 1.16 倍，远小于 route-service 自身指标跃变，说明上游 admin 层只是轻微受害而非根因。",
+      "cited_evidence_ids": [
+        "ev_0032",
+        "ev_0034"
+      ],
+      "verdict": "disputed",
+      "audit_note": "入边倍率可核对；未绑定用于比较的 route 自身指标。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O9",
+      "service": "ts-train-service",
+      "claim_text": "基线 BARO 中 ts-train-service 与 ts-price-service 的 latency 分数较高，但注入后 P95 分别由 0.0371→0.0095、0.0196→0.01 下降，方向与故障相反，属基线噪声而非根因。",
+      "cited_evidence_ids": [
+        "ev_0005",
+        "ev_0006"
+      ],
+      "verdict": "supported",
+      "audit_note": "两项 BARO 序列分数和 P95 下降可核对。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O10",
+      "service": null,
+      "claim_text": "调用边覆盖度显示 parent_link_hit_rate=1.0、可见 trace 4770 条，但 dashboard_span_count=0 且 statusCode 全空，入口请求无法与后端调用链按单请求串联。",
+      "cited_evidence_ids": [
+        "ev_0035",
+        "ev_0039"
+      ],
+      "verdict": "supported",
+      "audit_note": "4,770 条 trace 和两项覆盖缺失有覆盖证据。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#1",
+      "service": "ts-train-service",
+      "claim_text": "注入时刻起自身 CPU 由均值 2.73 阶跃至 36.93（p95 3.16→40.03）并持续整个后窗，与自身 Span 延迟恶化（GET /trainservice/trains/{id} p90 4.19→60.32ms、TrainTypeRepository.findById p95 1.4→31.03ms）严格同步；error 指标恒 0、日志无异常、workload/diskio/socket 基本不变，排除下游依赖与网络类故障，判定为自身 CPU 资源瓶颈。",
+      "cited_evidence_ids": [
+        "ev_0036",
+        "ev_0054",
+        "ev_0045",
+        "ev_0046",
+        "ev_0061",
+        "ev_0060",
+        "ev_0059",
+        "ev_0058",
+        "ev_0053"
+      ],
+      "verdict": "disputed",
+      "audit_note": "CPU/Span 数值可查；零错误与窗口指标不足以排除下游依赖或网络类故障。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#2",
+      "service": "ts-route-service",
+      "claim_text": "BARO 排名靠前但自身证据反驳其为根因：自身 Span 延迟 p90 仅 3.79→3.97ms（+5%），RouteRepository.findById p95 1.8→1.86ms，三条入边 p90 变化 +4~5%；CPU 仅在 1706107345-1706107435 短暂尖峰（p95 5.21→21.82，均值 4.63→6.66），日志仅 1 次瞬时 MongoSocketReadException/连接关闭，属偶发噪声或受害方。",
+      "cited_evidence_ids": [
+        "ev_0037",
+        "ev_0055",
+        "ev_0049",
+        "ev_0050",
+        "ev_0066",
+        "ev_0067",
+        "ev_0068",
+        "ev_0038",
+        "ev_0041"
+      ],
+      "verdict": "supported",
+      "audit_note": "操作和入边分位数、CPU 短时变化与日志样本有对应证据。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#3",
+      "service": "ts-travel2-service",
+      "claim_text": "作为 ts-train-service 的上游调用方，其对 ts-train-service 的调用边 p90 由 4.17 升至 63.65ms（15.26 倍），自身 trip_detail 等操作延迟同步上升，符合被下游 CPU 瓶颈拖累的受害入口特征，而非自身资源异常。",
+      "cited_evidence_ids": [
+        "ev_0062",
+        "ev_0012",
+        "ev_0023"
+      ],
+      "verdict": "disputed",
+      "audit_note": "绑定入边与 Trace，但未查 travel2 自身资源，不能断言非自身异常。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#4",
+      "service": "ts-travel-service",
+      "claim_text": "对 ts-train-service 的调用边 p90 4.18→60.6ms（14.5 倍），自身 routes/tripId 操作延迟上升，属下游拖累的上游受害方；其对 ts-route-service 的调用边几乎无变化，进一步说明瓶颈在 train 侧。",
+      "cited_evidence_ids": [
+        "ev_0063",
+        "ev_0014",
+        "ev_0021"
+      ],
+      "verdict": "disputed",
+      "audit_note": "travel 到 route 的近乎不变边未绑定。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#5",
+      "service": "ts-basic-service",
+      "claim_text": "对 ts-train-service 的调用边 p90 4.27→57.06ms（13.36 倍），而对 ts-route-service 的调用边仅 +4%，其 latency BARO 上升可由 train 侧慢调用解释，属受害方。",
+      "cited_evidence_ids": [
+        "ev_0064",
+        "ev_0068",
+        "ev_0009"
+      ],
+      "verdict": "supported",
+      "audit_note": "两条出边 P90 对比与服务 latency 抬升可回查。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#6",
+      "service": "ts-admin-travel-service",
+      "claim_text": "对 ts-travel-service / ts-travel2-service 的 admin_trip 调用边 p90 分别上升 2.89 与 3.06 倍，属更上游的间接受害方，自身无资源指标异常证据。",
+      "cited_evidence_ids": [
+        "ev_0013",
+        "ev_0014"
+      ],
+      "verdict": "supported",
+      "audit_note": "两条 admin 出边的倍率有证据；只说明缺少自身资源异常证据。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#7",
+      "service": "ts-seat-service",
+      "claim_text": "日志中注入后出现 110 条 ERROR 模板（注入前 0），但缺少对应资源指标与调用边证据，无法判断是自身故障还是被上游慢调用引发的次生错误。",
+      "cited_evidence_ids": [
+        "ev_0027"
+      ],
+      "verdict": "supported",
+      "audit_note": "日志模板前后计数和调查覆盖支持保留不确定性。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#8",
+      "service": "ts-contacts-service",
+      "claim_text": "BARO latency 排名靠前但注入前后 p95 仅 0.0168→0.0175，日志模板计数无变化，缺乏支持其为根因的证据。",
+      "cited_evidence_ids": [
+        "ev_0005",
+        "ev_0029"
+      ],
+      "verdict": "disputed",
+      "audit_note": "所引日志统计显示的是峰值 6→6；复查原序列窗口总数为 62→64。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O1",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service CPU 在注入时刻 1706107045 由 ~2.7 阶跃至 8.46 后稳定在 ~38-40，后窗均值 36.93、p95 40.03，前窗均值仅 2.73，呈典型资源瓶颈阶跃形态。",
+      "cited_evidence_ids": [
+        "ev_0036",
+        "ev_0003"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU 序列、均值与稳定平台可回查，支持瓶颈候选。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O2",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 自身 Span 延迟同步恶化：GET /api/v1/trainservice/trains/{id} p90 4.19→60.32ms（14.4 倍），TrainTypeRepository.findById p95 1.4→31.03ms，find ts.trainType p95 1.08→15.19ms。",
+      "cited_evidence_ids": [
+        "ev_0045",
+        "ev_0046",
+        "ev_0047"
+      ],
+      "verdict": "supported",
+      "audit_note": "三个操作的数值有逐项 Trace 证据。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O3",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 的 error 指标注入前后恒为 0，日志中无 error/exception/timeout/fail 匹配，说明故障表现为延迟而非报错或丢包。",
+      "cited_evidence_ids": [
+        "ev_0061",
+        "ev_0053"
+      ],
+      "verdict": "disputed",
+      "audit_note": "错误速率和零匹配可核查，不能因此排除丢包。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O4",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 的 workload（20.79→20.29）、diskio（p95 76107→78458）、socket（12.08→14.49）、mem（270.8MB→275.4MB，仅 +1.7%）均无显著变化，排除负载激增、磁盘 IO 与内存泄漏作为主因，支持 CPU 瓶颈判定。",
+      "cited_evidence_ids": [
+        "ev_0060",
+        "ev_0059",
+        "ev_0058",
+        "ev_0056"
+      ],
+      "verdict": "disputed",
+      "audit_note": "socket 均值约 +20%，且数值不足以排除内存泄漏。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O5",
+      "service": "ts-train-service",
+      "claim_text": "三条入边（ts-travel2-service、ts-travel-service、ts-basic-service → ts-train-service）p90 分别上升 15.26、14.5、13.36 倍，且子 Span 延迟与父 Span 延迟接近（如 89.95ms vs 91.66ms），表明耗时发生在 ts-train-service 内部而非调用方。",
+      "cited_evidence_ids": [
+        "ev_0062",
+        "ev_0063",
+        "ev_0064"
+      ],
+      "verdict": "disputed",
+      "audit_note": "三条入边变慢可核查；代表父子时长不能隔离被调方自身耗时。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O6",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 自身 Span 延迟几乎不变：GET /routeservice/routes/{routeId} p90 3.79→3.97ms，RouteRepository.findById p95 1.8→1.86ms，三条入边 p90 仅 +4~5%，反驳其为根因。",
+      "cited_evidence_ids": [
+        "ev_0049",
+        "ev_0050",
+        "ev_0066",
+        "ev_0067",
+        "ev_0068"
+      ],
+      "verdict": "supported",
+      "audit_note": "三个入边与两个本地操作的 P90 确实小幅变化。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O7",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service CPU 仅在 1706107345-1706107435 出现约 100 秒的短暂尖峰（最高 33.23），其余时段维持 ~4.5-5，与注入时刻不同步；日志中仅 1 次 MongoSocketReadException 与连接关闭，属瞬时事件。",
+      "cited_evidence_ids": [
+        "ev_0037",
+        "ev_0038",
+        "ev_0039",
+        "ev_0041"
+      ],
+      "verdict": "supported",
+      "audit_note": "短时 CPU 尖峰及对应日志可回查。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O8",
+      "service": "ts-travel2-service",
+      "claim_text": "上游 ts-travel2-service→ts-train-service 调用边 p90 4.17→63.65ms，ts-travel2-service 自身 trip_detail 操作 p90 295.96→434.25ms，符合被下游拖累的受害入口特征。",
+      "cited_evidence_ids": [
+        "ev_0062",
+        "ev_0012"
+      ],
+      "verdict": "disputed",
+      "audit_note": "295.96→434.25ms 是 preserve-other→travel2 的边而非单独操作聚合。"
+    },
+    {
+      "version": "before",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O9",
+      "service": null,
+      "claim_text": "路线 B 覆盖度：parent_link_hit_rate=1.0、可见 trace 5536 条，但 dashboard_span_count=0 且 statusCode 全空，无法将入口请求与后端调用链按单请求串联，也无法从状态码确认报错。",
+      "cited_evidence_ids": [
+        "ev_0015",
+        "ev_0065",
+        "ev_0048",
+        "ev_0052"
+      ],
+      "verdict": "supported",
+      "audit_note": "覆盖记录明确列出 Trace 数量与入口、状态码缺口。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#1",
+      "service": "ts-train-service",
+      "claim_text": "注入时刻 CPU 由 before mean 3.039%/p95 3.5357% 阶跃至 after mean 36.0956%/p95 40.0251%（percent），且序列在 1705942599 起持续高位；同服务自身操作延迟同步恶化：GET /api/v1/trainservice/trains/{id} P90 4.94ms→60.04ms（+12.15x）、TrainTypeRepository.findById P90 1.63ms→7.86ms、find ts.trainType P90 1.34ms→1.62ms，服务级 latency 指标 0.0094s→0.071s。三条入边（ts-travel-service→ts-train-service P90 4.96→62.31ms、ts-travel2-service→ts-train-service P90 4.91→62.08ms、ts-basic-service→ts-train-service P90 4.96→57.69ms）延迟同步上升，说明慢点位于被调方自身而非调用方。内存仅 +4.8MB（264.2MB→268.9MB）、diskio 均值 50017→51521（unit unknown，无阶跃）、socket 11.25→14.99（count，随负载小幅上升），均不足以解释 12 倍延迟，故定位为 CPU 资源瓶颈。",
+      "cited_evidence_ids": [
+        "ev_0026",
+        "ev_0055",
+        "ev_0027",
+        "ev_0028",
+        "ev_0029",
+        "ev_0047",
+        "ev_0048",
+        "ev_0049",
+        "ev_0052",
+        "ev_0053",
+        "ev_0054",
+        "ev_0012",
+        "ev_0017"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU、服务延迟、三个操作和入边变化均有逐项绑定，足以支持 CPU 为首要候选。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#2",
+      "service": "ts-travel-service",
+      "claim_text": "其操作延迟上升（GET /api/v1/travelservice/train_types/{tripId} P90 11.89→42.79ms、admin_trip P90 78.17→215.58ms、POST P90 59.47→109.73ms），但其到 ts-train-service 的调用边子 Span 延迟同步上升（P90 4.96→62.31ms），且代表性慢 Span 中 parent 93.46ms 与 child 90.02ms 接近，表明其延迟主要来自下游 ts-train-service，属受害调用方而非根因。",
+      "cited_evidence_ids": [
+        "ev_0031",
+        "ev_0032",
+        "ev_0033",
+        "ev_0035",
+        "ev_0047"
+      ],
+      "verdict": "disputed",
+      "audit_note": "边和代表 Span 可查；两个代表 Span 时长接近不能证明总体延迟主要来自下游。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#3",
+      "service": "ts-travel2-service",
+      "claim_text": "作为 ts-admin-travel-service 的被调方，其 admin_trip 边 P90 76.83→268.0ms；同时它是 ts-train-service 的调用方（P90 4.91→62.08ms），延迟上升可由下游 ts-train-service 慢 Span 解释，属受害中间层。",
+      "cited_evidence_ids": [
+        "ev_0022",
+        "ev_0048"
+      ],
+      "verdict": "supported",
+      "audit_note": "两条相邻边的数值可对照，支持传导候选的可能性表述。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#4",
+      "service": "ts-basic-service",
+      "claim_text": "服务级 latency P95 0.0359s→0.0618s，其到 ts-train-service 的调用边 P90 4.96→57.69ms（+11.63x），代表性 Span 中 parent 11.86ms 而 child 79.36ms，说明其自身耗时远小于下游子 Span，属受害调用方。",
+      "cited_evidence_ids": [
+        "ev_0049"
+      ],
+      "verdict": "disputed",
+      "audit_note": "本条只绑定调用边，未绑定 latency 0.0359→0.0618s 的序列。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#5",
+      "service": "ts-admin-travel-service",
+      "claim_text": "其到 ts-travel2-service（P90 76.83→268.0ms）与 ts-travel-service（P90 78.17→215.58ms）的调用边延迟上升，但均为下游慢调用拖累，未见自身资源异常证据。",
+      "cited_evidence_ids": [
+        "ev_0022",
+        "ev_0024"
+      ],
+      "verdict": "supported",
+      "audit_note": "两条管理入口边的量级可核对，未声称已经查过自身资源。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#6",
+      "service": "ts-price-service",
+      "claim_text": "BARO 中 mem 分数 1266 但绝对变化仅 258.9MB→260.9MB（+0.8%），CPU 1.31%→5.29%，属低基数放大；trace 侧仅 find ts.price-config 最大延迟 1→4ms，量级远小于 ts-train-service，判为次要/噪声。",
+      "cited_evidence_ids": [
+        "ev_0013",
+        "ev_0021",
+        "ev_0045"
+      ],
+      "verdict": "disputed",
+      "audit_note": "本服务指标和 Trace 可对照；未引用被用于比较的 train Trace。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#7",
+      "service": "ts-seat-service",
+      "claim_text": "服务级 latency P95 0.0908s→0.1792s，但 trace 侧操作最大延迟前后均为 5ms（POST seatservice/seats/left_tickets 5→5ms），无显著自身恶化，疑为上游调用链拖累或指标口径差异。",
+      "cited_evidence_ids": [
+        "ev_0020",
+        "ev_0043",
+        "ev_0046"
+      ],
+      "verdict": "disputed",
+      "audit_note": "左票操作为 5→5ms，但所引另一 POST 峰值为 6→4ms，不能概括服务操作最大延迟。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "service_rankings",
+      "claim_id": "#8",
+      "service": "ts-order-service",
+      "claim_text": "服务级 latency P95 0.0239s→0.0625s，但 trace 侧操作最大延迟仅 2→4ms（OrderRepository.findByTravelDateAndTrainNumber、getMore ts.orders），无自身资源异常证据，判为次要。",
+      "cited_evidence_ids": [
+        "ev_0014",
+        "ev_0042"
+      ],
+      "verdict": "disputed",
+      "audit_note": "ev_0042 对应 ts-train-service_GET，无法支持所写两个 order 操作。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O1",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service CPU 在注入时刻 1705942599 由 3.4121% 阶跃至 9.0826%，随后稳定在 37%~40%（before mean 3.039%/p95 3.5357% → after mean 36.0956%/p95 40.0251%，单位 percent），时间点与 inject_time 精确对齐。",
+      "cited_evidence_ids": [
+        "ev_0026",
+        "ev_0017"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU 注入时刻的跳变及平台有序列和窗口统计。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O2",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 服务级 latency 指标由 before p95 0.0095s 升至 after p95 0.0793s（mean 0.0094s→0.071s），序列在注入时刻同步抬升。",
+      "cited_evidence_ids": [
+        "ev_0055",
+        "ev_0012"
+      ],
+      "verdict": "supported",
+      "audit_note": "服务 latency 的原始秒序列与 P95、均值一致。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O3",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 自身操作延迟恶化：GET /api/v1/trainservice/trains/{id} P90 4.94ms→60.04ms（+12.15x，请求量 6295→5968 基本持平），TrainTypeRepository.findById P90 1.63ms→7.86ms，find ts.trainType P90 1.34ms→1.62ms；代表性慢 Span 1d49f95e... 中 trains/{id} 90.02ms。",
+      "cited_evidence_ids": [
+        "ev_0027",
+        "ev_0028",
+        "ev_0029",
+        "ev_0037",
+        "ev_0040",
+        "ev_0041"
+      ],
+      "verdict": "supported",
+      "audit_note": "操作分位数和代表 Span 在本条引用中可核对。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O4",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 内存无显著异常：before p95 264351744 bytes → after p95 269139968 bytes（约 +4.8MB，+1.8%），无内存泄漏式阶跃。",
+      "cited_evidence_ids": [
+        "ev_0052",
+        "ev_0018"
+      ],
+      "verdict": "supported",
+      "audit_note": "内存 P95 与变化幅度可核对，结论限定为未见泄漏式阶跃。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O5",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 磁盘 IO 无异常：before mean 50016.98 / p95 70937.16 → after mean 51520.83 / p95 80445.83（unit unknown），序列无阶跃，不足以解释 12 倍延迟。",
+      "cited_evidence_ids": [
+        "ev_0053"
+      ],
+      "verdict": "supported",
+      "audit_note": "磁盘前后统计和同一序列变化可核对，标记原采集单位未确认。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O6",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service socket 计数由 before mean 11.25（p95 13）升至 after mean 14.99（p95 17），为小幅随负载上升，未见连接耗尽或突增。",
+      "cited_evidence_ids": [
+        "ev_0054"
+      ],
+      "verdict": "disputed",
+      "audit_note": "socket 计数有证据；未绑定 workload，不能说其随负载上升。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O7",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 日志在窗口内对 error|exception|timeout|fail|refused|slow 正则匹配 0 条，无错误日志佐证；但 logs.csv 的 level 与 error 列全空，仅基于 message 文本匹配，不能据此断言无故障。",
+      "cited_evidence_ids": [
+        "ev_0051"
+      ],
+      "verdict": "supported",
+      "audit_note": "日志查询为零，结构化列覆盖不足的说明与原始日志一致。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O8",
+      "service": "ts-travel-service",
+      "claim_text": "ts-travel-service 各操作延迟上升（train_types/{tripId} P90 11.89→42.79ms、admin_trip P90 78.17→215.58ms、POST P90 59.47→109.73ms、trip_detail P90 315.81→451.65ms），但其到 ts-train-service 的子 Span 延迟同步上升，代表性 Span 1d49f95e... 中 parent 93.46ms 与 child 90.02ms 接近，说明耗时主要发生在下游 ts-train-service。",
+      "cited_evidence_ids": [
+        "ev_0031",
+        "ev_0032",
+        "ev_0033",
+        "ev_0034",
+        "ev_0035",
+        "ev_0047"
+      ],
+      "verdict": "disputed",
+      "audit_note": "Trace 和代表样本可回查；不能靠两个 Span 的时长接近推断总体耗时归属。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O9",
+      "service": "ts-basic-service",
+      "claim_text": "ts-basic-service→ts-train-service 边 P90 4.96→57.69ms，代表性 Span 7f0d8697... 中 parent 11.86ms 而 child 79.36ms，子 Span 耗时远超父 Span 自身，进一步指向 ts-train-service 为慢点。",
+      "cited_evidence_ids": [
+        "ev_0049"
+      ],
+      "verdict": "disputed",
+      "audit_note": "父子 Span 数值相符；子 Span 大于父 Span 不能独立确认慢点来源。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O10",
+      "service": "ts-admin-travel-service",
+      "claim_text": "ts-admin-travel-service→ts-travel2-service P90 76.83→268.0ms（+3.49x）、→ts-travel-service P90 78.17→215.58ms（+2.76x），为下游慢调用传导的上游表象。",
+      "cited_evidence_ids": [
+        "ev_0022",
+        "ev_0024"
+      ],
+      "verdict": "supported",
+      "audit_note": "两条边的分位数与倍率可回查，支持上游变慢的表象。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O11",
+      "service": "ts-price-service",
+      "claim_text": "ts-price-service 的 BARO 高分主要来自低基数放大：mem 258920448→260927488 bytes（+0.8%）、CPU 1.3095%→5.2862%，trace 侧 find ts.price-config 最大延迟仅 1→4ms，量级远小于 ts-train-service，不构成根因。",
+      "cited_evidence_ids": [
+        "ev_0013",
+        "ev_0021",
+        "ev_0045"
+      ],
+      "verdict": "disputed",
+      "audit_note": "本服务资源与 Trace 数值可查，未绑定用于比较的 train 操作。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0056",
+      "section": "observations",
+      "claim_id": "O12",
+      "service": null,
+      "claim_text": "全局调用边覆盖度：parent_link_hit_rate 1.0、visible_traces 5460、single_root_resolved_traces 5459，但 dashboard_span_count=0 且 has_status_code=false，无法将入口请求与后端调用链按单请求串联，也无法从状态码确认报错。",
+      "cited_evidence_ids": [
+        "ev_0025",
+        "ev_0050"
+      ],
+      "verdict": "supported",
+      "audit_note": "调用链覆盖和入口、状态码缺失与证据一致。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#1",
+      "service": "ts-route-service",
+      "claim_text": "唯一同时满足『自身资源指标跃升 + 自身延迟跃升 + 作为被调方在三条独立调用边上延迟跃升』的服务。diskio 在注入时刻 1706183080 由约 5.3e4 量级跳至 2.63e9 并稳定在 1.5e10~1.8e10（ev_0036）；mem 由约 268 MB 阶跃至约 734 MB 并保持（ev_0037）；cpu 由均值 8.35% 升至 30.77%、p95 17.18%→35.69%（ev_0038）；服务 latency p95 0.0163s→0.0578s（ev_0048）。作为 callee 的调用边 P90 分别放大 10.2 倍（ts-basic-service→ts-route-service，4.64→47.32 ms）、2.03 倍（ts-travel2-service→ts-route-service，4.54→9.23 ms）、2.88 倍（ts-travel-service→ts-route-service，4.57→13.17 ms）（ev_0032/ev_0033/ev_0034）。其内部操作 find ts.routes 与 RouteRepository.findById 的 P90 基本不变（1.42→1.45 ms、2.03→1.96 ms），说明慢化发生在服务容器/运行时层面而非业务查询逻辑（ev_0041/ev_0042）。具体是磁盘 IO 饱和、内存压力还是 CPU 竞争无法由现有遥测唯一判定，故 fault_type=unknown。",
+      "cited_evidence_ids": [
+        "ev_0036",
+        "ev_0037",
+        "ev_0038",
+        "ev_0048",
+        "ev_0032",
+        "ev_0033",
+        "ev_0034",
+        "ev_0040",
+        "ev_0041",
+        "ev_0042"
+      ],
+      "verdict": "disputed",
+      "audit_note": "资源和入边数字可核对，但 DB 两个已观测操作稳定不能确认慢化位于容器或运行时。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#2",
+      "service": "ts-basic-service",
+      "claim_text": "作为 ts-route-service 的上游调用方，其到 ts-route-service 的调用边 P90 由 4.64 ms 升至 47.32 ms（10.2 倍，ev_0032），但自身操作延迟未恶化：POST /basicservice/basic/travel P90 103.59→104.67 ms、GET P90 7.96→6.90 ms、GET /basic/{stationName} P90 9.53→7.79 ms（ev_0044/ev_0045/ev_0046），符合『受害入口而非根因』特征，仅作为受影响上游列出。",
+      "cited_evidence_ids": [
+        "ev_0032",
+        "ev_0044",
+        "ev_0045",
+        "ev_0046"
+      ],
+      "verdict": "supported",
+      "audit_note": "出边和三个自身操作 P90 均绑定，支持将其列为受影响候选。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#3",
+      "service": "ts-travel-service",
+      "claim_text": "到 ts-route-service 的调用边 P90 由 4.57 ms 升至 13.17 ms、P95 由 5.35 ms 升至 46.40 ms（ev_0034），属被下游拖慢的调用方；本窗口未单独查询其自身资源指标，不能断言其资源正常。",
+      "cited_evidence_ids": [
+        "ev_0034"
+      ],
+      "verdict": "supported",
+      "audit_note": "出边分位数正确，自身资源明确写为未查。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#4",
+      "service": "ts-travel2-service",
+      "claim_text": "到 ts-route-service 的调用边 P90 由 4.54 ms 升至 9.23 ms、P95 由 5.18 ms 升至 47.33 ms（ev_0033），同样表现为下游慢调用的受害方；其自身资源指标未在本轮查询。",
+      "cited_evidence_ids": [
+        "ev_0033"
+      ],
+      "verdict": "supported",
+      "audit_note": "出边分位数正确，自身资源明确写为未查。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#5",
+      "service": "ts-train-service",
+      "claim_text": "BARO 排名第 2（score 46.6），但注入后 latency 反而下降：p95 0.0371s→0.0095s、均值 0.0127s→0.0097s（ev_0054），异常分数来自注入前基线偏高，不构成故障证据，应排除。",
+      "cited_evidence_ids": [
+        "ev_0054"
+      ],
+      "verdict": "disputed",
+      "audit_note": "latency 下降可回查；本条缺 BARO 46.6 分的引用。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "service_rankings",
+      "claim_id": "#6",
+      "service": "ts-price-service",
+      "claim_text": "BARO 排名第 3（score 22.2），但注入后 latency p95 0.0196s→0.0100s、均值 0.0114s→0.0098s（ev_0055），同样为注入前基线偏高造成的排名假象，应排除。",
+      "cited_evidence_ids": [
+        "ev_0055"
+      ],
+      "verdict": "disputed",
+      "audit_note": "latency 下降可回查；本条缺 BARO 22.2 分的引用。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O1",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 的 diskio 在注入时刻 1706183080 发生阶跃：注入前 p95 79,671.28（均值 53,114.06），注入后 p95 18,273,817,618.04（均值 15,532,953,628.34），序列在 1706183080 起由约 5e4 量级跳至 2.63e9 并持续在 1.5e10~1.8e10，与注入时间点严格对齐。",
+      "cited_evidence_ids": [
+        "ev_0036",
+        "ev_0012"
+      ],
+      "verdict": "supported",
+      "audit_note": "diskio 的同一序列与窗口统计支持阶跃描述。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O2",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 的 mem 由注入前 p95 269,381,632 bytes（约 269 MB）阶跃至注入后 p95 733,982,720 bytes（约 734 MB），序列在 1706183080 起从约 268 MB 抬升至约 734 MB 并维持。",
+      "cited_evidence_ids": [
+        "ev_0037",
+        "ev_0013"
+      ],
+      "verdict": "supported",
+      "audit_note": "内存序列、字节值和趋势有对应证据。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O3",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 的 cpu 由注入前均值 8.35%、p95 17.18% 升至注入后均值 30.77%、p95 35.69%，序列在 1706183110 起稳定在 27%~36%。",
+      "cited_evidence_ids": [
+        "ev_0038"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU 统计和分桶复核通过。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O4",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 服务级 latency 由注入前 p95 0.0163 s（均值 0.0099 s）升至注入后 p95 0.0578 s（均值 0.0383 s），序列自 1706183110 起持续高于基线。",
+      "cited_evidence_ids": [
+        "ev_0048",
+        "ev_0014"
+      ],
+      "verdict": "supported",
+      "audit_note": "服务 latency 的秒单位和窗口统计一致。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O5",
+      "service": "ts-route-service",
+      "claim_text": "调用边 ts-basic-service → ts-route-service（callee 操作 GET /api/v1/routeservice/routes/{routeId}）P90 由 4.64 ms 升至 47.32 ms（10.2 倍）、P95 由 9.99 ms 升至 66.59 ms，调用次数基本不变（1143→1140），说明是延迟而非流量变化。",
+      "cited_evidence_ids": [
+        "ev_0032"
+      ],
+      "verdict": "supported",
+      "audit_note": "该调用边的次数和分位数支持边上主要是耗时指标变化。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O6",
+      "service": "ts-route-service",
+      "claim_text": "调用边 ts-travel2-service → ts-route-service P90 由 4.54 ms 升至 9.23 ms（2.03 倍）、P95 由 5.18 ms 升至 47.33 ms；调用边 ts-travel-service → ts-route-service P90 由 4.57 ms 升至 13.17 ms（2.88 倍）、P95 由 5.35 ms 升至 46.40 ms，两条边调用量均基本不变。",
+      "cited_evidence_ids": [
+        "ev_0033",
+        "ev_0034"
+      ],
+      "verdict": "supported",
+      "audit_note": "两条调用边的延迟与次数有各自证据。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O7",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 自身 Span 层面：对外操作 GET /api/v1/routeservice/routes/{routeId} 的 P90 由 4.56 ms 升至 11.52 ms、P95 由 5.37 ms 升至 53.35 ms（代表慢 Span 188.99 ms），而内部操作 find ts.routes（P90 1.42→1.45 ms）与 RouteRepository.findById（P90 2.03→1.96 ms）几乎不变，慢化不在业务查询逻辑内。",
+      "cited_evidence_ids": [
+        "ev_0040",
+        "ev_0041",
+        "ev_0042"
+      ],
+      "verdict": "disputed",
+      "audit_note": "所列 Span 数值可回查，但两项内部操作不足以排除所有业务查询路径。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O8",
+      "service": "ts-basic-service",
+      "claim_text": "ts-basic-service 自身操作延迟注入后未恶化（POST /basicservice/basic/travel P90 103.59→104.67 ms、GET P90 7.96→6.90 ms、GET /basic/{stationName} P90 9.53→7.79 ms），反驳其为本轮根因，支持其为受害上游。",
+      "cited_evidence_ids": [
+        "ev_0044",
+        "ev_0045",
+        "ev_0046"
+      ],
+      "verdict": "supported",
+      "audit_note": "三个操作 P90 支持这些操作未明显变慢。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O9",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 的 latency 注入后反而下降（p95 0.0371 s→0.0095 s，均值 0.0127 s→0.0097 s），其 BARO 高分源于注入前基线偏高，不构成故障证据。",
+      "cited_evidence_ids": [
+        "ev_0054",
+        "ev_0015"
+      ],
+      "verdict": "supported",
+      "audit_note": "已绑定 BARO 分数、实际 P95 与均值，可把下降指标视为弱故障证据。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O10",
+      "service": "ts-price-service",
+      "claim_text": "ts-price-service 的 latency 注入后同样下降（p95 0.0196 s→0.0100 s，均值 0.0114 s→0.0098 s），其 BARO 高分同样为基线偏高造成的排名假象。",
+      "cited_evidence_ids": [
+        "ev_0055",
+        "ev_0016"
+      ],
+      "verdict": "supported",
+      "audit_note": "已绑定 BARO 分数和下降序列支持排名假象的判断。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O11",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 的 socket 计数由注入前均值 12.44（p95 14）小幅升至注入后均值 15.44（p95 17），幅度远小于 diskio/mem 的阶跃，不足以单独解释延迟放大。",
+      "cited_evidence_ids": [
+        "ev_0056"
+      ],
+      "verdict": "disputed",
+      "audit_note": "socket 计数可查，但本条未绑定作幅度比较的 diskio 与 mem。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O12",
+      "service": "ts-route-service",
+      "claim_text": "对 ts-route-service 日志按 error|exception|timeout|fail|gc|memory|disk 检索，窗口内匹配 0 条；另按 error|exception|timeout|timed out|retry|reset|refused|unavailable|5xx 检索仅命中 2 个 INFO 级 RouteController『Route id: ...』模板（1263→1334、129→160），未见注入后新增的错误/超时/重试模板；但 logs.csv 的结构化 level 与 error 列全空，统计仅基于 message 文本，不能据此断言无异常。",
+      "cited_evidence_ids": [
+        "ev_0039",
+        "ev_0057",
+        "ev_0058"
+      ],
+      "verdict": "supported",
+      "audit_note": "两个日志查询与 INFO 原始消息支持有条件的结论。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O13",
+      "service": null,
+      "claim_text": "全局日志检索（error|exception|timeout|fail|OutOfMemory|GC）返回 3337 条匹配、22 个模板组，但各组注入前后增量极小（如 ts-inside-payment-service 25→28、ts-seat-service 19→20、ts-preserve-service 2→2、ts-auth-service 31→30），未见与注入时刻对齐的新增错误模板。",
+      "cited_evidence_ids": [
+        "ev_0049",
+        "ev_0050",
+        "ev_0051",
+        "ev_0052",
+        "ev_0053"
+      ],
+      "verdict": "disputed",
+      "audit_note": "所引日志组能支持示例，无法据此覆盖全局 22 个组且排除对齐异常。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0064",
+      "section": "observations",
+      "claim_id": "O14",
+      "service": null,
+      "claim_text": "调用边覆盖度：窗口内 total_spans 455,704、parent_link_hit_rate 1.0、可见 trace 4,770 条且均为单根可解析；但 dashboard_span_count=0 且 statusCode 全空，入口请求与后端调用链无法按单请求串联，也无法从调用边确认 HTTP/gRPC 状态报错。",
+      "cited_evidence_ids": [
+        "ev_0035",
+        "ev_0043",
+        "ev_0047"
+      ],
+      "verdict": "supported",
+      "audit_note": "总 Span、父链命中率、trace 数与缺失字段支持覆盖说明。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#1",
+      "service": "ts-train-service",
+      "claim_text": "注入时刻起 CPU 由均值 2.73%（P95 3.16%）阶跃至均值 36.93%（P95 40.03%，峰值 40.05%），持续整个后窗；同服务 latency 由 P95 0.0088s 升至 0.0774s，GET /trainservice/trains/{id} P90 由 4.19ms 升至 60.32ms（14.4x），TrainTypeRepository.findById P90 由 1.3ms 升至 4.45ms；三条入边（ts-travel2-service、ts-travel-service、ts-basic-service → ts-train-service）P90 分别放大 15.26x/14.5x/13.36x，且子 Span 延迟几乎等于父 Span 延迟，说明耗时发生在 ts-train-service 内部；同时 diskio（P95 76.1k→78.5k，无阶跃）、socket（12→14.5 count，随负载小幅上升）、error（全程 0）、workload（20.79→20.29 rps，无变化）与日志（0 条 error/exception/timeout）均不支持网络、磁盘或流量突增解释，故定位为 CPU 资源瓶颈。",
+      "cited_evidence_ids": [
+        "ev_0002",
+        "ev_0003",
+        "ev_0007",
+        "ev_0018",
+        "ev_0019",
+        "ev_0020",
+        "ev_0040",
+        "ev_0041",
+        "ev_0042",
+        "ev_0056",
+        "ev_0058",
+        "ev_0060",
+        "ev_0062",
+        "ev_0063",
+        "ev_0066",
+        "ev_0067",
+        "ev_0069",
+        "ev_0070",
+        "ev_0071",
+        "ev_0072"
+      ],
+      "verdict": "disputed",
+      "audit_note": "CPU、延迟和入边数字支持首要候选；代表父子 Span 的时长关系不能证明内部归因。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#2",
+      "service": "ts-route-service",
+      "claim_text": "BARO 排名第二（latency 91.24、cpu 60.04），但 CPU 仅在 1706107345-1706107435 出现 7.97%→20.82% 的短暂尖峰（后窗 P95 21.82%，P50 仅 4.98%），latency 同步仅在 1706107405-1706107435 两桶升至 0.0262/0.0382s；其三条入边（ts-travel-service、ts-travel2-service、ts-basic-service → ts-route-service）P90 仅放大 1.04~1.05x，自身操作 P90 仅 1.03~1.05x，且日志出现 MongoSocketReadException: Prematurely reached end of stream 与连接池关闭，更像被下游 Mongo 抖动或全局资源竞争波及的次要现象，不足以确认为独立根因。",
+      "cited_evidence_ids": [
+        "ev_0004",
+        "ev_0006",
+        "ev_0011",
+        "ev_0016",
+        "ev_0017",
+        "ev_0022",
+        "ev_0026",
+        "ev_0036",
+        "ev_0037",
+        "ev_0038",
+        "ev_0044",
+        "ev_0045",
+        "ev_0046",
+        "ev_0047",
+        "ev_0057",
+        "ev_0059",
+        "ev_0061",
+        "ev_0064",
+        "ev_0065",
+        "ev_0068",
+        "ev_0074",
+        "ev_0075",
+        "ev_0076"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU/latency 尖峰、三条入边、操作统计和日志有对应引用，明确保留不确定性。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#3",
+      "service": "ts-travel2-service",
+      "claim_text": "作为 ts-train-service 的上游调用方，其到 ts-train-service 的调用边 P90 由 4.17ms 升至 63.65ms（15.26x），自身 GET /travel2service/routes/{tripId} 与 POST /travel2service/trips/left 的 trace 延迟排名上升（24→20 分位），属被下游 CPU 瓶颈拖累的受害调用方，未见自身资源瓶颈证据。",
+      "cited_evidence_ids": [
+        "ev_0012",
+        "ev_0013",
+        "ev_0023",
+        "ev_0025",
+        "ev_0070"
+      ],
+      "verdict": "disputed",
+      "audit_note": "score 20 与 14 属不同操作，所引证据不支持 24→20 分位变化。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#4",
+      "service": "ts-travel-service",
+      "claim_text": "其到 ts-train-service 的调用边 P90 由 4.18ms 升至 60.6ms（14.5x），到 ts-route-service 的边仅 1.05x；自身 GET /travelservice/routes/{tripId} 延迟排名上升，属下游受害调用方。",
+      "cited_evidence_ids": [
+        "ev_0014",
+        "ev_0021",
+        "ev_0071",
+        "ev_0074"
+      ],
+      "verdict": "supported",
+      "audit_note": "两条出边分位数、操作排名都能回查，支持作为受影响候选。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#5",
+      "service": "ts-basic-service",
+      "claim_text": "其到 ts-train-service 的调用边 P90 由 4.27ms 升至 57.06ms（13.36x），而到 ts-route-service 的边仅 1.04x，说明其延迟上升来自 ts-train-service 而非自身；自身 latency 指标 P95 0.0336→0.0515s 属传导结果。",
+      "cited_evidence_ids": [
+        "ev_0009",
+        "ev_0072",
+        "ev_0076"
+      ],
+      "verdict": "disputed",
+      "audit_note": "出边和指标值可靠，当前观测不能直接将服务级延迟全部归给 train 并排除自身。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#6",
+      "service": "ts-seat-service",
+      "claim_text": "日志出现 HttpServerErrorException: 500 Internal Server Error（注入前 0 条，注入后 1 条），trace 延迟排名上升（POST /seatservice/seats/left_tickets 1→10），但无自身 CPU/内存/磁盘异常证据，更像被上游/下游 500 波及的受害方。",
+      "cited_evidence_ids": [
+        "ev_0027",
+        "ev_0051",
+        "ev_0052",
+        "ev_0053"
+      ],
+      "verdict": "disputed",
+      "audit_note": "日志可回查，Trace 左票操作 1→10 未绑定。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#7",
+      "service": "ts-contacts-service",
+      "claim_text": "BARO latency 排名靠前（61.34），但注入前后 P95 仅 0.0168s→0.0175s，日志模板计数前后一致（6→6、12→12），缺乏自身资源瓶颈证据，判定为排名噪声/轻微受害。",
+      "cited_evidence_ids": [
+        "ev_0005",
+        "ev_0029",
+        "ev_0030",
+        "ev_0031"
+      ],
+      "verdict": "disputed",
+      "audit_note": "所引为日志峰值；原序列总数分别为 62→64 和 124→128，并非计数前后一致。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#8",
+      "service": "ts-inside-payment-service",
+      "claim_text": "CPU BARO 排名第 7（40.58），但仅见指标层面抬升，未取得其调用边或日志异常证据，无法确认是根因还是传导。",
+      "cited_evidence_ids": [
+        "ev_0008"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU BARO 项与调查覆盖支持保留不确定性。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "service_rankings",
+      "claim_id": "#9",
+      "service": "ts-security-service",
+      "claim_text": "latency P95 0.085s→0.1904s 上升，但日志模板计数前后一致（6→6），无自身资源瓶颈证据，倾向为上游调用链传导。",
+      "cited_evidence_ids": [
+        "ev_0010",
+        "ev_0033",
+        "ev_0034"
+      ],
+      "verdict": "disputed",
+      "audit_note": "缺少 security 的上游调用链证据来支持传导判断。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O1",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service CPU 在注入时刻 1706107045 由 ~2.75% 阶跃至 8.46%，随后稳定在 32.7%~40.0%，后窗均值 36.93%、P95 40.03%（前窗均值 2.73%、P95 3.16%），呈持续平台而非脉冲，符合 CPU 资源瓶颈特征。",
+      "cited_evidence_ids": [
+        "ev_0003",
+        "ev_0056"
+      ],
+      "verdict": "supported",
+      "audit_note": "同一 CPU 序列、前后统计和持续平台有对应引用。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O2",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 服务 latency 由前窗 P95 0.0088s 升至后窗 P95 0.0774s（均值 0.0086s→0.0626s），与 CPU 阶跃同刻开始上升。",
+      "cited_evidence_ids": [
+        "ev_0002",
+        "ev_0058"
+      ],
+      "verdict": "supported",
+      "audit_note": "服务 latency 的秒单位、窗口数值和序列有对应证据。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O3",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 操作级 trace：GET /api/v1/trainservice/trains/{id} P90 由 4.19ms 升至 60.32ms（14.4x，P95 4.56→67.9ms），TrainTypeRepository.findById P90 由 1.3ms 升至 4.45ms（P95 1.4→31.03ms），find ts.trainType P95 1.08→15.19ms，说明耗时发生在服务内部处理路径。",
+      "cited_evidence_ids": [
+        "ev_0040",
+        "ev_0041",
+        "ev_0042",
+        "ev_0018",
+        "ev_0019",
+        "ev_0020"
+      ],
+      "verdict": "supported",
+      "audit_note": "三个服务自身操作的统计一致，支持观察到的内部操作变慢。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O4",
+      "service": "ts-train-service",
+      "claim_text": "三条入边同步放大且子 Span 延迟≈父 Span 延迟：ts-travel2-service→ts-train-service P90 4.17→63.65ms（15.26x）、ts-travel-service→ts-train-service P90 4.18→60.6ms（14.5x）、ts-basic-service→ts-train-service P90 4.27→57.06ms（13.36x），调用量基本不变（2824→2783、2069→2006、1355→1312），排除流量突增。",
+      "cited_evidence_ids": [
+        "ev_0070",
+        "ev_0071",
+        "ev_0072"
+      ],
+      "verdict": "disputed",
+      "audit_note": "三条入边次数接近不能排除服务级流量变化。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O5",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 的磁盘与网络侧指标不支持 I/O 或连接瓶颈：diskio P95 76107→78458（无阶跃）、socket 均值 12.08→14.49 count（随负载小幅上升，无耗尽）、error 全程 0 requests_per_second、workload 20.79→20.29 rps 基本持平。",
+      "cited_evidence_ids": [
+        "ev_0062",
+        "ev_0063",
+        "ev_0067",
+        "ev_0069"
+      ],
+      "verdict": "disputed",
+      "audit_note": "socket 用量未绑定上限，不能断言未耗尽；随负载上升也与 workload 下降不符。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O6",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 日志在窗口内对 error|exception|timeout|fail|refused|socket 的匹配为 0 条，未见报错或连接异常，说明故障表现为纯延迟而非错误/丢包。",
+      "cited_evidence_ids": [
+        "ev_0066"
+      ],
+      "verdict": "disputed",
+      "audit_note": "零日志匹配证据成立，不能因此排除丢包。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O7",
+      "service": "ts-train-service",
+      "claim_text": "ts-train-service 内存 P95 由 270929920 bytes 升至 275435520 bytes（+1.66%），属注入时刻的轻微台阶，幅度远小于 CPU 变化，不足以解释 14x 级延迟放大。",
+      "cited_evidence_ids": [
+        "ev_0007",
+        "ev_0060"
+      ],
+      "verdict": "disputed",
+      "audit_note": "内存和增幅可查；未绑定条目中作比较的 CPU 和延迟证据。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O8",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 的 CPU 与 latency 尖峰仅出现在 1706107345-1706107435 的约 90 秒内（CPU 4.65%→7.97%→20.82%→17.89%→7.24%→4.99%；latency 0.0089→0.0092→0.0262→0.0382→0.0093s），后窗 P50 仅 4.98%，与 ts-train-service 的持续平台形态不同。",
+      "cited_evidence_ids": [
+        "ev_0057",
+        "ev_0059"
+      ],
+      "verdict": "supported",
+      "audit_note": "CPU 和 latency 的局部尖峰都有实际序列。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O9",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 三条入边 P90 仅放大 1.04~1.05x（ts-travel-service 3.83→4.01ms、ts-travel2-service 3.75→3.95ms、ts-basic-service 3.82→3.99ms），自身操作 P90 亦仅 1.03~1.05x（GET routes/{routeId} 3.79→3.97ms、RouteRepository.findById 1.62→1.67ms、find ts.routes 1.17→1.2ms），不支持其为独立根因。",
+      "cited_evidence_ids": [
+        "ev_0074",
+        "ev_0075",
+        "ev_0076",
+        "ev_0036",
+        "ev_0037",
+        "ev_0038"
+      ],
+      "verdict": "supported",
+      "audit_note": "三个入口边和三个本地操作的 P90 支持未见独立根因证据。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O10",
+      "service": "ts-route-service",
+      "claim_text": "ts-route-service 日志在注入后出现 MongoSocketReadException: Prematurely reached end of stream、Got socket exception 与连接池关闭（before 0 → after 1/5 条），并伴随一次 dispatcherServlet 异常；其 socket 指标均值 13.16→12.96 count、diskio P95 81280→75511 均无异常，指向下游 Mongo 连接抖动而非本服务资源瓶颈。",
+      "cited_evidence_ids": [
+        "ev_0026",
+        "ev_0044",
+        "ev_0045",
+        "ev_0046",
+        "ev_0047",
+        "ev_0064",
+        "ev_0065"
+      ],
+      "verdict": "disputed",
+      "audit_note": "日志确有 Mongo 异常，但只查 socket 与 diskio 不足以排除本服务资源瓶颈。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O11",
+      "service": "ts-seat-service",
+      "claim_text": "ts-seat-service 日志在注入后出现 HttpServerErrorException: 500 Internal Server Error（before 0 → after 1 条），trace 延迟排名上升（POST /seatservice/seats/left_tickets 1→10），属被上游/下游 500 波及的受害表现。",
+      "cited_evidence_ids": [
+        "ev_0027",
+        "ev_0051",
+        "ev_0052",
+        "ev_0053"
+      ],
+      "verdict": "disputed",
+      "audit_note": "日志可回查，所称 Trace 排名变化在本条引用中缺失。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O12",
+      "service": "ts-travel2-service",
+      "claim_text": "ts-travel2-service 作为上游受害方：ts-preserve-other-service→ts-travel2-service P90 295.96→434.25ms（1.47x）、ts-admin-travel-service→ts-travel2-service P90 67.4→206.24ms（3.06x），同时其到 ts-train-service 的边放大 15.26x，说明其延迟主要来自下游 ts-train-service。",
+      "cited_evidence_ids": [
+        "ev_0012",
+        "ev_0013",
+        "ev_0070"
+      ],
+      "verdict": "disputed",
+      "audit_note": "三条边的统计正确，不能直接比较倍率确定整个服务主要耗时来源。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O13",
+      "service": "ts-travel-service",
+      "claim_text": "ts-admin-travel-service→ts-travel-service P90 70.19→202.6ms（2.89x），而 ts-travel-service→ts-route-service 仅 1.05x、→ts-train-service 为 14.5x，进一步把延迟来源指向 ts-train-service。",
+      "cited_evidence_ids": [
+        "ev_0014",
+        "ev_0071",
+        "ev_0074"
+      ],
+      "verdict": "supported",
+      "audit_note": "三个实际边提供正确的量级对比，支持进一步核查 train 的判断。"
+    },
+    {
+      "version": "after",
+      "case_id": "re2-tt-0068",
+      "section": "observations",
+      "claim_id": "O14",
+      "service": null,
+      "claim_text": "路线 B 覆盖度：窗口内 770529 个 Span、parent_link_hit_rate 1.0、5536 条单根 trace，但 dashboard_span_count=0 且 has_status_code=false，无法把入口请求与后端调用链按单请求串联，也无法从调用边确认 HTTP/gRPC 状态码。",
+      "cited_evidence_ids": [
+        "ev_0015",
+        "ev_0039",
+        "ev_0043",
+        "ev_0073",
+        "ev_0077"
+      ],
+      "verdict": "supported",
+      "audit_note": "覆盖统计和数据缺失说明均有对应证据。"
+    }
+  ]
+}

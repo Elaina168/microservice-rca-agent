@@ -3,6 +3,13 @@ services:
     build: ./backend
     environment:
       RCA_LIVE_ENABLED: "false"
+      RCA_COMPOSE_DATABASE_URL: postgresql://rca:rca-local@rca-postgres.invalid:5432/rca
+      RCA_EMBEDDING_API_BASE: ${RCA_EMBEDDING_API_BASE:-}
+      RCA_EMBEDDING_API_KEY: ${RCA_EMBEDDING_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2).close()"]
       interval: 3s
@@ -15,3 +22,23 @@ services:
         condition: service_healthy
     ports:
       - "127.0.0.1:${RCA_WEB_PORT:-8080}:80"
+  postgres:
+    image: ${RCA_POSTGRES_IMAGE:-pgvector/pgvector:pg16}
+    profiles: [full]
+    environment:
+      POSTGRES_USER: rca
+      POSTGRES_PASSWORD: rca-local
+      POSTGRES_DB: rca
+    networks:
+      default:
+        aliases: [rca-postgres.invalid]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rca -d rca"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:

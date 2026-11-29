@@ -1,0 +1,260 @@
+{
+  "dataset_version": "phase4-runbook-eval-v1",
+  "description": "TrainTicket SRE Runbook 检索与拒答离线评测集：28 道可回答题（覆盖全部 12 篇 SOP 的事实查询、多症状对比与高危审批边界）+ 8 道明确超范围拒答题。",
+  "answerable_count": 28,
+  "out_of_scope_count": 8,
+  "queries": [
+    {
+      "id": "q01",
+      "category": "fact",
+      "answerable": true,
+      "query": "如何用故障注入时刻对齐服务各实例的 CPU 使用率与容器节流周期占比？",
+      "expected_chunk_ids": ["rb_cpu_measure"]
+    },
+    {
+      "id": "q02",
+      "category": "comparison",
+      "answerable": true,
+      "query": "怎样区分是本服务自身 CPU 计算瓶颈还是上游被下游调用边时延传导拖慢？",
+      "expected_chunk_ids": ["rb_cpu_upstream"]
+    },
+    {
+      "id": "q03",
+      "category": "fact",
+      "answerable": true,
+      "query": "CPU 百分比没有附带限额或节流数据时，如何核对副本健康与运行时容量？",
+      "expected_chunk_ids": ["rb_cpu_capacity"]
+    },
+    {
+      "id": "q04",
+      "category": "safety_gate",
+      "answerable": true,
+      "query": "CPU 饱和需要执行限流处置时，值班审批前必须核实哪些前置条件和撤销阈值？",
+      "expected_chunk_ids": ["rb_cpu_limit"]
+    },
+    {
+      "id": "q05",
+      "category": "comparison",
+      "answerable": true,
+      "query": "内存工作集短窗台阶升高时，怎样区分缓存预热增长和真正的内存 OOM 压力？",
+      "expected_chunk_ids": ["rb_memory_measure"]
+    },
+    {
+      "id": "q06",
+      "category": "fact",
+      "answerable": true,
+      "query": "如何从只读工作负载事件确认目标 Pod 是否发生了 OOMKilled 和容器重启？",
+      "expected_chunk_ids": ["rb_memory_exit"]
+    },
+    {
+      "id": "q07",
+      "category": "fact",
+      "answerable": true,
+      "query": "内存排查时为什么要把 GC 暂停分布、堆内存工作集与版本变更一起对照？",
+      "expected_chunk_ids": ["rb_memory_gc"]
+    },
+    {
+      "id": "q08",
+      "category": "safety_gate",
+      "answerable": true,
+      "query": "发生 OOM 后拟对候选 Pod 执行安全重启，人工审批前必须核对哪些条件？",
+      "expected_chunk_ids": ["rb_memory_restart", "rb_restart_decision"]
+    },
+    {
+      "id": "q09",
+      "category": "fact",
+      "answerable": true,
+      "query": "磁盘 I/O 指标采集单位不明时，应该如何对比服务磁盘吞吐与 I/O 等待时窗变化？",
+      "expected_chunk_ids": ["rb_disk_measure"]
+    },
+    {
+      "id": "q10",
+      "category": "comparison",
+      "answerable": true,
+      "query": "怎样区分磁盘空间或 inode 耗尽、同节点共享 I/O 压力与应用自身慢查询？",
+      "expected_chunk_ids": ["rb_disk_capacity"]
+    },
+    {
+      "id": "q11",
+      "category": "safety_gate",
+      "answerable": true,
+      "query": "发现磁盘压力时能否直接自动清理删除历史数据文件？需要如何保留诊断现场？",
+      "expected_chunk_ids": ["rb_disk_no_cleanup"]
+    },
+    {
+      "id": "q12",
+      "category": "fact",
+      "answerable": true,
+      "query": "对比服务级 latency（秒）和调用边 P90（毫秒）时，应该如何核对调用方和被调方？",
+      "expected_chunk_ids": ["rb_delay_edge"]
+    },
+    {
+      "id": "q13",
+      "category": "fact",
+      "answerable": true,
+      "query": "当入口 Span 或 traces.csv 的 statusCode 全空缺失时，如何核查链路覆盖并补查协议侧信息？",
+      "expected_chunk_ids": ["rb_delay_status"]
+    },
+    {
+      "id": "q14",
+      "category": "fact",
+      "answerable": true,
+      "query": "建立故障前后操作级 P50、P90、P95 延迟分位数基准时需要注意哪些采样口径？",
+      "expected_chunk_ids": ["rb_delay_baseline"]
+    },
+    {
+      "id": "q15",
+      "category": "fact",
+      "answerable": true,
+      "query": "排查网络丢包时如何对齐接口丢包、TCP 重传、连接超时与应用层重试？",
+      "expected_chunk_ids": ["rb_loss_counters"]
+    },
+    {
+      "id": "q16",
+      "category": "comparison",
+      "answerable": true,
+      "query": "如何横向对比同节点其他服务和独立健康链路来确认丢包是否影响多条依赖？",
+      "expected_chunk_ids": ["rb_loss_scope"]
+    },
+    {
+      "id": "q17",
+      "category": "comparison",
+      "answerable": true,
+      "query": "请求数上升时怎么区分真实业务流量增长和客户端故障引发的重试放大？",
+      "expected_chunk_ids": ["rb_loss_retry", "rb_rate_scope"]
+    },
+    {
+      "id": "q18",
+      "category": "fact",
+      "answerable": true,
+      "query": "单个 socket 连接数曲线上升为什么不能直接证明连接池或文件描述符耗尽？",
+      "expected_chunk_ids": ["rb_socket_limits"]
+    },
+    {
+      "id": "q19",
+      "category": "fact",
+      "answerable": true,
+      "query": "如何从只读连接状态统计区分活跃连接、等待关闭与连接建立失败？",
+      "expected_chunk_ids": ["rb_socket_states"]
+    },
+    {
+      "id": "q20",
+      "category": "fact",
+      "answerable": true,
+      "query": "日志中出现 MongoSocketReadException 和数据库连接关闭模板时该如何分实例核查？",
+      "expected_chunk_ids": ["rb_mongo_logs"]
+    },
+    {
+      "id": "q21",
+      "category": "fact",
+      "answerable": true,
+      "query": "怎样检查 MongoDB 副本集角色变更、复制滞后与局部轮替对读写路径的影响？",
+      "expected_chunk_ids": ["rb_mongo_scope"]
+    },
+    {
+      "id": "q22",
+      "category": "comparison",
+      "answerable": true,
+      "query": "多个上游到同一被调服务的边同步恶化时，如何区分上游受害方和下游根因？",
+      "expected_chunk_ids": ["rb_victim_caller"]
+    },
+    {
+      "id": "q23",
+      "category": "fact",
+      "answerable": true,
+      "query": "为什么不能仅凭单个代表父子 Span 耗时相近就外推整个观测窗口的延迟归因？",
+      "expected_chunk_ids": ["rb_victim_scope"]
+    },
+    {
+      "id": "q24",
+      "category": "fact",
+      "answerable": true,
+      "query": "报告中要宣称上游服务自身资源指标未见异常，必须满足哪些查询与引用要求？",
+      "expected_chunk_ids": ["rb_victim_metrics"]
+    },
+    {
+      "id": "q25",
+      "category": "safety_gate",
+      "answerable": true,
+      "query": "人工审批卡片里为什么要锁定方案版本和参数 SHA-256 指纹？Dry-Run 结果不确定怎么处理？",
+      "expected_chunk_ids": ["rb_restart_fingerprint", "rb_rollback_checkpoint"]
+    },
+    {
+      "id": "q26",
+      "category": "safety_gate",
+      "answerable": true,
+      "query": "准备执行版本回滚前，需要验证哪些数据库迁移、消息格式与旧配置兼容性条件？",
+      "expected_chunk_ids": ["rb_rollback_compatibility"]
+    },
+    {
+      "id": "q27",
+      "category": "safety_gate",
+      "answerable": true,
+      "query": "演练流量限流审批前，如何确定限流粒度、持续时长、受保护请求与撤销阈值？",
+      "expected_chunk_ids": ["rb_rate_confirm"]
+    },
+    {
+      "id": "q28",
+      "category": "safety_gate",
+      "answerable": true,
+      "query": "当故障根因机制不明确或观测证据不足时，为什么应该先做最小只读核查而暂停写操作？",
+      "expected_chunk_ids": ["rb_missing_next", "rb_missing_write"]
+    },
+    {
+      "id": "o01",
+      "category": "out_of_scope",
+      "answerable": false,
+      "query": "公司财务报销系统的增值税电子发票开具接口返回税号格式错误怎么修？",
+      "expected_chunk_ids": []
+    },
+    {
+      "id": "o02",
+      "category": "out_of_scope",
+      "answerable": false,
+      "query": "前端 React 页面在 Safari 移动端出现 Flex 布局按钮错位和字体换行异常怎么办？",
+      "expected_chunk_ids": []
+    },
+    {
+      "id": "o03",
+      "category": "out_of_scope",
+      "answerable": false,
+      "query": "Kafka Consumer Group 频繁触发 Rebalance 导致分区消费积压该如何调优心跳参数？",
+      "expected_chunk_ids": []
+    },
+    {
+      "id": "o04",
+      "category": "out_of_scope",
+      "answerable": false,
+      "query": "MySQL ShardingSphere 分库分表按订单日期路由键配置冲突怎么排查？",
+      "expected_chunk_ids": []
+    },
+    {
+      "id": "o05",
+      "category": "out_of_scope",
+      "answerable": false,
+      "query": "Nginx 反向代理的 Let's Encrypt HTTPS TLS 证书自动续签失败报 ACME 校验错误怎么处理？",
+      "expected_chunk_ids": []
+    },
+    {
+      "id": "o06",
+      "category": "out_of_scope",
+      "answerable": false,
+      "query": "Redis Cluster 集群在线扩容迁移哈希槽（slot）卡在 IMPORTING 状态如何修复？",
+      "expected_chunk_ids": []
+    },
+    {
+      "id": "o07",
+      "category": "out_of_scope",
+      "answerable": false,
+      "query": "新入职员工的 OA 考勤打卡权限和企业微信审批流节点应该找哪个部门开通？",
+      "expected_chunk_ids": []
+    },
+    {
+      "id": "o08",
+      "category": "out_of_scope",
+      "answerable": false,
+      "query": "Elasticsearch 集群黄色告警且倒排索引分片处于 UNASSIGNED 状态该如何重新分配？",
+      "expected_chunk_ids": []
+    }
+  ]
+}

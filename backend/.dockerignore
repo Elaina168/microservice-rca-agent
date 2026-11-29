@@ -1,5 +1,15 @@
 *
 !pyproject.toml
+!entrypoint.sh
 !app/
 !app/**
+!eval/
+!eval/phase2-results/
+!eval/phase2-results/summary.json
+!eval/phase2-results/our_agent-citations.json
+!eval/phase2-results/our_agent_no_edges-citations.json
+!eval/phase2-results/manual-evidence-audit.json
+!eval/phase4-results/
+!eval/phase4-results/batch1-manual-evidence-audit.json
+!eval/phase4-results/rag-eval-summary.json
 **/__pycache__/

@@ -153,9 +153,14 @@ def test_budget_truncation_preserves_locators_and_raw_lookup_works(synthetic_bli
     dev_case = synthetic_blind_env["dev_case"]
     with CaseSandboxSession(dev_case, max_chars=900) as session:
         metric_res = session.call_tool("get_metric", {"name": "ts-route-service_cpu", "points": 60})
+        latency_res = session.call_tool("get_metric", {"name": "ts-route-service_latency"})
+        trace_res = session.call_tool("trace_summary", {"service": "ts-route-service"})
         log_res = session.call_tool("search_logs", {"service": "ts-route-service"})
         edge_res = session.call_tool("compare_call_edges", {})
 
+    assert (metric_res["unit"], latency_res["unit"], trace_res["unit"], edge_res["unit"]) == (
+        "percent", "seconds", "milliseconds", "milliseconds",
+    )
     win = TimeWindow(start=1706026670, end=1706026730, inject_time=1706026700)
     seq = 1
     _, m_evs, seq = register_tool_evidence(
@@ -169,6 +174,9 @@ def test_budget_truncation_preserves_locators_and_raw_lookup_works(synthetic_bli
     )
 
     all_evs: list[EvidenceItem] = m_evs + l_evs + e_evs
+    assert m_evs[0].metrics_snapshot["unit"] == "percent"
+    assert "percent" in m_evs[0].summary
+    assert e_evs[0].metrics_snapshot["unit"] == "milliseconds"
     assert len(all_evs) >= 3
 
     for ev in all_evs:

@@ -21,6 +21,21 @@ _CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _PROMPT_TAG_RE = re.compile(r"<\|.*?\|>|```|</?(?:system|assistant|user|instruction|tool_call)>", re.I)
 
 
+def _metric_unit(name):
+    # RE2-TT 采集口径见 RCAEval 的 prometheus_queries.json；其他原始指标不猜单位。
+    suffix = name.split("_", 1)[-1]
+    return {
+        "cpu": "percent",
+        "mem": "bytes",
+        "latency": "seconds",
+        "latency-50": "seconds",
+        "latency-90": "seconds",
+        "socket": "count",
+        "workload": "requests_per_second",
+        "error": "requests_per_second",
+    }.get(suffix, "unknown")
+
+
 def wrap_observation_text(raw_text, max_len=260):
     """清洗控制字符与伪造角色标签，并以观测数据信封包裹原始文本。"""
     cleaned = _CONTROL_RE.sub(" ", str(raw_text or ""))
@@ -207,6 +222,7 @@ class SandboxCaseEngine:
 
         return {
             "name": name,
+            "unit": _metric_unit(name),
             "service": to_service(name),
             "time_window": {"start": s, "end": e, "inject_time": self.inject_time},
             "before_inject": _stats(before),
@@ -242,6 +258,7 @@ class SandboxCaseEngine:
                 after_s = std_df.loc[std_df["time"] >= self.inject_time, col_name]
                 ranked.append({
                     "name": col_name,
+                    "unit": _metric_unit(col_name),
                     "service": to_service(col_name),
                     "score": round(float(score), 3),
                     "before_p95": round(float(before_s.quantile(0.95)), 4) if not before_s.empty else None,
@@ -421,6 +438,7 @@ class SandboxCaseEngine:
         if rows.empty:
             return {
                 "service": svc_norm,
+                "unit": "milliseconds",
                 "time_window": {"start": s, "end": e, "inject_time": self.inject_time},
                 "rows": [],
                 "n_operations": 0,
@@ -488,6 +506,7 @@ class SandboxCaseEngine:
         table.sort(key=lambda r: (r["change_ratio_p90"], r["delta_p95_ms"]), reverse=True)
         return {
             "service": svc_norm,
+            "unit": "milliseconds",
             "time_window": {"start": s, "end": e, "inject_time": self.inject_time},
             "rows": table[:k],
             "n_operations": len(table),
@@ -511,6 +530,7 @@ class SandboxCaseEngine:
         if win.empty:
             return {
                 "route_mode": "route_b_edge_and_service_window",
+                "unit": "milliseconds",
                 "time_window": {"start": s, "end": e, "inject_time": self.inject_time},
                 "edges": [],
                 "n_edges": 0,
@@ -636,6 +656,7 @@ class SandboxCaseEngine:
         )
         return {
             "route_mode": "route_b_edge_and_service_window",
+            "unit": "milliseconds",
             "time_window": {"start": s, "end": e, "inject_time": self.inject_time},
             "edges": edge_rows[:k],
             "n_edges": len(edge_rows),

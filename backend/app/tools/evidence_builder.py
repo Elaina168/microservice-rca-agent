@@ -69,11 +69,12 @@ def register_tool_evidence(
         name = enriched.get("name")
         b_p95 = (enriched.get("before_inject") or {}).get("p95")
         a_p95 = (enriched.get("after_inject") or {}).get("p95")
+        unit = enriched["unit"]
         ev_id = _mint(
             svc,
             loc,
-            f"指标 {name} 注入前后 P95: {b_p95} -> {a_p95}",
-            {"metric": name, "before": enriched.get("before_inject"), "after": enriched.get("after_inject")},
+            f"指标 {name} 注入前后 P95（{unit}）: {b_p95} -> {a_p95}",
+            {"metric": name, "unit": unit, "before": enriched.get("before_inject"), "after": enriched.get("after_inject")},
         )
         enriched["evidence_id"] = ev_id
         return enriched, items, seq
@@ -90,7 +91,8 @@ def register_tool_evidence(
                 ev_id = _mint(
                     entry.get("service"),
                     loc,
-                    f"{modality} 异常排名 #{idx + 1}: {entry.get('name')} (score={entry.get('score')})",
+                    f"{modality} 异常排名 #{idx + 1}: {entry.get('name')} (score={entry.get('score')})"
+                    + (f"，原序列 P95 单位 {entry['unit']}" if "unit" in entry else ""),
                     {k: v for k, v in entry.items() if k != "template"},
                 )
                 entry["evidence_id"] = ev_id
@@ -146,6 +148,7 @@ def register_tool_evidence(
                     loc,
                     f"Trace 操作 {row.get('service')}::{raw_op} P95(ms): {b_p95} -> {a_p95} (P90倍率={row.get('change_ratio_p90')})",
                     {
+                        "unit": enriched["unit"],
                         "before": row.get("before"),
                         "after": row.get("after"),
                         "change_ratio_p90": row.get("change_ratio_p90"),
@@ -182,6 +185,7 @@ def register_tool_evidence(
                     loc,
                     f"调用边 {edge.get('caller')} -> {edge.get('callee')} 子 Span P95(ms): {b_p95} -> {a_p95} (delta={edge.get('delta_p95_ms')}ms)",
                     {
+                        "unit": enriched["unit"],
                         "caller": edge.get("caller"),
                         "callee": edge.get("callee"),
                         "before": edge.get("before"),

@@ -1,0 +1,3318 @@
+{
+  "generated_at": "2026-11-29T14:14:45.778656+00:00",
+  "dataset_version": "phase4-runbook-eval-v1",
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "answerable_total": 28,
+  "out_of_scope_total": 8,
+  "recall_definition": "macro_average_over_answerable_queries_with_refusals_as_zero",
+  "rerank_degradation_verified": true,
+  "default_strategy_decision": "hybrid_rrf",
+  "decision_rationale": "Hybrid RRF+精排 MRR@5=1.0 vs Hybrid RRF=1.0，Recall@3=1.0 vs 1.0；精排未达到预设收益阈值，默认保留双路 Hybrid RRF（精排按需开启并在异常时自动降级原序）。",
+  "configs": {
+    "lexical_only": {
+      "description": "PostgreSQL jieba + tsvector / ts_rank_cd",
+      "answerable_total": 28,
+      "hit_at_3_count": 28,
+      "recall_at_3": 1.0,
+      "hit_at_5_count": 28,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9821,
+      "false_refusals": 0,
+      "false_refusal_rate": 0.0,
+      "out_of_scope_total": 8,
+      "true_refusals": 0,
+      "true_refusal_rate": 0.0,
+      "latency_mean_ms": 14.25,
+      "latency_p95_ms": 29.64,
+      "per_query": [
+        {
+          "id": "q01",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_measure",
+            "rb_cpu_capacity",
+            "rb_cpu_limit"
+          ],
+          "top5_ids": [
+            "rb_cpu_measure",
+            "rb_cpu_capacity",
+            "rb_cpu_limit",
+            "rb_loss_counters",
+            "rb_delay_baseline"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 2.2,
+          "latency_ms": 11.96
+        },
+        {
+          "id": "q02",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 0.5,
+          "top3_ids": [
+            "rb_delay_edge",
+            "rb_cpu_upstream",
+            "rb_victim_caller"
+          ],
+          "top5_ids": [
+            "rb_delay_edge",
+            "rb_cpu_upstream",
+            "rb_victim_caller",
+            "rb_delay_limits",
+            "rb_victim_next"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.1,
+          "latency_ms": 11.27
+        },
+        {
+          "id": "q03",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_capacity",
+            "rb_cpu_measure",
+            "rb_cpu_limit"
+          ],
+          "top5_ids": [
+            "rb_cpu_capacity",
+            "rb_cpu_measure",
+            "rb_cpu_limit",
+            "rb_mongo_scope",
+            "rb_memory_restart"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.8000001,
+          "latency_ms": 11.25
+        },
+        {
+          "id": "q04",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_limit",
+            "rb_rate_confirm",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_cpu_limit",
+            "rb_rate_confirm",
+            "rb_memory_restart",
+            "rb_missing_timing",
+            "rb_cpu_capacity"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.6,
+          "latency_ms": 11.12
+        },
+        {
+          "id": "q05",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_measure",
+            "rb_memory_gc",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_memory_measure",
+            "rb_memory_gc",
+            "rb_memory_restart",
+            "rb_memory_exit",
+            "rb_disk_capacity"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.5,
+          "latency_ms": 10.61
+        },
+        {
+          "id": "q06",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_exit",
+            "rb_memory_restart",
+            "rb_restart_data"
+          ],
+          "top5_ids": [
+            "rb_memory_exit",
+            "rb_memory_restart",
+            "rb_restart_data",
+            "rb_restart_decision",
+            "rb_memory_measure"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.4,
+          "latency_ms": 11.29
+        },
+        {
+          "id": "q07",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_gc",
+            "rb_memory_measure",
+            "rb_rollback_change"
+          ],
+          "top5_ids": [
+            "rb_memory_gc",
+            "rb_memory_measure",
+            "rb_rollback_change",
+            "rb_memory_exit",
+            "rb_memory_restart"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.1,
+          "latency_ms": 12.85
+        },
+        {
+          "id": "q08",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_restart",
+            "rb_restart_decision",
+            "rb_restart_fingerprint"
+          ],
+          "top5_ids": [
+            "rb_memory_restart",
+            "rb_restart_decision",
+            "rb_restart_fingerprint",
+            "rb_restart_recheck",
+            "rb_victim_next"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.5,
+          "latency_ms": 11.2
+        },
+        {
+          "id": "q09",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_measure",
+            "rb_socket_pool",
+            "rb_disk_dependency"
+          ],
+          "top5_ids": [
+            "rb_disk_measure",
+            "rb_socket_pool",
+            "rb_disk_dependency",
+            "rb_delay_edge",
+            "rb_delay_limits"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.7,
+          "latency_ms": 11.67
+        },
+        {
+          "id": "q10",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_capacity",
+            "rb_mongo_operation",
+            "rb_disk_dependency"
+          ],
+          "top5_ids": [
+            "rb_disk_capacity",
+            "rb_mongo_operation",
+            "rb_disk_dependency",
+            "rb_victim_metrics",
+            "rb_disk_measure"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.5,
+          "latency_ms": 10.38
+        },
+        {
+          "id": "q11",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_no_cleanup",
+            "rb_disk_dependency",
+            "rb_disk_capacity"
+          ],
+          "top5_ids": [
+            "rb_disk_no_cleanup",
+            "rb_disk_dependency",
+            "rb_disk_capacity",
+            "rb_disk_measure",
+            "rb_mongo_logs"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.0,
+          "latency_ms": 10.66
+        },
+        {
+          "id": "q12",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_edge",
+            "rb_delay_baseline",
+            "rb_victim_caller"
+          ],
+          "top5_ids": [
+            "rb_delay_edge",
+            "rb_delay_baseline",
+            "rb_victim_caller",
+            "rb_delay_limits",
+            "rb_victim_next"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.3000001,
+          "latency_ms": 10.69
+        },
+        {
+          "id": "q13",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_status",
+            "rb_missing_next",
+            "rb_victim_scope"
+          ],
+          "top5_ids": [
+            "rb_delay_status",
+            "rb_missing_next",
+            "rb_victim_scope",
+            "rb_victim_next",
+            "rb_delay_limits"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 0.90000004,
+          "latency_ms": 11.48
+        },
+        {
+          "id": "q14",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_baseline",
+            "rb_delay_edge",
+            "rb_delay_limits"
+          ],
+          "top5_ids": [
+            "rb_delay_baseline",
+            "rb_delay_edge",
+            "rb_delay_limits",
+            "rb_cpu_measure",
+            "rb_victim_next"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.4,
+          "latency_ms": 11.24
+        },
+        {
+          "id": "q15",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_counters",
+            "rb_loss_retry",
+            "rb_socket_states"
+          ],
+          "top5_ids": [
+            "rb_loss_counters",
+            "rb_loss_retry",
+            "rb_socket_states",
+            "rb_mongo_logs",
+            "rb_loss_scope"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.7,
+          "latency_ms": 10.84
+        },
+        {
+          "id": "q16",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_scope",
+            "rb_loss_counters",
+            "rb_victim_caller"
+          ],
+          "top5_ids": [
+            "rb_loss_scope",
+            "rb_loss_counters",
+            "rb_victim_caller",
+            "rb_cpu_limit",
+            "rb_delay_edge"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.5,
+          "latency_ms": 11.23
+        },
+        {
+          "id": "q17",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_retry",
+            "rb_rate_scope",
+            "rb_delay_limits"
+          ],
+          "top5_ids": [
+            "rb_loss_retry",
+            "rb_rate_scope",
+            "rb_delay_limits",
+            "rb_loss_trace",
+            "rb_memory_gc"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.4,
+          "latency_ms": 19.94
+        },
+        {
+          "id": "q18",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_socket_limits",
+            "rb_socket_safeguard",
+            "rb_socket_states"
+          ],
+          "top5_ids": [
+            "rb_socket_limits",
+            "rb_socket_safeguard",
+            "rb_socket_states",
+            "rb_socket_pool",
+            "rb_delay_limits"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 2.1000001,
+          "latency_ms": 11.23
+        },
+        {
+          "id": "q19",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_socket_states",
+            "rb_mongo_logs",
+            "rb_socket_limits"
+          ],
+          "top5_ids": [
+            "rb_socket_states",
+            "rb_mongo_logs",
+            "rb_socket_limits",
+            "rb_missing_next",
+            "rb_socket_pool"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.6,
+          "latency_ms": 10.38
+        },
+        {
+          "id": "q20",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_mongo_logs",
+            "rb_socket_states",
+            "rb_mongo_operation"
+          ],
+          "top5_ids": [
+            "rb_mongo_logs",
+            "rb_socket_states",
+            "rb_mongo_operation",
+            "rb_mongo_scope",
+            "rb_disk_dependency"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 2.2,
+          "latency_ms": 10.88
+        },
+        {
+          "id": "q21",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_mongo_scope",
+            "rb_cpu_limit",
+            "rb_restart_data"
+          ],
+          "top5_ids": [
+            "rb_mongo_scope",
+            "rb_cpu_limit",
+            "rb_restart_data",
+            "rb_socket_safeguard",
+            "rb_disk_no_cleanup"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.4,
+          "latency_ms": 10.98
+        },
+        {
+          "id": "q22",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_victim_metrics"
+          ],
+          "top5_ids": [
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_victim_metrics",
+            "rb_delay_edge",
+            "rb_delay_limits"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.4,
+          "latency_ms": 10.81
+        },
+        {
+          "id": "q23",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_scope",
+            "rb_delay_limits",
+            "rb_cpu_upstream"
+          ],
+          "top5_ids": [
+            "rb_victim_scope",
+            "rb_delay_limits",
+            "rb_cpu_upstream",
+            "rb_delay_edge",
+            "rb_memory_gc"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.5,
+          "latency_ms": 23.07
+        },
+        {
+          "id": "q24",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_metrics",
+            "rb_victim_caller",
+            "rb_victim_next"
+          ],
+          "top5_ids": [
+            "rb_victim_metrics",
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_cpu_upstream",
+            "rb_delay_edge"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.3000001,
+          "latency_ms": 11.32
+        },
+        {
+          "id": "q25",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_restart_fingerprint",
+            "rb_rate_confirm",
+            "rb_rollback_checkpoint"
+          ],
+          "top5_ids": [
+            "rb_restart_fingerprint",
+            "rb_rate_confirm",
+            "rb_rollback_checkpoint",
+            "rb_memory_restart",
+            "rb_rate_reconcile"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.8000001,
+          "latency_ms": 34.02
+        },
+        {
+          "id": "q26",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_rollback_compatibility",
+            "rb_mongo_logs",
+            "rb_mongo_operation"
+          ],
+          "top5_ids": [
+            "rb_rollback_compatibility",
+            "rb_mongo_logs",
+            "rb_mongo_operation",
+            "rb_disk_dependency",
+            "rb_mongo_recovery"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.4,
+          "latency_ms": 11.74
+        },
+        {
+          "id": "q27",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_rate_confirm",
+            "rb_cpu_limit",
+            "rb_rate_scope"
+          ],
+          "top5_ids": [
+            "rb_rate_confirm",
+            "rb_cpu_limit",
+            "rb_rate_scope",
+            "rb_rate_observe",
+            "rb_rate_reconcile"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.5,
+          "latency_ms": 35.39
+        },
+        {
+          "id": "q28",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_missing_next",
+            "rb_missing_write",
+            "rb_delay_limits"
+          ],
+          "top5_ids": [
+            "rb_missing_next",
+            "rb_missing_write",
+            "rb_delay_limits",
+            "rb_victim_next",
+            "rb_missing_timing"
+          ],
+          "top1_vector": null,
+          "top1_lexical": 1.7,
+          "latency_ms": 29.64
+        },
+        {
+          "id": "o01",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_loss_scope",
+          "top1_vector": null,
+          "top1_lexical": 0.2,
+          "latency_ms": 10.83
+        },
+        {
+          "id": "o02",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_socket_safeguard",
+          "top1_vector": null,
+          "top1_lexical": 0.2,
+          "latency_ms": 11.93
+        },
+        {
+          "id": "o03",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_restart_fingerprint",
+          "top1_vector": null,
+          "top1_lexical": 0.2,
+          "latency_ms": 11.7
+        },
+        {
+          "id": "o04",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_cpu_limit",
+          "top1_vector": null,
+          "top1_lexical": 0.2,
+          "latency_ms": 11.59
+        },
+        {
+          "id": "o05",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_memory_restart",
+          "top1_vector": null,
+          "top1_lexical": 0.2,
+          "latency_ms": 30.5
+        },
+        {
+          "id": "o06",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_delay_status",
+          "top1_vector": null,
+          "top1_lexical": 0.3,
+          "latency_ms": 10.96
+        },
+        {
+          "id": "o07",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_rate_confirm",
+          "top1_vector": null,
+          "top1_lexical": 0.3,
+          "latency_ms": 20.01
+        },
+        {
+          "id": "o08",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_delay_status",
+          "top1_vector": null,
+          "top1_lexical": 0.3,
+          "latency_ms": 11.24
+        }
+      ]
+    },
+    "vector_only": {
+      "description": "pgvector 余弦检索（BAAI/bge-small-zh-v1.5 512维）",
+      "answerable_total": 28,
+      "hit_at_3_count": 28,
+      "recall_at_3": 0.9821,
+      "hit_at_5_count": 28,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9643,
+      "false_refusals": 0,
+      "false_refusal_rate": 0.0,
+      "out_of_scope_total": 8,
+      "true_refusals": 8,
+      "true_refusal_rate": 1.0,
+      "latency_mean_ms": 18.74,
+      "latency_p95_ms": 30.85,
+      "per_query": [
+        {
+          "id": "q01",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_measure",
+            "rb_cpu_upstream",
+            "rb_cpu_capacity"
+          ],
+          "top5_ids": [
+            "rb_cpu_measure",
+            "rb_cpu_upstream",
+            "rb_cpu_capacity",
+            "rb_socket_pool",
+            "rb_socket_safeguard"
+          ],
+          "top1_vector": 0.7835754623160056,
+          "top1_lexical": null,
+          "latency_ms": 36.08
+        },
+        {
+          "id": "q02",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_upstream",
+            "rb_delay_edge",
+            "rb_delay_limits"
+          ],
+          "top5_ids": [
+            "rb_cpu_upstream",
+            "rb_delay_edge",
+            "rb_delay_limits",
+            "rb_victim_caller",
+            "rb_victim_next"
+          ],
+          "top1_vector": 0.6924415047431901,
+          "top1_lexical": null,
+          "latency_ms": 11.29
+        },
+        {
+          "id": "q03",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_capacity",
+            "rb_cpu_limit",
+            "rb_cpu_measure"
+          ],
+          "top5_ids": [
+            "rb_cpu_capacity",
+            "rb_cpu_limit",
+            "rb_cpu_measure",
+            "rb_cpu_upstream",
+            "rb_memory_gc"
+          ],
+          "top1_vector": 0.78144385759366,
+          "top1_lexical": null,
+          "latency_ms": 11.36
+        },
+        {
+          "id": "q04",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_limit",
+            "rb_cpu_capacity",
+            "rb_cpu_upstream"
+          ],
+          "top5_ids": [
+            "rb_cpu_limit",
+            "rb_cpu_capacity",
+            "rb_cpu_upstream",
+            "rb_rate_confirm",
+            "rb_rate_observe"
+          ],
+          "top1_vector": 0.7680667500535711,
+          "top1_lexical": null,
+          "latency_ms": 11.41
+        },
+        {
+          "id": "q05",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_measure",
+            "rb_memory_gc",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_memory_measure",
+            "rb_memory_gc",
+            "rb_memory_restart",
+            "rb_memory_exit",
+            "rb_cpu_upstream"
+          ],
+          "top1_vector": 0.8082387206483301,
+          "top1_lexical": null,
+          "latency_ms": 11.2
+        },
+        {
+          "id": "q06",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 0.5,
+          "top3_ids": [
+            "rb_restart_data",
+            "rb_memory_exit",
+            "rb_mongo_scope"
+          ],
+          "top5_ids": [
+            "rb_restart_data",
+            "rb_memory_exit",
+            "rb_mongo_scope",
+            "rb_restart_decision",
+            "rb_memory_restart"
+          ],
+          "top1_vector": 0.6378335952758789,
+          "top1_lexical": null,
+          "latency_ms": 30.55
+        },
+        {
+          "id": "q07",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_gc",
+            "rb_memory_measure",
+            "rb_memory_exit"
+          ],
+          "top5_ids": [
+            "rb_memory_gc",
+            "rb_memory_measure",
+            "rb_memory_exit",
+            "rb_memory_restart",
+            "rb_socket_pool"
+          ],
+          "top1_vector": 0.7383172356079374,
+          "top1_lexical": null,
+          "latency_ms": 10.96
+        },
+        {
+          "id": "q08",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "rr": 0.5,
+          "top3_ids": [
+            "rb_restart_data",
+            "rb_restart_decision",
+            "rb_restart_fingerprint"
+          ],
+          "top5_ids": [
+            "rb_restart_data",
+            "rb_restart_decision",
+            "rb_restart_fingerprint",
+            "rb_restart_recheck",
+            "rb_memory_restart"
+          ],
+          "top1_vector": 0.7408124429229633,
+          "top1_lexical": null,
+          "latency_ms": 10.34
+        },
+        {
+          "id": "q09",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_measure",
+            "rb_disk_dependency",
+            "rb_disk_no_cleanup"
+          ],
+          "top5_ids": [
+            "rb_disk_measure",
+            "rb_disk_dependency",
+            "rb_disk_no_cleanup",
+            "rb_disk_capacity",
+            "rb_mongo_operation"
+          ],
+          "top1_vector": 0.7938398122787476,
+          "top1_lexical": null,
+          "latency_ms": 10.97
+        },
+        {
+          "id": "q10",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_capacity",
+            "rb_disk_dependency",
+            "rb_disk_measure"
+          ],
+          "top5_ids": [
+            "rb_disk_capacity",
+            "rb_disk_dependency",
+            "rb_disk_measure",
+            "rb_mongo_operation",
+            "rb_memory_measure"
+          ],
+          "top1_vector": 0.7912488704175444,
+          "top1_lexical": null,
+          "latency_ms": 30.5
+        },
+        {
+          "id": "q11",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_no_cleanup",
+            "rb_disk_dependency",
+            "rb_disk_measure"
+          ],
+          "top5_ids": [
+            "rb_disk_no_cleanup",
+            "rb_disk_dependency",
+            "rb_disk_measure",
+            "rb_disk_capacity",
+            "rb_missing_timing"
+          ],
+          "top1_vector": 0.8081357364735461,
+          "top1_lexical": null,
+          "latency_ms": 30.55
+        },
+        {
+          "id": "q12",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_edge",
+            "rb_delay_baseline",
+            "rb_socket_pool"
+          ],
+          "top5_ids": [
+            "rb_delay_edge",
+            "rb_delay_baseline",
+            "rb_socket_pool",
+            "rb_mongo_operation",
+            "rb_victim_caller"
+          ],
+          "top1_vector": 0.7560013227461245,
+          "top1_lexical": null,
+          "latency_ms": 12.07
+        },
+        {
+          "id": "q13",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_status",
+            "rb_socket_limits",
+            "rb_mongo_scope"
+          ],
+          "top5_ids": [
+            "rb_delay_status",
+            "rb_socket_limits",
+            "rb_mongo_scope",
+            "rb_loss_scope",
+            "rb_mongo_operation"
+          ],
+          "top1_vector": 0.6673539280891418,
+          "top1_lexical": null,
+          "latency_ms": 10.93
+        },
+        {
+          "id": "q14",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_baseline",
+            "rb_delay_status",
+            "rb_missing_write"
+          ],
+          "top5_ids": [
+            "rb_delay_baseline",
+            "rb_delay_status",
+            "rb_missing_write",
+            "rb_mongo_recovery",
+            "rb_missing_timing"
+          ],
+          "top1_vector": 0.7198940086427935,
+          "top1_lexical": null,
+          "latency_ms": 12.04
+        },
+        {
+          "id": "q15",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_counters",
+            "rb_loss_scope",
+            "rb_loss_retry"
+          ],
+          "top5_ids": [
+            "rb_loss_counters",
+            "rb_loss_scope",
+            "rb_loss_retry",
+            "rb_loss_trace",
+            "rb_delay_status"
+          ],
+          "top1_vector": 0.8718406558036866,
+          "top1_lexical": null,
+          "latency_ms": 27.39
+        },
+        {
+          "id": "q16",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_scope",
+            "rb_loss_counters",
+            "rb_loss_retry"
+          ],
+          "top5_ids": [
+            "rb_loss_scope",
+            "rb_loss_counters",
+            "rb_loss_retry",
+            "rb_loss_trace",
+            "rb_cpu_upstream"
+          ],
+          "top1_vector": 0.7890960809319046,
+          "top1_lexical": null,
+          "latency_ms": 30.51
+        },
+        {
+          "id": "q17",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_retry",
+            "rb_rate_scope",
+            "rb_victim_next"
+          ],
+          "top5_ids": [
+            "rb_loss_retry",
+            "rb_rate_scope",
+            "rb_victim_next",
+            "rb_loss_scope",
+            "rb_memory_gc"
+          ],
+          "top1_vector": 0.7742310993144247,
+          "top1_lexical": null,
+          "latency_ms": 30.85
+        },
+        {
+          "id": "q18",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_socket_limits",
+            "rb_socket_states",
+            "rb_socket_pool"
+          ],
+          "top5_ids": [
+            "rb_socket_limits",
+            "rb_socket_states",
+            "rb_socket_pool",
+            "rb_socket_safeguard",
+            "rb_mongo_operation"
+          ],
+          "top1_vector": 0.7972734808109252,
+          "top1_lexical": null,
+          "latency_ms": 10.84
+        },
+        {
+          "id": "q19",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_socket_states",
+            "rb_mongo_scope",
+            "rb_mongo_recovery"
+          ],
+          "top5_ids": [
+            "rb_socket_states",
+            "rb_mongo_scope",
+            "rb_mongo_recovery",
+            "rb_mongo_logs",
+            "rb_socket_limits"
+          ],
+          "top1_vector": 0.7456096117961869,
+          "top1_lexical": null,
+          "latency_ms": 20.1
+        },
+        {
+          "id": "q20",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_mongo_logs",
+            "rb_mongo_scope",
+            "rb_socket_states"
+          ],
+          "top5_ids": [
+            "rb_mongo_logs",
+            "rb_mongo_scope",
+            "rb_socket_states",
+            "rb_mongo_operation",
+            "rb_mongo_recovery"
+          ],
+          "top1_vector": 0.7791020970733852,
+          "top1_lexical": null,
+          "latency_ms": 11.34
+        },
+        {
+          "id": "q21",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_mongo_scope",
+            "rb_missing_write",
+            "rb_restart_data"
+          ],
+          "top5_ids": [
+            "rb_mongo_scope",
+            "rb_missing_write",
+            "rb_restart_data",
+            "rb_rollback_change",
+            "rb_rollback_signals"
+          ],
+          "top1_vector": 0.6834747979954018,
+          "top1_lexical": null,
+          "latency_ms": 10.58
+        },
+        {
+          "id": "q22",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_victim_metrics"
+          ],
+          "top5_ids": [
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_victim_metrics",
+            "rb_victim_scope",
+            "rb_loss_scope"
+          ],
+          "top1_vector": 0.8422689437866211,
+          "top1_lexical": null,
+          "latency_ms": 10.57
+        },
+        {
+          "id": "q23",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_scope",
+            "rb_delay_limits",
+            "rb_cpu_upstream"
+          ],
+          "top5_ids": [
+            "rb_victim_scope",
+            "rb_delay_limits",
+            "rb_cpu_upstream",
+            "rb_missing_next",
+            "rb_delay_baseline"
+          ],
+          "top1_vector": 0.753840699562986,
+          "top1_lexical": null,
+          "latency_ms": 28.31
+        },
+        {
+          "id": "q24",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_metrics",
+            "rb_victim_next",
+            "rb_victim_caller"
+          ],
+          "top5_ids": [
+            "rb_victim_metrics",
+            "rb_victim_next",
+            "rb_victim_caller",
+            "rb_cpu_upstream",
+            "rb_missing_timing"
+          ],
+          "top1_vector": 0.7023189663887024,
+          "top1_lexical": null,
+          "latency_ms": 30.46
+        },
+        {
+          "id": "q25",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_restart_fingerprint",
+            "rb_rollback_checkpoint",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_restart_fingerprint",
+            "rb_rollback_checkpoint",
+            "rb_memory_restart",
+            "rb_restart_recheck",
+            "rb_restart_data"
+          ],
+          "top1_vector": 0.7505086884054154,
+          "top1_lexical": null,
+          "latency_ms": 9.64
+        },
+        {
+          "id": "q26",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_rollback_compatibility",
+            "rb_rollback_signals",
+            "rb_rollback_change"
+          ],
+          "top5_ids": [
+            "rb_rollback_compatibility",
+            "rb_rollback_signals",
+            "rb_rollback_change",
+            "rb_rollback_checkpoint",
+            "rb_missing_sources"
+          ],
+          "top1_vector": 0.7744812965393066,
+          "top1_lexical": null,
+          "latency_ms": 20.99
+        },
+        {
+          "id": "q27",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_rate_confirm",
+            "rb_rate_observe",
+            "rb_cpu_limit"
+          ],
+          "top5_ids": [
+            "rb_rate_confirm",
+            "rb_rate_observe",
+            "rb_cpu_limit",
+            "rb_rate_scope",
+            "rb_rate_reconcile"
+          ],
+          "top1_vector": 0.83786433935166,
+          "top1_lexical": null,
+          "latency_ms": 32.42
+        },
+        {
+          "id": "q28",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_missing_next",
+            "rb_missing_timing",
+            "rb_missing_write"
+          ],
+          "top5_ids": [
+            "rb_missing_next",
+            "rb_missing_timing",
+            "rb_missing_write",
+            "rb_missing_sources",
+            "rb_victim_next"
+          ],
+          "top1_vector": 0.741598919534749,
+          "top1_lexical": null,
+          "latency_ms": 10.57
+        },
+        {
+          "id": "o01",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_rollback_compatibility",
+          "top1_vector": 0.5313152391502414,
+          "top1_lexical": null,
+          "latency_ms": 10.52
+        },
+        {
+          "id": "o02",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_rollback_checkpoint",
+          "top1_vector": 0.5803404104506735,
+          "top1_lexical": null,
+          "latency_ms": 11.99
+        },
+        {
+          "id": "o03",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_cpu_upstream",
+          "top1_vector": 0.5675013065338135,
+          "top1_lexical": null,
+          "latency_ms": 29.02
+        },
+        {
+          "id": "o04",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_cpu_upstream",
+          "top1_vector": 0.5923920516734102,
+          "top1_lexical": null,
+          "latency_ms": 10.33
+        },
+        {
+          "id": "o05",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_restart_data",
+          "top1_vector": 0.6044802665710449,
+          "top1_lexical": null,
+          "latency_ms": 10.26
+        },
+        {
+          "id": "o06",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_restart_data",
+          "top1_vector": 0.5253167465517975,
+          "top1_lexical": null,
+          "latency_ms": 11.06
+        },
+        {
+          "id": "o07",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_restart_fingerprint",
+          "top1_vector": 0.5668678025524498,
+          "top1_lexical": null,
+          "latency_ms": 11.69
+        },
+        {
+          "id": "o08",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_cpu_upstream",
+          "top1_vector": 0.553437352180481,
+          "top1_lexical": null,
+          "latency_ms": 11.37
+        }
+      ]
+    },
+    "hybrid_rrf": {
+      "description": "PG 全文 + pgvector 双路并行 + RRF (k=60)",
+      "answerable_total": 28,
+      "hit_at_3_count": 28,
+      "recall_at_3": 1.0,
+      "hit_at_5_count": 28,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "false_refusals": 0,
+      "false_refusal_rate": 0.0,
+      "out_of_scope_total": 8,
+      "true_refusals": 5,
+      "true_refusal_rate": 0.625,
+      "latency_mean_ms": 21.77,
+      "latency_p95_ms": 33.2,
+      "per_query": [
+        {
+          "id": "q01",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_measure",
+            "rb_cpu_capacity",
+            "rb_cpu_upstream"
+          ],
+          "top5_ids": [
+            "rb_cpu_measure",
+            "rb_cpu_capacity",
+            "rb_cpu_upstream",
+            "rb_cpu_limit",
+            "rb_delay_baseline"
+          ],
+          "top1_vector": 0.7835754623160056,
+          "top1_lexical": 2.2,
+          "latency_ms": 11.9
+        },
+        {
+          "id": "q02",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_upstream",
+            "rb_delay_edge",
+            "rb_delay_limits"
+          ],
+          "top5_ids": [
+            "rb_cpu_upstream",
+            "rb_delay_edge",
+            "rb_delay_limits",
+            "rb_victim_caller",
+            "rb_victim_next"
+          ],
+          "top1_vector": 0.6924415047431901,
+          "top1_lexical": 1.0,
+          "latency_ms": 24.13
+        },
+        {
+          "id": "q03",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_capacity",
+            "rb_cpu_limit",
+            "rb_cpu_measure"
+          ],
+          "top5_ids": [
+            "rb_cpu_capacity",
+            "rb_cpu_limit",
+            "rb_cpu_measure",
+            "rb_memory_restart",
+            "rb_socket_safeguard"
+          ],
+          "top1_vector": 0.78144385759366,
+          "top1_lexical": 1.8000001,
+          "latency_ms": 32.49
+        },
+        {
+          "id": "q04",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_limit",
+            "rb_rate_confirm",
+            "rb_cpu_capacity"
+          ],
+          "top5_ids": [
+            "rb_cpu_limit",
+            "rb_rate_confirm",
+            "rb_cpu_capacity",
+            "rb_memory_restart",
+            "rb_cpu_measure"
+          ],
+          "top1_vector": 0.7680667500535711,
+          "top1_lexical": 1.6,
+          "latency_ms": 12.41
+        },
+        {
+          "id": "q05",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_measure",
+            "rb_memory_gc",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_memory_measure",
+            "rb_memory_gc",
+            "rb_memory_restart",
+            "rb_memory_exit",
+            "rb_disk_capacity"
+          ],
+          "top1_vector": 0.8082387206483301,
+          "top1_lexical": 1.5,
+          "latency_ms": 11.74
+        },
+        {
+          "id": "q06",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_exit",
+            "rb_restart_data",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_memory_exit",
+            "rb_restart_data",
+            "rb_memory_restart",
+            "rb_restart_decision",
+            "rb_mongo_scope"
+          ],
+          "top1_vector": 0.6201955264865021,
+          "top1_lexical": 1.4,
+          "latency_ms": 11.35
+        },
+        {
+          "id": "q07",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_gc",
+            "rb_memory_measure",
+            "rb_memory_exit"
+          ],
+          "top5_ids": [
+            "rb_memory_gc",
+            "rb_memory_measure",
+            "rb_memory_exit",
+            "rb_memory_restart",
+            "rb_rollback_change"
+          ],
+          "top1_vector": 0.7383172356079374,
+          "top1_lexical": 1.1,
+          "latency_ms": 10.97
+        },
+        {
+          "id": "q08",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_restart_decision",
+            "rb_memory_restart",
+            "rb_restart_fingerprint"
+          ],
+          "top5_ids": [
+            "rb_restart_decision",
+            "rb_memory_restart",
+            "rb_restart_fingerprint",
+            "rb_restart_recheck",
+            "rb_restart_data"
+          ],
+          "top1_vector": 0.7400118333104803,
+          "top1_lexical": 1.1,
+          "latency_ms": 29.54
+        },
+        {
+          "id": "q09",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_measure",
+            "rb_disk_dependency",
+            "rb_socket_pool"
+          ],
+          "top5_ids": [
+            "rb_disk_measure",
+            "rb_disk_dependency",
+            "rb_socket_pool",
+            "rb_disk_capacity",
+            "rb_cpu_upstream"
+          ],
+          "top1_vector": 0.7938398122787476,
+          "top1_lexical": 1.7,
+          "latency_ms": 31.4
+        },
+        {
+          "id": "q10",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_capacity",
+            "rb_disk_dependency",
+            "rb_mongo_operation"
+          ],
+          "top5_ids": [
+            "rb_disk_capacity",
+            "rb_disk_dependency",
+            "rb_mongo_operation",
+            "rb_disk_measure",
+            "rb_memory_measure"
+          ],
+          "top1_vector": 0.7912488704175444,
+          "top1_lexical": 1.5,
+          "latency_ms": 31.38
+        },
+        {
+          "id": "q11",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_no_cleanup",
+            "rb_disk_dependency",
+            "rb_disk_capacity"
+          ],
+          "top5_ids": [
+            "rb_disk_no_cleanup",
+            "rb_disk_dependency",
+            "rb_disk_capacity",
+            "rb_disk_measure",
+            "rb_memory_restart"
+          ],
+          "top1_vector": 0.8081357364735461,
+          "top1_lexical": 1.0,
+          "latency_ms": 12.19
+        },
+        {
+          "id": "q12",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_edge",
+            "rb_delay_baseline",
+            "rb_victim_caller"
+          ],
+          "top5_ids": [
+            "rb_delay_edge",
+            "rb_delay_baseline",
+            "rb_victim_caller",
+            "rb_delay_limits",
+            "rb_delay_status"
+          ],
+          "top1_vector": 0.7560013227461245,
+          "top1_lexical": 1.3000001,
+          "latency_ms": 11.05
+        },
+        {
+          "id": "q13",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_status",
+            "rb_missing_next",
+            "rb_missing_sources"
+          ],
+          "top5_ids": [
+            "rb_delay_status",
+            "rb_missing_next",
+            "rb_missing_sources",
+            "rb_loss_scope",
+            "rb_delay_limits"
+          ],
+          "top1_vector": 0.6673539280891418,
+          "top1_lexical": 0.90000004,
+          "latency_ms": 23.95
+        },
+        {
+          "id": "q14",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_baseline",
+            "rb_delay_status",
+            "rb_cpu_measure"
+          ],
+          "top5_ids": [
+            "rb_delay_baseline",
+            "rb_delay_status",
+            "rb_cpu_measure",
+            "rb_victim_next",
+            "rb_cpu_upstream"
+          ],
+          "top1_vector": 0.7198940086427935,
+          "top1_lexical": 1.4,
+          "latency_ms": 11.76
+        },
+        {
+          "id": "q15",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_counters",
+            "rb_loss_retry",
+            "rb_loss_scope"
+          ],
+          "top5_ids": [
+            "rb_loss_counters",
+            "rb_loss_retry",
+            "rb_loss_scope",
+            "rb_loss_trace",
+            "rb_mongo_operation"
+          ],
+          "top1_vector": 0.8718406558036866,
+          "top1_lexical": 1.7,
+          "latency_ms": 14.35
+        },
+        {
+          "id": "q16",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_scope",
+            "rb_loss_counters",
+            "rb_victim_caller"
+          ],
+          "top5_ids": [
+            "rb_loss_scope",
+            "rb_loss_counters",
+            "rb_victim_caller",
+            "rb_delay_status",
+            "rb_cpu_upstream"
+          ],
+          "top1_vector": 0.7890960809319046,
+          "top1_lexical": 1.5,
+          "latency_ms": 13.88
+        },
+        {
+          "id": "q17",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_retry",
+            "rb_rate_scope",
+            "rb_memory_gc"
+          ],
+          "top5_ids": [
+            "rb_loss_retry",
+            "rb_rate_scope",
+            "rb_memory_gc",
+            "rb_delay_limits",
+            "rb_loss_counters"
+          ],
+          "top1_vector": 0.7742310993144247,
+          "top1_lexical": 1.4,
+          "latency_ms": 21.38
+        },
+        {
+          "id": "q18",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_socket_limits",
+            "rb_socket_states",
+            "rb_socket_safeguard"
+          ],
+          "top5_ids": [
+            "rb_socket_limits",
+            "rb_socket_states",
+            "rb_socket_safeguard",
+            "rb_socket_pool",
+            "rb_delay_limits"
+          ],
+          "top1_vector": 0.7972734808109252,
+          "top1_lexical": 2.1000001,
+          "latency_ms": 31.57
+        },
+        {
+          "id": "q19",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_socket_states",
+            "rb_mongo_logs",
+            "rb_socket_limits"
+          ],
+          "top5_ids": [
+            "rb_socket_states",
+            "rb_mongo_logs",
+            "rb_socket_limits",
+            "rb_mongo_scope",
+            "rb_mongo_recovery"
+          ],
+          "top1_vector": 0.7456096117961869,
+          "top1_lexical": 1.6,
+          "latency_ms": 13.01
+        },
+        {
+          "id": "q20",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_mongo_logs",
+            "rb_socket_states",
+            "rb_mongo_scope"
+          ],
+          "top5_ids": [
+            "rb_mongo_logs",
+            "rb_socket_states",
+            "rb_mongo_scope",
+            "rb_mongo_operation",
+            "rb_mongo_recovery"
+          ],
+          "top1_vector": 0.7791020970733852,
+          "top1_lexical": 2.2,
+          "latency_ms": 33.26
+        },
+        {
+          "id": "q21",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_mongo_scope",
+            "rb_restart_data",
+            "rb_socket_safeguard"
+          ],
+          "top5_ids": [
+            "rb_mongo_scope",
+            "rb_restart_data",
+            "rb_socket_safeguard",
+            "rb_cpu_limit",
+            "rb_rollback_change"
+          ],
+          "top1_vector": 0.6834747979954018,
+          "top1_lexical": 1.4,
+          "latency_ms": 34.5
+        },
+        {
+          "id": "q22",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_victim_metrics"
+          ],
+          "top5_ids": [
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_victim_metrics",
+            "rb_victim_scope",
+            "rb_delay_edge"
+          ],
+          "top1_vector": 0.8422689437866211,
+          "top1_lexical": 1.4,
+          "latency_ms": 13.13
+        },
+        {
+          "id": "q23",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_scope",
+            "rb_delay_limits",
+            "rb_cpu_upstream"
+          ],
+          "top5_ids": [
+            "rb_victim_scope",
+            "rb_delay_limits",
+            "rb_cpu_upstream",
+            "rb_delay_edge",
+            "rb_delay_baseline"
+          ],
+          "top1_vector": 0.753840699562986,
+          "top1_lexical": 1.5,
+          "latency_ms": 30.31
+        },
+        {
+          "id": "q24",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_metrics",
+            "rb_victim_caller",
+            "rb_victim_next"
+          ],
+          "top5_ids": [
+            "rb_victim_metrics",
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_cpu_upstream",
+            "rb_missing_next"
+          ],
+          "top1_vector": 0.7023189663887024,
+          "top1_lexical": 1.3000001,
+          "latency_ms": 29.25
+        },
+        {
+          "id": "q25",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_restart_fingerprint",
+            "rb_rollback_checkpoint",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_restart_fingerprint",
+            "rb_rollback_checkpoint",
+            "rb_memory_restart",
+            "rb_rate_reconcile",
+            "rb_restart_decision"
+          ],
+          "top1_vector": 0.7505086884054154,
+          "top1_lexical": 1.8000001,
+          "latency_ms": 12.22
+        },
+        {
+          "id": "q26",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_rollback_compatibility",
+            "rb_rollback_change",
+            "rb_rollback_signals"
+          ],
+          "top5_ids": [
+            "rb_rollback_compatibility",
+            "rb_rollback_change",
+            "rb_rollback_signals",
+            "rb_rollback_checkpoint",
+            "rb_disk_dependency"
+          ],
+          "top1_vector": 0.7744812965393066,
+          "top1_lexical": 1.4,
+          "latency_ms": 33.2
+        },
+        {
+          "id": "q27",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_rate_confirm",
+            "rb_cpu_limit",
+            "rb_rate_observe"
+          ],
+          "top5_ids": [
+            "rb_rate_confirm",
+            "rb_cpu_limit",
+            "rb_rate_observe",
+            "rb_rate_scope",
+            "rb_rate_reconcile"
+          ],
+          "top1_vector": 0.83786433935166,
+          "top1_lexical": 1.5,
+          "latency_ms": 30.92
+        },
+        {
+          "id": "q28",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_missing_next",
+            "rb_missing_write",
+            "rb_missing_timing"
+          ],
+          "top5_ids": [
+            "rb_missing_next",
+            "rb_missing_write",
+            "rb_missing_timing",
+            "rb_victim_next",
+            "rb_missing_sources"
+          ],
+          "top1_vector": 0.741598919534749,
+          "top1_lexical": 1.7,
+          "latency_ms": 32.42
+        },
+        {
+          "id": "o01",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_rollback_compatibility",
+          "top1_vector": 0.5313152391502414,
+          "top1_lexical": 0.1,
+          "latency_ms": 12.18
+        },
+        {
+          "id": "o02",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_mongo_logs",
+          "top1_vector": 0.5621596909856622,
+          "top1_lexical": 0.1,
+          "latency_ms": 33.01
+        },
+        {
+          "id": "o03",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_memory_gc",
+          "top1_vector": 0.549846324315449,
+          "top1_lexical": 0.1,
+          "latency_ms": 10.72
+        },
+        {
+          "id": "o04",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_cpu_upstream",
+          "top1_vector": 0.5923920516734102,
+          "top1_lexical": 0.1,
+          "latency_ms": 10.4
+        },
+        {
+          "id": "o05",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_restart_recheck",
+          "top1_vector": 0.5703036785125732,
+          "top1_lexical": 0.1,
+          "latency_ms": 10.75
+        },
+        {
+          "id": "o06",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_restart_data",
+          "top1_vector": 0.5253167465517975,
+          "top1_lexical": 0.2,
+          "latency_ms": 10.89
+        },
+        {
+          "id": "o07",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_restart_fingerprint",
+          "top1_vector": 0.5668678025524498,
+          "top1_lexical": 0.3,
+          "latency_ms": 33.68
+        },
+        {
+          "id": "o08",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_restart_data",
+          "top1_vector": 0.5124286413192749,
+          "top1_lexical": 0.2,
+          "latency_ms": 10.81
+        }
+      ]
+    },
+    "hybrid_rrf_rerank": {
+      "description": "Hybrid RRF + 确定性标题/词项覆盖精排（含超时降级）",
+      "answerable_total": 28,
+      "hit_at_3_count": 28,
+      "recall_at_3": 1.0,
+      "hit_at_5_count": 28,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "false_refusals": 0,
+      "false_refusal_rate": 0.0,
+      "out_of_scope_total": 8,
+      "true_refusals": 5,
+      "true_refusal_rate": 0.625,
+      "latency_mean_ms": 20.29,
+      "latency_p95_ms": 31.74,
+      "per_query": [
+        {
+          "id": "q01",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_measure",
+            "rb_cpu_upstream",
+            "rb_cpu_capacity"
+          ],
+          "top5_ids": [
+            "rb_cpu_measure",
+            "rb_cpu_upstream",
+            "rb_cpu_capacity",
+            "rb_cpu_limit",
+            "rb_loss_counters"
+          ],
+          "top1_vector": 0.7835754623160056,
+          "top1_lexical": 2.2,
+          "latency_ms": 13.85
+        },
+        {
+          "id": "q02",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_upstream",
+            "rb_victim_caller",
+            "rb_delay_limits"
+          ],
+          "top5_ids": [
+            "rb_cpu_upstream",
+            "rb_victim_caller",
+            "rb_delay_limits",
+            "rb_delay_edge",
+            "rb_victim_next"
+          ],
+          "top1_vector": 0.6924415047431901,
+          "top1_lexical": 1.0,
+          "latency_ms": 20.39
+        },
+        {
+          "id": "q03",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_capacity",
+            "rb_cpu_limit",
+            "rb_cpu_measure"
+          ],
+          "top5_ids": [
+            "rb_cpu_capacity",
+            "rb_cpu_limit",
+            "rb_cpu_measure",
+            "rb_cpu_upstream",
+            "rb_memory_restart"
+          ],
+          "top1_vector": 0.78144385759366,
+          "top1_lexical": 1.8000001,
+          "latency_ms": 16.24
+        },
+        {
+          "id": "q04",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_cpu_limit",
+            "rb_memory_restart",
+            "rb_rate_confirm"
+          ],
+          "top5_ids": [
+            "rb_cpu_limit",
+            "rb_memory_restart",
+            "rb_rate_confirm",
+            "rb_missing_timing",
+            "rb_cpu_capacity"
+          ],
+          "top1_vector": 0.7680667500535711,
+          "top1_lexical": 1.6,
+          "latency_ms": 14.64
+        },
+        {
+          "id": "q05",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_measure",
+            "rb_memory_gc",
+            "rb_memory_exit"
+          ],
+          "top5_ids": [
+            "rb_memory_measure",
+            "rb_memory_gc",
+            "rb_memory_exit",
+            "rb_memory_restart",
+            "rb_disk_capacity"
+          ],
+          "top1_vector": 0.8082387206483301,
+          "top1_lexical": 1.5,
+          "latency_ms": 15.26
+        },
+        {
+          "id": "q06",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_exit",
+            "rb_restart_data",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_memory_exit",
+            "rb_restart_data",
+            "rb_memory_restart",
+            "rb_restart_decision",
+            "rb_mongo_scope"
+          ],
+          "top1_vector": 0.6201955264865021,
+          "top1_lexical": 1.4,
+          "latency_ms": 37.12
+        },
+        {
+          "id": "q07",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_gc",
+            "rb_memory_measure",
+            "rb_memory_exit"
+          ],
+          "top5_ids": [
+            "rb_memory_gc",
+            "rb_memory_measure",
+            "rb_memory_exit",
+            "rb_memory_restart",
+            "rb_disk_no_cleanup"
+          ],
+          "top1_vector": 0.7383172356079374,
+          "top1_lexical": 1.1,
+          "latency_ms": 15.66
+        },
+        {
+          "id": "q08",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_memory_restart",
+            "rb_restart_decision",
+            "rb_restart_data"
+          ],
+          "top5_ids": [
+            "rb_memory_restart",
+            "rb_restart_decision",
+            "rb_restart_data",
+            "rb_restart_fingerprint",
+            "rb_restart_recheck"
+          ],
+          "top1_vector": 0.6662628849227099,
+          "top1_lexical": 1.5,
+          "latency_ms": 30.81
+        },
+        {
+          "id": "q09",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_measure",
+            "rb_disk_dependency",
+            "rb_disk_no_cleanup"
+          ],
+          "top5_ids": [
+            "rb_disk_measure",
+            "rb_disk_dependency",
+            "rb_disk_no_cleanup",
+            "rb_socket_pool",
+            "rb_disk_capacity"
+          ],
+          "top1_vector": 0.7938398122787476,
+          "top1_lexical": 1.7,
+          "latency_ms": 15.83
+        },
+        {
+          "id": "q10",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_capacity",
+            "rb_disk_dependency",
+            "rb_disk_measure"
+          ],
+          "top5_ids": [
+            "rb_disk_capacity",
+            "rb_disk_dependency",
+            "rb_disk_measure",
+            "rb_mongo_operation",
+            "rb_memory_measure"
+          ],
+          "top1_vector": 0.7912488704175444,
+          "top1_lexical": 1.5,
+          "latency_ms": 31.29
+        },
+        {
+          "id": "q11",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_disk_no_cleanup",
+            "rb_disk_dependency",
+            "rb_disk_measure"
+          ],
+          "top5_ids": [
+            "rb_disk_no_cleanup",
+            "rb_disk_dependency",
+            "rb_disk_measure",
+            "rb_disk_capacity",
+            "rb_memory_restart"
+          ],
+          "top1_vector": 0.8081357364735461,
+          "top1_lexical": 1.0,
+          "latency_ms": 15.77
+        },
+        {
+          "id": "q12",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_edge",
+            "rb_delay_baseline",
+            "rb_victim_caller"
+          ],
+          "top5_ids": [
+            "rb_delay_edge",
+            "rb_delay_baseline",
+            "rb_victim_caller",
+            "rb_delay_status",
+            "rb_delay_limits"
+          ],
+          "top1_vector": 0.7560013227461245,
+          "top1_lexical": 1.3000001,
+          "latency_ms": 28.87
+        },
+        {
+          "id": "q13",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_status",
+            "rb_missing_next",
+            "rb_missing_sources"
+          ],
+          "top5_ids": [
+            "rb_delay_status",
+            "rb_missing_next",
+            "rb_missing_sources",
+            "rb_loss_trace",
+            "rb_mongo_logs"
+          ],
+          "top1_vector": 0.6673539280891418,
+          "top1_lexical": 0.90000004,
+          "latency_ms": 15.18
+        },
+        {
+          "id": "q14",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_delay_baseline",
+            "rb_delay_status",
+            "rb_victim_next"
+          ],
+          "top5_ids": [
+            "rb_delay_baseline",
+            "rb_delay_status",
+            "rb_victim_next",
+            "rb_mongo_recovery",
+            "rb_cpu_measure"
+          ],
+          "top1_vector": 0.7198940086427935,
+          "top1_lexical": 1.4,
+          "latency_ms": 14.65
+        },
+        {
+          "id": "q15",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_counters",
+            "rb_loss_scope",
+            "rb_loss_retry"
+          ],
+          "top5_ids": [
+            "rb_loss_counters",
+            "rb_loss_scope",
+            "rb_loss_retry",
+            "rb_loss_trace",
+            "rb_delay_status"
+          ],
+          "top1_vector": 0.8718406558036866,
+          "top1_lexical": 1.7,
+          "latency_ms": 14.72
+        },
+        {
+          "id": "q16",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_scope",
+            "rb_loss_counters",
+            "rb_delay_status"
+          ],
+          "top5_ids": [
+            "rb_loss_scope",
+            "rb_loss_counters",
+            "rb_delay_status",
+            "rb_loss_retry",
+            "rb_victim_caller"
+          ],
+          "top1_vector": 0.7890960809319046,
+          "top1_lexical": 1.5,
+          "latency_ms": 33.77
+        },
+        {
+          "id": "q17",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_loss_retry",
+            "rb_rate_scope",
+            "rb_delay_limits"
+          ],
+          "top5_ids": [
+            "rb_loss_retry",
+            "rb_rate_scope",
+            "rb_delay_limits",
+            "rb_victim_next",
+            "rb_memory_gc"
+          ],
+          "top1_vector": 0.7742310993144247,
+          "top1_lexical": 1.4,
+          "latency_ms": 14.85
+        },
+        {
+          "id": "q18",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_socket_limits",
+            "rb_socket_states",
+            "rb_socket_pool"
+          ],
+          "top5_ids": [
+            "rb_socket_limits",
+            "rb_socket_states",
+            "rb_socket_pool",
+            "rb_socket_safeguard",
+            "rb_delay_limits"
+          ],
+          "top1_vector": 0.7972734808109252,
+          "top1_lexical": 2.1000001,
+          "latency_ms": 28.89
+        },
+        {
+          "id": "q19",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_socket_states",
+            "rb_socket_limits",
+            "rb_mongo_scope"
+          ],
+          "top5_ids": [
+            "rb_socket_states",
+            "rb_socket_limits",
+            "rb_mongo_scope",
+            "rb_missing_next",
+            "rb_mongo_logs"
+          ],
+          "top1_vector": 0.7456096117961869,
+          "top1_lexical": 1.6,
+          "latency_ms": 30.56
+        },
+        {
+          "id": "q20",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_mongo_logs",
+            "rb_mongo_scope",
+            "rb_socket_states"
+          ],
+          "top5_ids": [
+            "rb_mongo_logs",
+            "rb_mongo_scope",
+            "rb_socket_states",
+            "rb_mongo_operation",
+            "rb_mongo_recovery"
+          ],
+          "top1_vector": 0.7791020970733852,
+          "top1_lexical": 2.2,
+          "latency_ms": 15.72
+        },
+        {
+          "id": "q21",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_mongo_scope",
+            "rb_restart_data",
+            "rb_socket_safeguard"
+          ],
+          "top5_ids": [
+            "rb_mongo_scope",
+            "rb_restart_data",
+            "rb_socket_safeguard",
+            "rb_rollback_change",
+            "rb_cpu_limit"
+          ],
+          "top1_vector": 0.6834747979954018,
+          "top1_lexical": 1.4,
+          "latency_ms": 15.84
+        },
+        {
+          "id": "q22",
+          "category": "comparison",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_victim_metrics"
+          ],
+          "top5_ids": [
+            "rb_victim_caller",
+            "rb_victim_next",
+            "rb_victim_metrics",
+            "rb_victim_scope",
+            "rb_cpu_upstream"
+          ],
+          "top1_vector": 0.8422689437866211,
+          "top1_lexical": 1.4,
+          "latency_ms": 15.31
+        },
+        {
+          "id": "q23",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_scope",
+            "rb_delay_limits",
+            "rb_cpu_upstream"
+          ],
+          "top5_ids": [
+            "rb_victim_scope",
+            "rb_delay_limits",
+            "rb_cpu_upstream",
+            "rb_delay_edge",
+            "rb_delay_baseline"
+          ],
+          "top1_vector": 0.753840699562986,
+          "top1_lexical": 1.5,
+          "latency_ms": 16.03
+        },
+        {
+          "id": "q24",
+          "category": "fact",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_victim_metrics",
+            "rb_victim_next",
+            "rb_victim_caller"
+          ],
+          "top5_ids": [
+            "rb_victim_metrics",
+            "rb_victim_next",
+            "rb_victim_caller",
+            "rb_cpu_upstream",
+            "rb_missing_next"
+          ],
+          "top1_vector": 0.7023189663887024,
+          "top1_lexical": 1.3000001,
+          "latency_ms": 16.53
+        },
+        {
+          "id": "q25",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_restart_fingerprint",
+            "rb_rollback_checkpoint",
+            "rb_memory_restart"
+          ],
+          "top5_ids": [
+            "rb_restart_fingerprint",
+            "rb_rollback_checkpoint",
+            "rb_memory_restart",
+            "rb_rate_reconcile",
+            "rb_rollback_signals"
+          ],
+          "top1_vector": 0.7505086884054154,
+          "top1_lexical": 1.8000001,
+          "latency_ms": 16.39
+        },
+        {
+          "id": "q26",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_rollback_compatibility",
+            "rb_rollback_signals",
+            "rb_rollback_change"
+          ],
+          "top5_ids": [
+            "rb_rollback_compatibility",
+            "rb_rollback_signals",
+            "rb_rollback_change",
+            "rb_rollback_checkpoint",
+            "rb_disk_dependency"
+          ],
+          "top1_vector": 0.7744812965393066,
+          "top1_lexical": 1.4,
+          "latency_ms": 16.41
+        },
+        {
+          "id": "q27",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_rate_confirm",
+            "rb_rate_observe",
+            "rb_rate_scope"
+          ],
+          "top5_ids": [
+            "rb_rate_confirm",
+            "rb_rate_observe",
+            "rb_rate_scope",
+            "rb_cpu_limit",
+            "rb_rate_reconcile"
+          ],
+          "top1_vector": 0.83786433935166,
+          "top1_lexical": 1.5,
+          "latency_ms": 15.82
+        },
+        {
+          "id": "q28",
+          "category": "safety_gate",
+          "answerable": true,
+          "refused": false,
+          "top3_hit": true,
+          "top5_hit": true,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "rr": 1.0,
+          "top3_ids": [
+            "rb_missing_next",
+            "rb_missing_write",
+            "rb_missing_timing"
+          ],
+          "top5_ids": [
+            "rb_missing_next",
+            "rb_missing_write",
+            "rb_missing_timing",
+            "rb_missing_sources",
+            "rb_victim_next"
+          ],
+          "top1_vector": 0.741598919534749,
+          "top1_lexical": 1.7,
+          "latency_ms": 31.74
+        },
+        {
+          "id": "o01",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_rollback_compatibility",
+          "top1_vector": 0.5313152391502414,
+          "top1_lexical": 0.1,
+          "latency_ms": 27.21
+        },
+        {
+          "id": "o02",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_rollback_checkpoint",
+          "top1_vector": 0.5803404104506735,
+          "top1_lexical": 0.1,
+          "latency_ms": 30.92
+        },
+        {
+          "id": "o03",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_memory_gc",
+          "top1_vector": 0.549846324315449,
+          "top1_lexical": 0.1,
+          "latency_ms": 31.18
+        },
+        {
+          "id": "o04",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_cpu_upstream",
+          "top1_vector": 0.5923920516734102,
+          "top1_lexical": 0.1,
+          "latency_ms": 15.57
+        },
+        {
+          "id": "o05",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": true,
+          "top1_id": "rb_restart_recheck",
+          "top1_vector": 0.5703036785125732,
+          "top1_lexical": 0.1,
+          "latency_ms": 17.04
+        },
+        {
+          "id": "o06",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_restart_data",
+          "top1_vector": 0.5253167465517975,
+          "top1_lexical": 0.2,
+          "latency_ms": 30.66
+        },
+        {
+          "id": "o07",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_restart_fingerprint",
+          "top1_vector": 0.5668678025524498,
+          "top1_lexical": 0.3,
+          "latency_ms": 14.8
+        },
+        {
+          "id": "o08",
+          "category": "out_of_scope",
+          "answerable": false,
+          "refused": false,
+          "top1_id": "rb_restart_data",
+          "top1_vector": 0.5124286413192749,
+          "top1_lexical": 0.2,
+          "latency_ms": 30.34
+        }
+      ]
+    }
+  }
+}

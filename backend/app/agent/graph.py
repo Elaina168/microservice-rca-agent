@@ -503,7 +503,7 @@ class InvestigationRunner:
                     if tc.name == "finish_investigation":
                         violations = validate_report_citations(
                             norm_args,
-                            valid_evidence_ids=set(evidence_map.keys()),
+                            evidence_map=evidence_map,
                             candidate_services=set(state["candidate_services"]),
                             strict=False,
                         )
@@ -523,10 +523,10 @@ class InvestigationRunner:
                                 retry_used = True
                                 reject_msg = {
                                     "accepted": False,
-                                    "error": "提交被拦截：包含越界 evidence_id 或非法候选服务",
+                                    "error": "提交被拦截：请逐条核对证据绑定、查询覆盖与结论",
                                     "violations": violations,
                                     "valid_evidence_ids": list(evidence_map.keys()),
-                                    "instruction": "请仅引用 valid_evidence_ids 中的真实编号重新调用 finish_investigation。",
+                                    "instruction": "请补查并绑定对应证据，或把未验证的判断改写为待验证机制后重新提交。",
                                 }
                                 msgs.append(
                                     {
@@ -540,7 +540,7 @@ class InvestigationRunner:
                             draft_submission = norm_args
                             should_stop = True
                             stop_reason = norm_args["stop_reason"]
-                            stop_detail = norm_args["stop_detail"] + "（越界引用已由引擎拦截并剥离）"
+                            stop_detail = "报告草稿含未通过证据校验的条目，已移除这些条目并保留可核查观测。"
                             msgs.append(
                                 {
                                     "role": "tool",

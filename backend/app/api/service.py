@@ -7,10 +7,13 @@ from datetime import datetime, timezone
 import json
 import threading
 from typing import AsyncIterator, Callable, Optional
+from urllib.parse import urlsplit
 import uuid
 
+from app.agent.circuit_breaker import CircuitBreaker, ResilientChatModel
 from app.agent.graph import InvestigationRunner
 from app.agent.llm import ChatModel, LiteLLMChatModel
+from app.agent.observability import TraceObserver, create_trace_observer
 from app.api.case_registry import CaseRegistry
 from app.config import AppConfig
 from app.models import (
@@ -33,17 +36,52 @@ def _utc_iso() -> str:
 
 
 def default_chat_model_factory(cfg: AppConfig) -> ChatModel:
-    """构建默认的真实大模型客户端；未配置 API Key 时抛出明确错误。"""
+    """构建默认的真实大模型客户端；配置备模型时自动装配三态熔断降级包装。"""
     is_local = bool(cfg.llm_api_base and ("localhost" in cfg.llm_api_base or "127.0.0.1" in cfg.llm_api_base)) or cfg.llm_model.startswith("ollama/")
     if not cfg.llm_api_key and not is_local:
         raise RuntimeError("未检测到真实模型 API 凭据（请配置 RCA_LLM_API_KEY 或对应提供商环境变量）")
-    return LiteLLMChatModel(
+    primary = LiteLLMChatModel(
         model=cfg.llm_model,
         api_key=cfg.llm_api_key,
         api_base=cfg.llm_api_base,
         temperature=cfg.llm_temperature,
         input_cost_per_1m=cfg.llm_input_cost_per_1m,
         output_cost_per_1m=cfg.llm_output_cost_per_1m,
+    )
+    if not cfg.fallback_llm_model:
+        return primary
+    fb_base = cfg.fallback_llm_api_base if cfg.fallback_llm_api_base is not None else cfg.llm_api_base
+    fb_key = cfg.fallback_llm_api_key
+    fb_is_local = (
+        urlsplit(fb_base).hostname in {"localhost", "127.0.0.1", "::1"}
+        if fb_base else cfg.fallback_llm_model.startswith("ollama/")
+    )
+    if not fb_key and not fb_is_local:
+        raise RuntimeError("配置了备模型但未检测到备模型 API 凭据（请配置 RCA_FALLBACK_LLM_API_KEY）")
+    fallback = LiteLLMChatModel(
+        model=cfg.fallback_llm_model,
+        # 本机无鉴权端点显式使用占位值，防止 SDK 读取主模型提供商的环境密钥。
+        api_key=fb_key or "local-no-auth",
+        api_base=fb_base,
+        temperature=cfg.llm_temperature,
+        input_cost_per_1m=(
+            cfg.fallback_llm_input_cost_per_1m
+            if cfg.fallback_llm_input_cost_per_1m is not None
+            else cfg.llm_input_cost_per_1m
+        ),
+        output_cost_per_1m=(
+            cfg.fallback_llm_output_cost_per_1m
+            if cfg.fallback_llm_output_cost_per_1m is not None
+            else cfg.llm_output_cost_per_1m
+        ),
+    )
+    return ResilientChatModel(
+        primary=primary,
+        fallback=fallback,
+        breaker=CircuitBreaker(
+            failure_threshold=cfg.circuit_breaker_failure_threshold,
+            cooldown_s=cfg.circuit_breaker_cooldown_s,
+        ),
     )
 
 
@@ -99,6 +137,7 @@ class DiagnosisService:
         config: AppConfig,
         *,
         chat_model_factory: Optional[ChatModelFactory] = None,
+        trace_observer: Optional[TraceObserver] = None,
     ) -> None:
         self.config = config
         self.registry = CaseRegistry(
@@ -109,6 +148,11 @@ class DiagnosisService:
         self.store = RunStore(config.runs_dir)
         self.replay = RecordedReplay.load()
         self.chat_model_factory = chat_model_factory or default_chat_model_factory
+        self.trace_observer = trace_observer or create_trace_observer(
+            public_key=config.langfuse_public_key,
+            secret_key=config.langfuse_secret_key,
+            host=config.langfuse_host,
+        )
         self._broker = _LiveSubscribers()
         self._executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="rca-worker")
 
@@ -147,7 +191,16 @@ class DiagnosisService:
         self.store.create_run(record)
 
         def _execute() -> None:
+            self.trace_observer.start_run(
+                run_id=run_id,
+                case_id=case_id,
+                model=chat_model.model_name,
+                mode="live",
+                budgets=active_budgets,
+            )
+
             def _on_event(evt: InvestigationEvent) -> None:
+                self.trace_observer.on_event(evt)
                 # 完成事件由存储层在归档后落盘，再由服务广播。
                 if evt.event_type == "run_completed":
                     return
@@ -184,6 +237,12 @@ class DiagnosisService:
                     evidence_map=evidence_map,
                     report=report,
                 )
+                self.trace_observer.finish_run(
+                    run_id=run_id,
+                    status="completed",
+                    report=report,
+                    usage=usage,
+                )
                 self._broker.publish(run_id, events[-1])
             except Exception as exc:
                 existing_events = self.store.get_events(run_id)
@@ -208,6 +267,11 @@ class DiagnosisService:
                     events=existing_events + [fail_evt],
                     evidence_map=self.store.get_evidence_map(run_id),
                     report=None,
+                )
+                self.trace_observer.finish_run(
+                    run_id=run_id,
+                    status="failed",
+                    error=str(exc),
                 )
                 self._broker.publish(run_id, fail_evt)
             finally:

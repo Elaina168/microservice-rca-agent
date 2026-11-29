@@ -233,7 +233,7 @@ def test_out_of_bounds_citation_strict_validator_and_graph_interception(syntheti
     with pytest.raises(CitationViolationError) as exc_info:
         validate_report_citations(
             bad_draft,
-            valid_evidence_ids={"ev_0001", "ev_0002"},
+            evidence_map={},
             candidate_services={"ts-route-service"},
             strict=True,
         )
